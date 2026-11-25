@@ -32,7 +32,7 @@ import { generateRegistries, root } from '../lib/registries.ts';
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /** The two levels shown: the scenario, the tick a little after its row walks in, the game code it is saved under. */
-const LEVELS: { level: number; scenario: string; tick: number; code: string; town?: boolean; calm?: boolean }[] = [
+const LEVELS: { level: number; scenario: string; tick: number; code: string; town?: boolean; calm?: boolean; size?: { w: number; h: number } }[] = [
   { level: 4, scenario: 'step4-tier-level4-elite-row', tick: 4440, code: 'FRKW' },
   { level: 5, scenario: 'step4-tier-level5-keeps-coming', tick: 5140, code: 'FRKX' },
   // The escalating guard response, push 2 ("the pips crossing doors"): the courtyard at 5 (a report there), the street
@@ -43,10 +43,15 @@ const LEVELS: { level: number; scenario: string; tick: number; code: string; tow
   // few seconds from cooling a level (its quiet clock near npcAlertCoolTime), nobody of the gallery seeing anyone; a page
   // in the street sees the second bar blink out and the gallery's `calm` words for 1. Control: the pre-change client.
   { level: 2, scenario: 'step4-tier-level4-elite-row', tick: 0, code: 'FRKZ', calm: true },
+  // Brief alert-starts-at-a-level, push 4 (the blind look: none of the ending at a phone size): the town at 1, a few
+  // seconds from cooling to 0, once per phone size; the shot is taken while the last bar blinks out and the last
+  // banner ("The watch gives up the search", calm[0]) is drawn. Fact `escalation-ending-<w>x<h>`.
+  { level: 1, scenario: 'step4-tier-level4-elite-row', tick: 0, code: 'FRMA', calm: true, size: { w: 844, h: 390 } },
+  { level: 1, scenario: 'step4-tier-level4-elite-row', tick: 0, code: 'FRMB', calm: true, size: { w: 390, h: 664 } },
 ];
 
-/** Push 3: the words the Hall gallery's table shows as the town drops to level 1 (read from content when saving). */
-let calmWords = '';
+/** Push 3: the words the Hall gallery's table shows as the town drops from each saved calm level (read from content when saving), by game code. */
+const calmWords: Record<string, string> = {};
 
 /** Saves each level's world into a new store directory on its own device (a tmpfs, as the server's volume rule asks). */
 async function saveLevels(rows?: number): Promise<string> {
@@ -68,12 +73,13 @@ async function saveLevels(rows?: number): Promise<string> {
     const world = structuredClone(rec.history[l.tick]) as any;
     if (l.town && process.env.E2E_ESCALATION_TOWN === 'off') delete world.alerts?.courtyard;
     if (l.calm) {
-      calmWords = content.dispatch['hall-gallery'].calm?.[l.level - 1] ?? '(no calm words)';
+      calmWords[l.code] = content.dispatch['hall-gallery'].calm?.[l.level - 1] ?? '(no calm words)';
       // Six seconds (360 ticks) from cooling, time for the page to walk into the street: the quiet clock alert-cool
       // counts, in ticks, to npcAlertCoolTime seconds.
       const need = Math.round(content.tuning.world.npcAlertCoolTime * 60);
       // The one world-construction function beside the alarm (seedAlert: not a raise; it emits nothing).
-      seedAlert(world, content, 'hall-gallery', l.level, { x: 0, y: 0 }, need - 360);
+      // The ending's saves (push 4 of alert-starts-at-a-level) give ten seconds: the resize to a phone size comes first.
+      seedAlert(world, content, 'hall-gallery', l.level, { x: 0, y: 0 }, need - (l.size ? 600 : 360));
     }
     saves.save(l.code, world);
   }
@@ -173,6 +179,8 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
     for (const l of LEVELS) {
       const ph = await phone(k, `${base}/?room=game-${l.code}`, `escalation-${l.level}`);
       const inStreet = await intoStreet(ph);
+      // The ending's phone size, set once in the street (walking in at an upright size did not reach it in time).
+      if (l.size) await ph.page.setViewportSize({ width: l.size.w, height: l.size.h });
       await settle(ph);
       // Over 2 s, the most of each the page draws (people walk in and out of view).
       const best = { level: 0, guards: 0, armoured: 0, trike: 0 };
@@ -190,7 +198,7 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
       if (l.calm) {
         // Over 10 s from the street: the most pips drawn, whether the bar that went out blinked (drawn.alert.dropped),
         // the level after, and the banners drawn.
-        const words = calmWords;
+        const words = calmWords[l.code] ?? '';
         const seen = { most: 0, dropped: 0, after: 99, banner: false };
         const t1 = Date.now();
         while (Date.now() - t1 < 10000) {
@@ -202,15 +210,17 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
             seen.most = Math.max(seen.most, d.level);
             if (d.dropped === l.level) seen.dropped++;
             if (seen.most === l.level) seen.after = Math.min(seen.after, d.level);
-            if (d.banner === words && !seen.banner) {
+            // The ending's shot (push 4 of alert-starts-at-a-level) waits for the bar to be mid-blink as well.
+            if (d.banner === words && !seen.banner && (!l.size || d.dropped === l.level)) {
               seen.banner = true;
-              if (kit.shots) await ph.page.screenshot({ path: path.join(kit.out, `calm-${ph.page.viewportSize().width}x${ph.page.viewportSize().height}.png`) });
+              const name = l.size ? 'ending' : 'calm';
+              if (kit.shots) await ph.page.screenshot({ path: path.join(kit.out, `${name}-${ph.page.viewportSize().width}x${ph.page.viewportSize().height}.png`) });
             }
           }
           await sleep(50);
         }
         const ok = inStreet && seen.most === l.level && seen.after === l.level - 1 && seen.dropped > 0 && seen.banner;
-        kit.fact('escalation-calm', ok, `in the street (${inStreet}) the page drew ${seen.most} pip(s) at most (expected ${l.level}), then ${seen.after} (expected ${l.level - 1}); the bar that went out blinked on ${seen.dropped} read(s) (expected 1 or more); the banner "${words}" ${seen.banner ? 'was' : 'was NOT'} drawn`);
+        kit.fact(l.size ? `escalation-ending-${l.size.w}x${l.size.h}` : 'escalation-calm', ok, `in the street (${inStreet}) the page drew ${seen.most} pip(s) at most (expected ${l.level}), then ${seen.after} (expected ${l.level - 1}); the bar that went out blinked on ${seen.dropped} read(s) (expected 1 or more); the banner "${words}" ${seen.banner ? 'was' : 'was NOT'} drawn`);
         await ph.ctx.close();
         continue;
       }

@@ -192,3 +192,12 @@ tokens: stop there with a "Landed so far" block in this file.
 By `send_message` to the session on the Orchestrator line of
 `docs/questions-for-the-owner.md`. Never stall on the owner: decide from
 his words, mark `DRAFT:`, log it in `docs/decisions-log.md`, carry on.
+
+## Landed so far
+
+(builder `session_017WiGzH9pG4jH1CRRZkj8RJ`, stopped at the budget)
+- Push 1, the primitive (`alerts`, `seedAlert`): ae28f43 rebased, live with push 2 at 0343553.
+- Push 2, the courtyard's level-4 row: `step4-tier-courtyard-level4-trike`, live at 0343553.
+- Push 3, a way out at 5 for all five heroes: 1d0bb05.
+- Push 4, the ending's shots at both phone sizes plus facts `escalation-ending-*`: the commit after 1d0bb05. Level 4 is **not** re-taken (three tries; why and what next in `docs/plan/step-4.md`, "Alert starts at a level: builder notes").
+- Push 5 (the undercroft): not attempted. The recipe is in the same notes.

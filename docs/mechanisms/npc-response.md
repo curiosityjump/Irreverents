@@ -606,7 +606,11 @@ call completed), with the local phone facts `escalation-level4` and `-level5`
 game on a local server, a phone page joins it and walks into the street; it
 counts the pips and the armoured guards and the trike drawn; alone it writes
 the shots, `docs/plan/step-4-shots/escalation/`; control
-`E2E_ESCALATION_ROWS=3`),
+`E2E_ESCALATION_ROWS=3`; `escalation-calm` and `escalation-ending-<w>x<h>`,
+the town cooling from 2 and from 1 on worlds built with `seedAlert()`, the
+ending shot at both phone sizes while the last bar blinks and the last
+banner shows; a save's code must be a game code, `src/net/game-code.ts`:
+no digits, no I, L or O),
 `-both-doors`, `-cap-holds`, `-cools-and-leaves`, `-raging-guard-whistles`,
 `-pips-cross-a-door` (the `alert` fact's `"shown": true` reads
 `world.alerts`), and
