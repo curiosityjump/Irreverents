@@ -22,7 +22,7 @@ feature.
 
 ## Sessions
 
-*(21:20 UTC on 2026-12-01, by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`, at about 600k tokens: hand off near 800k. All report to the session on the Orchestrator line of `docs/questions-for-the-owner.md`. Every spawn: model `claude-opus-5-5`, `blob_limit_kb: 150`.)*
+*(Written 21:20 UTC on 2026-12-01 by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`; still true at 21:45 when `session_017WiGzFK6Zg9aJY9eVefuFW` picked up (lineage depth 6 of 8: the owner should start the one after next). Hand off near 800k, or by about 600k if reconnects are eating context (`docs/process-observations.md`, 2026-12-01 21:45). Backstop now: `send_later` trig_01Apod6RK2mm75iLqxQaQHyk, 22:20 UTC. All report to the session on the Orchestrator line of `docs/questions-for-the-owner.md`. Every spawn: model `claude-opus-5-5`, `blob_limit_kb: 150`.)*
 **Running (1 builder, no lead):** the builder for `alarm-read-on-a-phone.md` (Step 4), `session_017WiGzJ7arF1NzidJp3U2xk`, spawned 21:20 UTC (budget 280k). Vision Partner `session_017WiGzH2sJsLQebAuQnEFzS` (not checked since the stop; Q-014, Q-015, Q-017, Q-018, Q-019 open on 2026-11-25; nothing in the outbox or inbox all tenure).
 **One builder at a time** (`docs/decisions-log.md`, 2026-11-25, "Capacity", `DRAFT:`). The weekly limit reset on 2026-11-30; on 2026-12-01 sessions read `five_hour` `allowed`. Whether to widen is the next orchestrator's call from `rate_limit_info`; "full speed" or "stop" from the owner changes it.
 **Archived this tenure (3):** the reds' fourth builder, the recruit's builder, the alarm-at-a-level builder. Idle: Step 5's lead `session_017WiGzJfkNbzJfpRVPhWoeK`. Past orchestrators only forward; never archive them.
