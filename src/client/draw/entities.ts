@@ -39,6 +39,12 @@ export interface Drawn {
   out?: boolean;
   /** Step 20, the courtyard's trike: on a ridden machine whose cells show nobody aboard, the hero drawn on its saddle (draw/machines.ts). */
   rider?: string;
+  /**
+   * Brief alarm-read-on-a-phone: the page's own mark as drawn (canvas px, which are game px), set by drawMyMark. With
+   * `window.irreverents.probeMark` set by a check, `px` holds the box's pixels as they were just after the mark was
+   * drawn, so the check can compare them with the finished frame (anything drawn over the mark after it shows).
+   */
+  mark?: { x: number; y: number; w: number; h: number; px?: number[] };
 }
 
 /** Whose view this is, and where to record what was drawn. */
@@ -65,6 +71,8 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
     }
   }
   const heads: { e: Entity; x: number; y: number; w: number; color: string; alpha: number; top: number }[] = [];
+  myMark = null;
+  myRec = null;
   offsets.clear();
   tops.clear();
   // Round 3 (gap 4): the page's own swing, predicted onto what it strikes (draw/impact.ts).
@@ -85,6 +93,7 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
       const kind = content.characters[e.kind];
       if (!kind) continue;
       const rec: Drawn = { id: e.id, player: e.player, kind: e.kind, x: e.x, y: e.y, px: Math.round(e.x), py: Math.round(e.y), color: dotOf(e) ?? kind.color, mine: e.id === view.me };
+      if (rec.mine) myRec = rec;
       if (e.c.npc) rec.mood = e.c.npc.mood;
       if (e.c.roomHide) rec.hidden = true;
       if (e.c.flattened) rec.out = true;
@@ -243,11 +252,46 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
       const over = held ? world.entities.find((o) => o.id === held) : undefined;
       const overTop = over && over.room === roomId ? (tops.get(over.id) ?? oy + Math.round(over.y) + (offsets.get(over.id)?.y ?? 0)) : Infinity;
       const top = Math.min(h.top, overTop) + 3;
+      const at = { x: h.x + Math.round(h.w / 2 - mark.w / 2), y: top - mark.h - 4 - bob };
+      // DRAFT (brief alarm-read-on-a-phone: in a level-4 pile the page's own hero could not be found under the hit stars
+      // and the marks over the watch): the page's own mark is kept for drawMyMark, which render.ts calls after the bodies'
+      // effects and the impact pass. Other players' marks stay here, as they were.
+      if (h.e.id === view?.me) {
+        myMark = { ...at, alpha: h.alpha, color: h.color, tick: world.tick };
+        continue;
+      }
       if (h.alpha < 1) g.globalAlpha = h.alpha;
-      drawFrame(g, mark, frameOf(mark, world.tick, true), h.x + Math.round(h.w / 2 - mark.w / 2), top - mark.h - 4 - bob, { source: tinted(mark, h.color) });
+      drawFrame(g, mark, frameOf(mark, world.tick, true), at.x, at.y, { source: tinted(mark, h.color) });
       g.globalAlpha = 1;
     }
   }
+}
+
+/** The page's own mark, placed by drawEntities this frame and drawn by drawMyMark; null when none. */
+let myMark: { x: number; y: number; alpha: number; color: string; tick: number } | null = null;
+/** Where the page's own mark was last drawn (screen px, game scale) and its size, or null: the page's drawn record. */
+/** The page's own record this frame (drawMyMark adds `mark` to it). */
+let myRec: Drawn | null = null;
+
+/**
+ * The page's own `player-mark`, drawn last over the bodies and everything drawn on them (hit stars, the marks over the
+ * watch): render.ts calls it after the impact pass. DRAFT (brief alarm-read-on-a-phone, the trap "the impact pass
+ * shakes the finished picture"): drawn after the shake, it holds still for the few frames the world shakes, which is
+ * where a player looks for himself in a pile; before the shake, it would sit under the stars again.
+ */
+export function drawMyMark(g: CanvasRenderingContext2D): void {
+  const mark = look('player-mark');
+  if (!mark || !myMark) return;
+  if (myMark.alpha < 1) g.globalAlpha = myMark.alpha;
+  drawFrame(g, mark, frameOf(mark, myMark.tick, true), myMark.x, myMark.y, { source: tinted(mark, myMark.color) });
+  g.globalAlpha = 1;
+  if (!myRec) return;
+  const box: NonNullable<Drawn['mark']> = { x: myMark.x, y: myMark.y, w: mark.w, h: mark.h };
+  // INTENT: read back only for a check that asks: a read of the canvas each frame stalls a phone's GPU.
+  if ((globalThis as { irreverents?: { probeMark?: boolean } }).irreverents?.probeMark && box.x >= 0 && box.y >= 0 && box.x + box.w <= g.canvas.width && box.y + box.h <= g.canvas.height) {
+    box.px = Array.from(g.getImageData(box.x, box.y, box.w, box.h).data);
+  }
+  myRec.mark = box;
 }
 
 /**

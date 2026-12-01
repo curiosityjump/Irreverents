@@ -8,7 +8,7 @@ import { drawCantina, drawCantinaBell, drawDoorRefused } from './draw/cantina.ts
 import { drawBackdrop, drawFrontLayers } from './draw/backdrop.ts';
 import { drawDecor } from './draw/decor.ts';
 import { drawDoorHint } from './draw/door-hint.ts';
-import { drawEntities } from './draw/entities.ts';
+import { drawEntities, drawMyMark } from './draw/entities.ts';
 import { watchWords } from './draw/fx.ts';
 import type { PlayerView } from './draw/entities.ts';
 import { drawHall, drawLegendPicture } from './draw/hall.ts';
@@ -146,6 +146,9 @@ export function render(g: CanvasRenderingContext2D, world: World, content: Conte
   drawNpcs(g, world, content, roomId, ox, oy);
   drawUnseenMarks(g, roomId, ox, oy);
   drawRecruitCalls(g, world, content, roomId, ox, oy);
+  // DRAFT (brief alarm-read-on-a-phone): the page's own mark, last over the bodies and all drawn on them, after the
+  // impact pass, so it holds still while the world shakes (draw/entities.ts, drawMyMark). Screen furniture comes after.
+  if (pv) drawMyMark(g);
   drawAlert(g, world, content, roomId, ox, oy);
   // DRAFT (brief phone-hud-legibility, second pass): the audience's caption box poked out clipped beside STAGE CLEARED; it rests while the card is up.
   if (!stageScreenUp()) drawAudience(g, world, content, roomId, ox, oy);

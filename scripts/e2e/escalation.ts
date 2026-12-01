@@ -110,6 +110,38 @@ const looked = (page: any): Promise<{ room: string; level: number; guards: numbe
     return { room: d.room, level: d.alert?.level ?? 0, guards: n('guard'), armoured: n('armoured-guard'), trike: n('guard-trike'), both, covered, banner: b?.text ?? null };
   });
 
+/**
+ * Brief alarm-read-on-a-phone: whether the page's own mark is drawn (`marked`) and, if so, whether anything was drawn
+ * over it after it (`covered`): the finished canvas in the mark's box against the pixels just after the mark was drawn
+ * (drawn record `mark.px`, kept only while `irreverents.probeMark` is set). What is visible, not only what was drawn.
+ */
+const markRead = (page: any): Promise<{ marked: boolean; covered: boolean }> =>
+  page.evaluate(() => {
+    const w = (window as any).irreverents;
+    w.probeMark = true;
+    const m = w.drawn.entities.find((e: any) => e.mine)?.mark;
+    if (!m?.px) return { marked: false, covered: false };
+    const canvas = [...document.querySelectorAll('canvas')].find((c) => c.width > 100) as HTMLCanvasElement | undefined;
+    if (!canvas) return { marked: false, covered: false };
+    const now = canvas.getContext('2d')!.getImageData(m.x, m.y, m.w, m.h).data;
+    let diff = 0;
+    for (let i = 0; i < now.length; i++) if (now[i] !== m.px[i]) diff++;
+    return { marked: true, covered: diff > 0 };
+  });
+
+/** Over `ms`, how many reads drew the page's own mark and on how many something covered it. */
+async function markFor(page: any, ms: number): Promise<{ marked: number; covered: number }> {
+  const n = { marked: 0, covered: 0 };
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    const r = await markRead(page);
+    if (r.marked) n.marked++;
+    if (r.covered) n.covered++;
+    await sleep(50);
+  }
+  return n;
+}
+
 /** Walks the page east (the stick held right) until it is in the street, or `ms` passes. */
 async function intoStreet(ph: any, ms = 12000): Promise<boolean> {
   const stick = await ph.page.evaluate(() => {
@@ -243,6 +275,10 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
         await ph.ctx.close();
         continue;
       }
+      // Brief alarm-read-on-a-phone: in the street at this level (a pile at the west door), the page's own mark is
+      // drawn and nothing is drawn over it, at the page's size, then (with the shots) at each phone size.
+      const marks = await markFor(ph.page, 2000);
+      kit.fact(`escalation-mine-marked-level${l.level}`, marks.marked > 0 && marks.covered === 0, `the page's own mark drawn on ${marks.marked} read(s) (expected 1 or more), something over it on ${marks.covered} (expected 0)`);
       if (kit.shots) {
         for (const s of [{ w: 844, h: 390 }, { w: 390, h: 664 }]) {
           await ph.page.setViewportSize({ width: s.w, height: s.h });
@@ -252,6 +288,8 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
           // (at 4, walking lets the live world climb to 5 before the shot, and the trike drives off the view).
           if (l.level === 5) await walkClear(ph);
           await ph.page.screenshot({ path: path.join(kit.out, `level${l.level}-${s.w}x${s.h}.png`) });
+          const at = await markFor(ph.page, 1000);
+          kit.fact(`escalation-mine-marked-level${l.level}-${s.w}x${s.h}`, at.marked > 0 && at.covered === 0, `the page's own mark drawn on ${at.marked} read(s) (expected 1 or more), something over it on ${at.covered} (expected 0)`);
         }
       }
       const ok = inStreet && best.level === l.level && best.armoured >= (l.level === 4 ? 1 : 2) && (l.level !== 4 || best.trike >= 1) && best.covered === 0;

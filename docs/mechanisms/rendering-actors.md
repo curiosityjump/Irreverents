@@ -35,6 +35,14 @@ the items below to their homes.
   at the feet on landing; then the `player-mark`, tinted with the player's
   colour (multiply, so a white mark keeps its shading), bobbing one pixel
   every 24 ticks out of step per body, raised over anything carried.
+  The page's OWN mark is placed here but drawn later, by `drawMyMark`,
+  which `render.ts` calls after the impact pass and the marks over people
+  (brief alarm-read-on-a-phone, `DRAFT:`): last over the bodies and all
+  drawn on them, and still while the world shakes. Its box goes on the
+  page's own record (`drawn.entities[mine].mark`); with
+  `irreverents.probeMark` set by a check, also the box's pixels just after
+  it was drawn (fact `escalation-mine-marked-*`: the finished frame must
+  match them). Other players' marks stay where they were.
   `fx-slash` for a swing: placed from the body's middle forward, mirrored
   by facing, scaled in quarter steps by `attackReach + box.w / 2`.
   A carried body mid-suplex goes over the carrier's head on an arc, and a
