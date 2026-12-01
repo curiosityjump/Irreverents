@@ -108,4 +108,14 @@ different from being a lead").
 
 ## Entries
 
-*(empty)*
+### Handoff, orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`, 2026-12-01 21:45 UTC
+
+Picked up 2026-11-25 12:20 UTC from `session_017WiGzJYBCYJ85Bj95B7ZLw`; handing off at about 661k tokens to a successor this session starts itself. **Hand off by about 600k, not 800k:** each reconnect re-sends the tool definitions (about 30k a time, 66k in the last half hour with no work done). **Everything in flight is in `docs/current-directive.md`'s "Status", "Sessions" and "Owed next", rewritten at 21:20 UTC and still true.**
+
+**Running:** one builder, `session_017WiGzJ7arF1NzidJp3U2xk`, on `handoff-prompts/alarm-read-on-a-phone.md` (Step 4; spawned 21:20 UTC; working at 21:27; budget 280k; nothing pushed yet). Vision Partner `session_017WiGzH2sJsLQebAuQnEFzS`: **not checked since the six-day stop**; check it at pickup (card, first turn, 5).
+**Armed check-ins:** none left armed by this session (its last `send_later` fired at 21:42). Arm your own.
+**Waiting on the owner (nothing blocks):** Q-014, Q-015, Q-017, Q-018, Q-019 with Vision Partner as of 2026-11-25; what he found playing on 2026-11-25; "full speed" or "stop" (one builder at a time, `DRAFT:`); whether trigger deletes are allowed. He has said nothing since "Resume the work" (~01:50 UTC, 2026-11-25).
+**In flight, not visible from the repo:** no subagent, no background run. The review worktree and run logs were in this session's scratchpad: make your own.
+**The six-day stop:** every session went quiet at about 19:08 UTC on 2026-11-25 mid-turn and restarted together at 20:25 on 2026-12-01; cause not known (the weekly limit was at warning and reset on 2026-11-30). The builder's unpushed commit survived its restart. A session's `send_later` does not survive such a stop: re-arm at once.
+**Slips of mine:** two documents pushes 19 s apart restarted the live game (nobody playing; `docs/process-observations.md`); a number written into that entry uncounted, corrected in the next commit; "21:50" written into the directive at 21:20, corrected.
+**What worked:** an Explore subagent measuring for a brief before it is written (file:line for every claim); a brief and its Sessions line in one commit, the builder's id in a second pushed 75 s later by a background `sleep 75 && git push`; a blind look that describes each shot before any question (it found the banner over the alarm's bars, which the builder's own fact had passed); telling a builder to stop at a clean point instead of starting the next item.
