@@ -11,7 +11,7 @@ the record; `docs/answers-archive.md` holds receipts up to 2026-11-23).
 ## Current sessions
 
 - **Vision Partner:** session_017WiGzH2sJsLQebAuQnEFzS (third; picked up 2026-11-24 ~14:40 UTC from session_017WiGzGHxdLq71CDUoQZz9Z, whose handoff commit is d15445f)
-- **Orchestrator:** session_017WiGzGgiMLCwNj9zptZqBz (handed off 2026-12-01 21:45 UTC; its handoff commit is the one whose message begins "Orchestrator handoff at 21:45 UTC"; it started its successor itself, which sets this line at pickup; until then messages here are forwarded)
+- **Orchestrator:** session_017WiGzFK6Zg9aJY9eVefuFW (lineage depth 6 of 8; picked up 2026-12-01 21:44 UTC from session_017WiGzGgiMLCwNj9zptZqBz, whose handoff commit is c3ba3c6)
   This line is the one address every session uses to reach the current
   orchestrator; Vision Partner's doorbell goes only here.
 - **Questions per message the owner wants:** 3 (the default; record the
