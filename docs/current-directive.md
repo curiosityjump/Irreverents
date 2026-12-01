@@ -11,10 +11,10 @@ feature.
 
 ## Status
 
-*(Orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`, 2026-12-01 21:50 UTC; picked up 2026-11-25 12:20 from `session_017WiGzJYBCYJ85Bj95B7ZLw`. Re-check with `git log --oneline 5f477bf..origin/main`.)*
+*(Orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`, 2026-12-01 21:20 UTC; picked up 2026-11-25 12:20 from `session_017WiGzJYBCYJ85Bj95B7ZLw`. Re-check with `git log --oneline 5f477bf..origin/main`.)*
 
 - **Everything stopped from 2026-11-25 about 19:08 UTC to 2026-12-01 20:25 UTC** (every session went quiet mid-turn and restarted together; cause not known; nothing landed in between). **The owner has not spoken since "Resume the work" (~01:50 UTC on 2026-11-25).**
-- **Live at 21:45 on 2026-12-01: 5f477bf, nobody playing.** Landed this tenure, in order: `clash-street` the check's (1fcb29c); the freed recruit shown right (7417324: the hauler's own face, the six shown names without "Graybox", `DRAFT:` in `docs/decisions-log.md`, an open cage behind the bodies); a scenario can start an area's alarm at a level (cfc1a0f, `seedAlert`, a seed and never a raise); the courtyard's level-4 trike row reached again (0343553); a way out at level 5 for all six heroes (1d0bb05); the ending's shots at both phone sizes (5f477bf). The owner was told each in plain words.
+- **Live at 21:11 on 2026-12-01: 5f477bf, nobody playing.** Landed this tenure, in order: `clash-street` the check's (1fcb29c); the freed recruit shown right (7417324: the hauler's own face, the six shown names without "Graybox", `DRAFT:` in `docs/decisions-log.md`, an open cage behind the bodies); a scenario can start an area's alarm at a level (cfc1a0f, `seedAlert`, a seed and never a raise); the courtyard's level-4 trike row reached again (0343553); a way out at level 5 for all six heroes (1d0bb05); the ending's shots at both phone sizes (5f477bf). The owner was told each in plain words.
 - **Full runs by this orchestrator: the table at the end of `docs/plan/step-5.md`.** Last: 5f477bf, build, check, gates 6 of 6 green, e2e 189 ok, 0 red. Reds that come and go: `beaten-gone` (red at 1fcb29c, green since), `outpost-break` and `struck-own` (builders' runs only).
 - **Three blind looks by subagents this tenure**: the recruit's shots (`docs/plan/step-13.md`, Briefs), and the escalation's at 5f477bf (`docs/plan/step-4.md`, "Third blind look"): the ending's banner covers the alarm's bars (all of them upright), no shot shows a bell or a bar going out, level 4's trike is still a fragment with no driver, the hero is lost in the level-4 pile upright.
 - **Found, not fixed:** the flyer has no way out by the west at level 5 (an armoured guard follows into the throne room; his way out is the courtyard door); the trike's driver strikes his own trike; the camp's open cage and "Skirmisher joins!" have no check and an old shot (the tried fact's hold breaks at 55-63%, by whom not known); the art tool rewrites four `content/decor` files; `npm run check:deployed` returns FAILED at once without waiting; the hauler has no level-3 way-out scenario.
@@ -22,8 +22,8 @@ feature.
 
 ## Sessions
 
-*(21:50 UTC on 2026-12-01, by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`, at about 600k tokens: hand off near 800k. All report to the session on the Orchestrator line of `docs/questions-for-the-owner.md`. Every spawn: model `claude-opus-5-5`, `blob_limit_kb: 150`.)*
-**Running (1 builder, no lead):** the builder for `alarm-read-on-a-phone.md` (Step 4), spawned right after this commit: its id is on Step 4's status line in `docs/plan.md` and under Step 4's "Briefs" (budget 280k). Vision Partner `session_017WiGzH2sJsLQebAuQnEFzS` (not checked since the stop; Q-014, Q-015, Q-017, Q-018, Q-019 open on 2026-11-25; nothing in the outbox or inbox all tenure).
+*(21:20 UTC on 2026-12-01, by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`, at about 600k tokens: hand off near 800k. All report to the session on the Orchestrator line of `docs/questions-for-the-owner.md`. Every spawn: model `claude-opus-5-5`, `blob_limit_kb: 150`.)*
+**Running (1 builder, no lead):** the builder for `alarm-read-on-a-phone.md` (Step 4), `session_017WiGzJ7arF1NzidJp3U2xk`, spawned 21:20 UTC (budget 280k). Vision Partner `session_017WiGzH2sJsLQebAuQnEFzS` (not checked since the stop; Q-014, Q-015, Q-017, Q-018, Q-019 open on 2026-11-25; nothing in the outbox or inbox all tenure).
 **One builder at a time** (`docs/decisions-log.md`, 2026-11-25, "Capacity", `DRAFT:`). The weekly limit reset on 2026-11-30; on 2026-12-01 sessions read `five_hour` `allowed`. Whether to widen is the next orchestrator's call from `rate_limit_info`; "full speed" or "stop" from the owner changes it.
 **Archived this tenure (3):** the reds' fourth builder, the recruit's builder, the alarm-at-a-level builder. Idle: Step 5's lead `session_017WiGzJfkNbzJfpRVPhWoeK`. Past orchestrators only forward; never archive them.
 **Backstop:** the orchestrator's own `send_later` "Irreverents orchestrator check-in" (30-45 minutes). `delete_trigger` was refused by a permission check for the predecessor; not tried this tenure.
@@ -32,7 +32,7 @@ feature.
 
 ## Owed next
 
-*(In order, 21:50 UTC on 2026-12-01, by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`.)*
+*(In order, 21:20 UTC on 2026-12-01, by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`.)*
 1. Whatever the owner says first.
 2. **The running builder (`alarm-read-on-a-phone.md`):** when a push lands, tell the owner; when it stops, archive it, a full re-run at the tip, a blind look at the re-taken shots, a row in `docs/plan/step-5.md`; delete the brief only if its whole order is done and green. `alert-starts-at-a-level.md` is reviewed (re-run and look at 5f477bf) and kept only for its two leftovers, both carried into the new brief: delete it when that brief closes.
 3. **Then one builder at a time, in this order** (`DRAFT:` the orchestrator's ranking; each needs a brief written first): (a) the camp's twin of the open-cage and banner facts and its shots (`recruit-shown-right.md`, "Follow-up"), with the hauler's level-3 way out; (b) guards meet bad guys push 3, the courtyard gate (`guards-meet-bandits.md` has Landed so far); (c) the castle street's mirrored top upright and the quarry planks' translucent box; (d) the trike's stars, its arrow, a witness reaction drawn; (e) the door grace at the street's throne-room door; (f) `beaten-gone` and the 8 closing full runs (`e2e-intermittent-reds.md`).
