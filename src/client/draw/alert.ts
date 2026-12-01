@@ -36,6 +36,7 @@ const SIGN = ['.....#.....', '....###....', '....#.#....', '...##.##...', '...##
 function drawPipStrip(g: CanvasRenderingContext2D, x: number, y: number, slots: number): void {
   const left = x - SIGN_W - 2;
   const w = SIGN_W + slots * 12 + 3;
+  stripBox = { x: left - 1, y: y - 2, w: w + 2, h: 14 };
   g.fillStyle = INK;
   g.fillRect(left - 1, y - 2, w + 2, 14);
   g.fillStyle = '#e09a1e';
@@ -101,7 +102,16 @@ function drawMeter(g: CanvasRenderingContext2D, x: number, y: number, level: num
 // `bell` (additive, the fifth town-tiers builder): a ringing bell's bar in this room, its progress 0..1, or null;
 // a call for help is a bell or a whistle (D-063), and the checks read either (docs/decisions-log.md, the tiers fact).
 // `dropped` (additive, push 3): the level a drop came from while its bar still blinks, else null (the checks read it).
-let shown: { level: number; whistle: number | null; bell?: number | null; dropped?: number | null } = { level: 0, whistle: null, bell: null };
+// `strip` (additive, brief alarm-read-on-a-phone): the strip's drawn box in game px, or null when it is not drawn;
+// banners keep clear of it (render.ts, alertStrip) and the escalation facts compare it with the banner's box.
+let shown: { level: number; whistle: number | null; bell?: number | null; dropped?: number | null; strip?: Box | null } = { level: 0, whistle: null, bell: null, strip: null };
+type Box = { x: number; y: number; w: number; h: number };
+/** The strip's box as drawn this frame (set by drawPipStrip), null when it is not drawn. */
+let stripBox: Box | null = null;
+/** The bars' strip as drawn on the last frame, null when none: what a banner keeps clear of (render.ts). */
+export function alertStrip(): Box | null {
+  return stripBox;
+}
 /** No banner for the level a page finds when it first draws (joining a game mid-alert is not the moment). */
 let drawnOnce = false;
 
@@ -113,7 +123,7 @@ function shownLevel(world: World, roomId: string): { level: number; area: string
 }
 
 /** The pips and the whistle's gauge drawn on the last frame: `level` (0 to the area's most, maxAlert) and `whistle`, a whistling guard's progress 0..1 in this room, or null. */
-export function drawnAlert(): { level: number; whistle: number | null; bell?: number | null; dropped?: number | null } {
+export function drawnAlert(): { level: number; whistle: number | null; bell?: number | null; dropped?: number | null; strip?: Box | null } {
   return shown;
 }
 
@@ -198,6 +208,8 @@ export function drawBells(g: CanvasRenderingContext2D, world: World, content: Co
  * level is that many lit pips followed by unlit ones up to the most.
  */
 export function drawAlert(g: CanvasRenderingContext2D, world: World, content: Content, roomId: string, ox: number, oy: number): void {
+  stripBox = null;
+  shown = { ...shown, strip: null };
   const room = content.rooms[roomId];
   if (!room) return;
   let bell: number | null = null;
@@ -257,7 +269,7 @@ export function drawAlert(g: CanvasRenderingContext2D, world: World, content: Co
   drawnOnce = true;
   lastLevel = level;
   if (level > 0 && area) lastArea = area;
-  shown = { level, whistle, bell, dropped: world.tick - droppedAt < GLOW_TICKS ? droppedFrom : null };
+  shown = { level, whistle, bell, dropped: world.tick - droppedAt < GLOW_TICKS ? droppedFrom : null, strip: null };
   if (level <= 0) {
     // The last bar going out still blinks on its strip before the strip goes.
     if (world.tick - droppedAt < GLOW_TICKS && lastArea) {
@@ -265,6 +277,7 @@ export function drawAlert(g: CanvasRenderingContext2D, world: World, content: Co
       drawPipStrip(g, PX(), PY(), most);
       drawMeter(g, PX(), PY(), 0, 1e9, most, world.tick, { at: droppedFrom - 1, age: world.tick - droppedAt });
     }
+    shown.strip = stripBox;
     return;
   }
   // DRAFT (brief phone-hud-legibility, 2026-11-24: the pips under the plate read as hearts or balloons):
@@ -273,6 +286,7 @@ export function drawAlert(g: CanvasRenderingContext2D, world: World, content: Co
   const most = area ? maxAlert(content, area) : MAX_ALERT;
   const slotsShown = lookDef(content, 'alert-pip') && lookDef(content, 'alert-pip-off') ? Math.max(level, most) : level;
   drawPipStrip(g, PX(), PY(), PIP_LOOKS ? slotsShown : Math.max(level, most));
+  shown.strip = stripBox;
   if (!PIP_LOOKS) {
     drawMeter(g, PX(), PY(), level, world.tick - litAt, most, world.tick, world.tick - droppedAt < GLOW_TICKS ? { at: droppedFrom - 1, age: world.tick - droppedAt } : undefined);
     return;

@@ -151,11 +151,13 @@ into the shared documents.
   found, a hero freed); `render()` draws the queue last. One at a time, in
   the order queued, two seconds each by default (`BANNER_FRAMES`); a key
   already waiting or up is ignored; at most four wait. Centred across the
-  top, never over the controls; when it would overlap the party plate it moves
-  beside it on the top row if it still ends short of the view's last 16% (`RIGHT_KEEP`: Switch and sound sit there),
-  else it drops below the plate (an upright phone). `INTENT:` it takes no input and
+  top, never over the controls; when it would overlap the party plate, or the
+  alarm's bars on their strip under it (`alertStrip()` from `draw/alert.ts`;
+  `render.ts` passes one box around both, brief alarm-read-on-a-phone, `DRAFT:`), it moves
+  beside that box on the top row if it still ends short of the view's last 16% (`RIGHT_KEEP`: Switch and sound sit there),
+  else it drops below it (an upright phone; with the bars up, below the bars). `INTENT:` it takes no input and
   stops nothing; it goes by itself. The page's record:
-  `drawn.banner` (`{ key, text }`), and `drawn.levels.banner` stays the
+  `drawn.banner` (`{ key, text, x, y, w, h }`: its drawn box, edge included, game px), and `drawn.levels.banner` stays the
   level's name while a `level:` banner is up. The level's name moved here
   from `draw/levels.ts` (Step 14 slice A's own drawing, now a queued entry).
 - **The party plate** (Step 19, `src/client/draw/hud.ts`): top-left, the

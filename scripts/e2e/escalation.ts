@@ -97,11 +97,17 @@ function freePort(): Promise<number> {
 }
 
 /** What the page drew: the pips (`level`, of the area's most), and the watch in the street by kind. */
-const looked = (page: any): Promise<{ room: string; level: number; guards: number; armoured: number; trike: number }> =>
+// Brief alarm-read-on-a-phone: `covered`, a banner's drawn box overlapping the bars' strip's on this frame (both in game
+// px, from the drawn record: drawn.banner's x, y, w, h and drawn.alert.strip); `both`, both were drawn.
+const looked = (page: any): Promise<{ room: string; level: number; guards: number; armoured: number; trike: number; both: boolean; covered: boolean; banner: string | null }> =>
   page.evaluate(() => {
     const d = (window as any).irreverents.drawn;
     const n = (k: string): number => d.entities.filter((e: any) => e.kind === k).length;
-    return { room: d.room, level: d.alert?.level ?? 0, guards: n('guard'), armoured: n('armoured-guard'), trike: n('guard-trike') };
+    const b = d.banner;
+    const s = d.alert?.strip;
+    const both = !!(b && s && b.w !== undefined);
+    const covered = both && b.x < s.x + s.w && b.x + b.w > s.x && b.y < s.y + s.h && b.y + b.h > s.y;
+    return { room: d.room, level: d.alert?.level ?? 0, guards: n('guard'), armoured: n('armoured-guard'), trike: n('guard-trike'), both, covered, banner: b?.text ?? null };
   });
 
 /** Walks the page east (the stick held right) until it is in the street, or `ms` passes. */
@@ -183,10 +189,12 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
       if (l.size) await ph.page.setViewportSize({ width: l.size.w, height: l.size.h });
       await settle(ph);
       // Over 2 s, the most of each the page draws (people walk in and out of view).
-      const best = { level: 0, guards: 0, armoured: 0, trike: 0 };
+      const best = { level: 0, guards: 0, armoured: 0, trike: 0, both: 0, covered: 0 };
       const t0 = Date.now();
       while (Date.now() - t0 < 2000) {
         const s = await looked(ph.page);
+        if (s.both) best.both++;
+        if (s.covered) best.covered++;
         if (s.room === 'castle-street') {
           best.level = Math.max(best.level, s.level);
           best.guards = Math.max(best.guards, s.guards);
@@ -199,13 +207,16 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
         // Over 10 s from the street: the most pips drawn, whether the bar that went out blinked (drawn.alert.dropped),
         // the level after, and the banners drawn.
         const words = calmWords[l.code] ?? '';
-        const seen = { most: 0, dropped: 0, after: 99, banner: false };
+        const seen = { most: 0, dropped: 0, after: 99, banner: false, both: 0, covered: 0 };
         const t1 = Date.now();
         while (Date.now() - t1 < 10000) {
           const d = await ph.page.evaluate(() => {
             const r = (window as any).irreverents.drawn;
             return { level: r.alert?.level ?? 0, dropped: r.alert?.dropped ?? null, banner: r.banner?.text ?? null, room: r.room };
           });
+          const v = await looked(ph.page);
+          if (v.both) seen.both++;
+          if (v.covered) seen.covered++;
           if (d.room === 'castle-street') {
             seen.most = Math.max(seen.most, d.level);
             if (d.dropped === l.level) seen.dropped++;
@@ -219,13 +230,16 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
           }
           await sleep(50);
         }
-        const ok = inStreet && seen.most === l.level && seen.after === l.level - 1 && seen.dropped > 0 && seen.banner;
-        kit.fact(l.size ? `escalation-ending-${l.size.w}x${l.size.h}` : 'escalation-calm', ok, `in the street (${inStreet}) the page drew ${seen.most} pip(s) at most (expected ${l.level}), then ${seen.after} (expected ${l.level - 1}); the bar that went out blinked on ${seen.dropped} read(s) (expected 1 or more); the banner "${words}" ${seen.banner ? 'was' : 'was NOT'} drawn`);
+        // Brief alarm-read-on-a-phone: what is visible, not only what was drawn. A banner with the strip up must sit
+        // clear of it (its box never overlaps the strip's), and the two must have been up together at least once.
+        const clear = seen.both > 0 && seen.covered === 0;
+        const ok = inStreet && seen.most === l.level && seen.after === l.level - 1 && seen.dropped > 0 && seen.banner && clear;
+        kit.fact(l.size ? `escalation-ending-${l.size.w}x${l.size.h}` : 'escalation-calm', ok, `in the street (${inStreet}) the page drew ${seen.most} pip(s) at most (expected ${l.level}), then ${seen.after} (expected ${l.level - 1}); the bar that went out blinked on ${seen.dropped} read(s) (expected 1 or more); the banner "${words}" ${seen.banner ? 'was' : 'was NOT'} drawn; a banner was up with the strip on ${seen.both} read(s) (expected 1 or more), over it on ${seen.covered} (expected 0)`);
         await ph.ctx.close();
         continue;
       }
       if (l.town) {
-        kit.fact('escalation-town', inStreet && best.level === l.level, `in the street (${inStreet}), its own alert 4, with the courtyard at 5 by a report there, the page drew ${best.level} pip(s) lit (expected the town's ${l.level})`);
+        kit.fact('escalation-town', inStreet && best.level === l.level && best.covered === 0, `in the street (${inStreet}), its own alert 4, with the courtyard at 5 by a report there, the page drew ${best.level} pip(s) lit (expected the town's ${l.level}); a banner over the strip on ${best.covered} read(s) (expected 0)`);
         await ph.ctx.close();
         continue;
       }
@@ -240,8 +254,8 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
           await ph.page.screenshot({ path: path.join(kit.out, `level${l.level}-${s.w}x${s.h}.png`) });
         }
       }
-      const ok = inStreet && best.level === l.level && best.armoured >= (l.level === 4 ? 1 : 2) && (l.level !== 4 || best.trike >= 1);
-      kit.fact(`escalation-level${l.level}`, ok, `in the street (${inStreet}) the page drew ${best.level} pip(s) lit (expected ${l.level}), ${best.guards} guard(s), ${best.armoured} armoured guard(s)${l.level === 4 ? ` and ${best.trike} trike(s) (expected 1 or more)` : ''}`);
+      const ok = inStreet && best.level === l.level && best.armoured >= (l.level === 4 ? 1 : 2) && (l.level !== 4 || best.trike >= 1) && best.covered === 0;
+      kit.fact(`escalation-level${l.level}`, ok, `in the street (${inStreet}) the page drew ${best.level} pip(s) lit (expected ${l.level}), ${best.guards} guard(s), ${best.armoured} armoured guard(s)${l.level === 4 ? ` and ${best.trike} trike(s) (expected 1 or more)` : ''}; a banner over the strip on ${best.covered} read(s) (expected 0)`);
       await ph.ctx.close();
     }
   } finally {

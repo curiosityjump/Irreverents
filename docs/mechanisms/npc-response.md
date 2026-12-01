@@ -547,9 +547,10 @@ area last shown above 0; no `calm`, no banner). While the shown level is
 at its most in a town of more than three levels (all-out), every working
 bell in view swings as if rung (`allOut`): drawn only, it raises nothing
 (D-063), and it makes no sound (the audio lane's). `drawn.alert`
-`{ level, whistle, bell, dropped }` is the record the checks read (`bell`:
+`{ level, whistle, bell, dropped, strip }` is the record the checks read (`bell`:
 a ringing bell's bar in the room, 0..1, or null; `dropped`: the level a
-drop came from while its bar blinks, else null).
+drop came from while its bar blinks, else null; `strip`: the strip's drawn
+box, game px, or null; banners keep clear of it, `rendering-world.md`, "Banners").
 
 **One town (the escalating guard response, push 2, `DRAFT:`;
 `docs/decisions-log.md`, "Step 4: one town").** Every castle-town room a
@@ -609,7 +610,9 @@ the shots, `docs/plan/step-4-shots/escalation/`; control
 `E2E_ESCALATION_ROWS=3`; `escalation-calm` and `escalation-ending-<w>x<h>`,
 the town cooling from 2 and from 1 on worlds built with `seedAlert()`, the
 ending shot at both phone sizes while the last bar blinks and the last
-banner shows; a save's code must be a game code, `src/net/game-code.ts`:
+banner shows; every row also counts reads where a banner's drawn box
+overlaps the strip's and must see none, and the calm and ending rows must
+see the two up together, brief alarm-read-on-a-phone; a save's code must be a game code, `src/net/game-code.ts`:
 no digits, no I, L or O),
 `-both-doors`, `-cap-holds`, `-cools-and-leaves`, `-raging-guard-whistles`,
 `-pips-cross-a-door` (the `alert` fact's `"shown": true` reads

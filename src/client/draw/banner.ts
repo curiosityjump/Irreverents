@@ -35,7 +35,8 @@ export interface Banner {
 
 let waiting: Banner[] = [];
 let current: (Banner & { until: number }) | null = null;
-let shown: { key: string; text: string } | null = null;
+/** `x`, `y`, `w`, `h` (additive, brief alarm-read-on-a-phone): the banner's drawn box, edge included, in game px. */
+let shown: { key: string; text: string; x?: number; y?: number; w?: number; h?: number } | null = null;
 
 /** Adds a banner to the queue (ignored when the same key is already waiting or up). */
 export function queueBanner(b: Banner): void {
@@ -45,13 +46,13 @@ export function queueBanner(b: Banner): void {
 }
 
 /** The banner up on the last frame drawn, for the page's drawn record; null when none. */
-export function drawnBanner(): { key: string; text: string } | null {
+export function drawnBanner(): { key: string; text: string; x?: number; y?: number; w?: number; h?: number } | null {
   return shown;
 }
 
 /**
  * Draws the banner that is up (taking the next when its time is over),
- * centred across the top, below `clearOf` (the party plate) when it would
+ * centred across the top, below `clearOf` (the party plate, and the alarm's bars' strip when they are up: render.ts) when it would
  * overlap it. Screen furniture: called last in render.ts.
  */
 export function drawBanners(g: CanvasRenderingContext2D, viewW: number, frame: number, clearOf?: { x: number; y: number; w: number; h: number }): void {
@@ -89,7 +90,7 @@ export function drawBanners(g: CanvasRenderingContext2D, viewW: number, frame: n
     g.fillStyle = current.color ?? LIGHT;
     g.fillText(text, x + 8, y + 4);
   }
-  shown = { key: current.key, text };
+  shown = { key: current.key, text, x: x - 1, y: y - 1, w: w + 2, h: h + 2 };
 }
 
 /** For a page that starts over (a new world): nothing carried across. */

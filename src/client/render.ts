@@ -1,7 +1,7 @@
 import { drawRecruitCalls, drawRecruitFlash, drawRecruits } from './draw/recruits.ts';
 import type { Content } from '../content/types.ts';
 import type { World } from '../sim/types.ts';
-import { drawAlert, drawBells } from './draw/alert.ts';
+import { alertStrip, drawAlert, drawBells } from './draw/alert.ts';
 import { drawAudience } from './draw/audience.ts';
 import { drawAway } from './draw/away.ts';
 import { drawCantina, drawCantinaBell, drawDoorRefused } from './draw/cantina.ts';
@@ -159,7 +159,10 @@ export function render(g: CanvasRenderingContext2D, world: World, content: Conte
   plateBox = plate; // the camera keeps a thrower out from under it next frame (camera.ts)
   // An arrow at the picture's edge for a thrower aiming at you from outside it (draw/aim-edge.ts).
   if (pv) noteAimMarks(drawAimEdges(g, world, content, roomId, ox, oy, W, H, mine, plate, pv.frame));
-  if (pv) drawBanners(g, W, pv.frame, plate);
+  // DRAFT (brief alarm-read-on-a-phone: upright, "The watch gives up the search" sat on the alarm's bars and hid them):
+  // a banner keeps clear of the plate AND the bars' strip under it, one box around both (the same `clearOf` rule: beside
+  // it on the top row where that fits, else below it). The legend's picture keeps to the plate alone, as before.
+  if (pv) drawBanners(g, W, pv.frame, around(plate, alertStrip()));
   if (pv) drawLegendPicture(g, content, W, plate); // Step 7 push 3: a new legend's picture under its banner (draw/hall.ts)
   // Step 13: a freed hero's face flashing beside the plate (draw/recruits.ts).
   if (pv) drawRecruitFlash(g, content, pv.frame);
@@ -168,4 +171,12 @@ export function render(g: CanvasRenderingContext2D, world: World, content: Conte
   // Step 22 push 4: STAGE CLEARED over everything; Continue is a DOM button (draw/stage.ts).
   if (pv) drawStage(g, content, W, H, pv.frame);
   return { x: -ox, y: -oy };
+}
+
+/** The smallest box around both (either may be missing). */
+function around(a?: { x: number; y: number; w: number; h: number }, b?: { x: number; y: number; w: number; h: number } | null): { x: number; y: number; w: number; h: number } | undefined {
+  if (!a || !b) return a ?? b ?? undefined;
+  const x = Math.min(a.x, b.x);
+  const y = Math.min(a.y, b.y);
+  return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y };
 }

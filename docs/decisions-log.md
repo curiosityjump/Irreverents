@@ -807,3 +807,10 @@ document as a decision of theirs.
 - **Why this way:** a blind look read "Graybox Hauler joins!" as a fault a player sees; "Graybox" is a builder's word. `DRAFT:` the role word alone ("Hauler", "Skirmisher", ...): it is not a proposed name (the library's names stay proposals, only the owner promotes one), and a shown name is data, never an id.
 - **To change it:** the `name` field of each `content/characters/<id>.json`; ids are untouched.
 - **Where:** `handoff-prompts/recruit-shown-right.md`; `docs/plan/step-13.md`, "Briefs".
+
+### 2026-12-01 · An alarm's banner never covers the alarm's bars: upright it drops below them
+- **Decided by:** builder, brief `handoff-prompts/alarm-read-on-a-phone.md` (Step 4), `session_017WiGzJ7arF1NzidJp3U2xk`
+- **Instead of asking:** where the top banner ("The watch gives up the search", "joins!", a level's name) goes when the alarm's bars are up under the party plate.
+- **Why this way:** the owner's confirmed rule for phones (legible pixels) and the brief's "the bars are never under a banner, at any size". `DRAFT:` the banner keeps clear of one box around the plate and the bars together, by the rule it already had for the plate alone: beside them on the top row where that fits, else just under the bars (both phone sizes do the latter today). The words are unchanged.
+- **To change it:** one line in `src/client/render.ts` (the box passed to `drawBanners`); revert the commit to go back to clearing the plate only.
+- **Where:** `docs/mechanisms/rendering-world.md`, "Banners".
