@@ -266,7 +266,8 @@ for later, as the step suggests.
 
 ## Briefs
 
-- `handoff-prompts/alert-starts-at-a-level.md` (written 2026-11-25 by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`): a scenario field that starts an area's alarm at a level (a seed, never a second raise), then the courtyard's trike row, a way out at 5 for the five heroes without one, the ending's phone shots and level 4 re-taken, the undercroft's report if cheap. Decided there; the hero in a pile is left for a later brief. Spawned 15:30 UTC: builder `session_017WiGzH9pG4jH1CRRZkj8RJ`.
+- `handoff-prompts/alert-starts-at-a-level.md` (written 2026-11-25 by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`): a scenario field that starts an area's alarm at a level (a seed, never a second raise), then the courtyard's trike row, a way out at 5 for the five heroes without one, the ending's phone shots and level 4 re-taken, the undercroft's report if cheap. Decided there; the hero in a pile is left for a later brief. Builder `session_017WiGzH9pG4jH1CRRZkj8RJ`, 2026-11-25 15:30 to 2026-12-01 20:30 UTC (a six-day stop in between), archived: cfc1a0f, 0343553, 1d0bb05, 5f477bf (pushes 1 to 4; level 4 not re-taken, push 5 not attempted). Reviewed by the orchestrator by a full re-run in a clean worktree at 5f477bf (build, check, gates 6 of 6 green; e2e 189 ok, 0 red; six `escalation-*` facts among them) and one blind look ("Third blind look", below); diff not read. The brief is kept until `alarm-read-on-a-phone.md` closes.
+- `handoff-prompts/alarm-read-on-a-phone.md` (written 2026-12-01 by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`): the ending's banner off the alarm's bars, the player's own marker over a pile, level 4 shot with the trike and its driver, the driver striking his own trike, the undercroft's report if budget remains.
 
 - `escalating-guard-response.md`: done as briefed, three pushes (e940b12 five levels in the castle street; a4f9885 the alarm is the whole castle town's; 7929998 the ending). Reviewed by orchestrator `session_017WiGzJYBCYJ85Bj95B7ZLw` by a full re-run at 18bf07b (build, check, gates 6 of 6 green; e2e 183 ok, one red, `clash-street`, not this brief's) and two blind looks (`docs/plan/step-8.md`, last section; "Second blind look" below). Brief deleted 2026-11-25 by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`. Its leftovers are in `docs/current-directive.md`, "Owed next" 3b.
 
@@ -941,6 +942,17 @@ One subagent (opus), shots fetched from `origin/main` at 18bf07b, each described
 
 Owed to the next builder here, with the unpushed patch (`docs/plan/step-4-patches/heroes-over-crowd.patch`, notes at 18bf07b, "Heroes drawn over the crowd"): the ending's shots at both phone sizes (a blink, the last banner, the bells); level 4 re-taken with the trike and its driver in frame; a way to tell the hero in a pile that is not draw order (the builder found the looked-at pile already drew him last: it was clutter).
 
+
+## Third blind look (2026-12-01, at 5f477bf)
+
+One subagent, shown `docs/plan/step-4-shots/escalation/*.png` (7 files) and asked to describe each before any question; it read no code or documents first. Asked by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`.
+
+- **The ending** (`ending-844x390.png`, `ending-390x664.png`): the banner "The watch gives up the search" covers the alarm's bars: upright it sits exactly where the strip is and hides all of it; sideways it starts where the strip ends and only 4 of the 5 slots show (the calm shot shows 5). One short lit bar; nothing in a still shows a bar going out. No bell could be identified in any shot (the builder notes say bells are drawn only at the town's most, and that a level-5 shot shows one mid-swing: the look did not find it).
+- **Level 4** (`level4-*`, not re-taken): the trike is a red, gold and blue fragment at the left edge that would not be recognised as a vehicle, no driver. Sideways the hero's marker shows but he is merged with a second helmeted body; upright he is lost under starburst hit effects and lock-on brackets and his marker cannot be found.
+- **Level 5 and calm:** the hero is found at once, alone under the stall's awning; 5 bars lit, the tallest pink; upright the guards and the hooded figure are clipped at the screen's edges. "Only the guard still looks" touches the strip's end without covering it.
+- **Everywhere:** all text legible, "PLAYS EITHER WAY UP" included; the bars read clearly while rising (1, 4, 5 lit).
+
+Owed, briefed in `handoff-prompts/alarm-read-on-a-phone.md`: the banner off the bars with a fact that compares rectangles on the page, the player's own marker over a pile, level 4 re-taken.
 
 ## Alert starts at a level: builder notes
 
