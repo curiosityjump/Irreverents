@@ -158,6 +158,7 @@ export async function quarryFacts(kit: Kit): Promise<void> {
     }
     fact('quarry-ridge-cross', toTower, `by touch alone (hops east, one running jump over the chasm, hops on), a phone crossed the ridge into the tower (${toTower}; now in ${await room(ph)})`);
     let top = false;
+    let toDepot = false;
     if (toTower) {
       await shots(ph, dir, 'tower-foot');
       const t = await ph.page.evaluate(() => {
@@ -166,22 +167,38 @@ export async function quarryFacts(kit: Kit): Promise<void> {
         return { tile: irr.content.rooms['quarry-tower'].tile, w: box.w, h: box.h };
       });
       // The tower's one-way ledges overlap over columns 8-11 (its `//`): jumping on the spot there climbs them to the top floor (row 5).
-      await standAt(ph, 10 * t.tile - t.w / 2, 1);
-      const end = Date.now() + 40000;
+      const climbAt = 10 * t.tile - t.w / 2;
+      await standAt(ph, climbAt, 1);
+      // INTENT (handoff-prompts/tower-climb-red.md; docs/plan/step-24.md, "tower-climb-red"): since the heavy and the low
+      // fighter walk beats (75f3d88) a guard can strike the climber off the overlap columns onto a ledge no jump on the spot
+      // leaves, or the top floor's fighters knock him back down the shaft as he walks east. A player walks back to the
+      // overlap and climbs again, so the page does too, by the stick and the jump button only, within the old 40 s + 15 s.
+      // Only jumps raise him; the facts below still need the top floor reached and the depot's doorway walked through.
+      const end = Date.now() + 55000;
       while (Date.now() < end) {
-        const m = await me(ph);
-        if (m.y + t.h <= 5 * t.tile + 2) {
-          top = true;
+        const where = await room(ph);
+        if (where === 'quarry-depot') {
+          toDepot = true;
           break;
         }
+        if (where !== 'quarry-tower') break;
+        const m = await me(ph);
+        if (m.y + t.h <= 5 * t.tile + 2) {
+          if (!top) await shots(ph, dir, 'tower-top');
+          top = true;
+          if (await walkInto(ph, 1, 'quarry-depot', 3000)) {
+            toDepot = true;
+            break;
+          }
+          continue;
+        }
+        if (Math.abs(m.x - climbAt) > 12) await standAt(ph, climbAt, 1);
         await tap(ph, 'jump', 250);
         await sleep(450);
       }
-      if (top) await shots(ph, dir, 'tower-top');
     }
-    const toDepot = top && (await walkInto(ph, 1, 'quarry-depot', 15000));
     const post = toDepot ? await ph.page.evaluate(() => (window as any).irreverents.drawn.signalers.find((s: any) => s.id === 'depot-horn-post')?.state ?? 'not drawn') : 'not reached';
-    fact('quarry-depot-in', toDepot && post !== 'not drawn', `by touch alone, a phone climbed the tower by jumps on the spot (${top}) and walked east into the depot (${toDepot}), which draws its horn post (${post})`);
+    fact('quarry-depot-in', toDepot && post !== 'not drawn', `by touch alone, a phone climbed the tower by jumps on the spot, walking back to the overlap when struck off it (${top}), and walked east into the depot (${toDepot}), which draws its horn post (${post})`);
     if (toDepot) {
       // DRAFT: looks only, never a fact: the depot as a first-time player walking in sees it (docs/plan/step-16.md, "Measure").
       await shots(ph, dir, 'depot-door');

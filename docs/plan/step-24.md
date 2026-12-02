@@ -666,3 +666,31 @@ By a subagent reading all 15 shots in `docs/plan/step-24-shots/1b/` at phone siz
   generator (simulate, find each end's arrival ticks, sample row and span
   every 20 ticks, a doorway `people` fact); it is not committed. Its facts
   are what to copy for the next room.
+
+### tower-climb-red (builder, 2026-12-02)
+
+- **Finding.** Quarry facts alone (a scratchpad runner, not committed), three times at 164820f's placements and
+  three at 2b93fb1's: **6 of 6 green**, because 5 of the 6 phones came into the tower at the top (by the shelf
+  door from the ridge's hops) and never climbed. A deterministic sim sweep (hero at the tower's foot at every
+  phase of the guards' routines, jumping on the spot at column 10 as the e2e does): **2b93fb1 60 of 60** reach
+  the top and the depot, **164820f 38 of 60** (grappler 41, infiltrator 39, brawler 38). With every phone forced
+  in at the foot (the tower's two west doors' letters swapped in a local build, never committed), the old e2e
+  was **1 of 3**.
+- **Cause: the beats.** The heavy (14 west to 10) and the low fighter (5 east to 9) now walk into the columns
+  where the ledges overlap (8-11). Trace, arrival at tick 390 with the heavy's beat 14 to 12: the hero comes up
+  through the heavy's plank as the heavy walks along it, is struck at tick 345, flies west to x 16 and lands on
+  the low west ledges (columns 3-4), where no jump on the spot reaches an overlapping ledge again. A second way,
+  seen in a forced-foot browser run: on the top floor, walking east, the top fighters knock him back down the
+  shaft, and he lies at the foot with the stick held east until the 15 s ran out.
+- **Beats can't fix it.** Shorter beats were tried, the other guard left on its old routine each time (hero,
+  40 arrivals): heavy to 12: 29; heavy to 13: 32; low fighter to 7 (either facing): 29; low fighter to 6: 37;
+  both short: 29. Any beat for either guard costs arrivals. Leaving the two standing makes 10 of 30 walk, under
+  the slice's 12.
+- **What changed: the e2e only, where it relied on guards standing still.** It assumed a climber is never
+  moved off the overlap. Now, below the top floor, the page walks back to column 10 (stick) and jumps again;
+  on the top floor it walks east 3 s at a time, climbing again if struck down; 55 s in all (the old 40 + 15).
+  Only jumps raise him, and the fact still needs the top floor reached and the depot doorway walked through.
+  Sim with walk-back, all four beats: hero 40 of 40, grappler 40 of 40. Browser, forced foot: 3 of 3 (15-17
+  blows taken on the way up). No beat changed.
+- **Not verified:** the infiltrator and brawler by the sim with walk-back (only hero and grappler were swept).
+  **Owner's, by playing:** whether a climb with that many blows is a good fight or too much.
