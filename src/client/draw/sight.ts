@@ -35,12 +35,10 @@ export interface DrawnBand {
   cells: number;
 }
 let drawnBands: DrawnBand[] = [];
-/** An unseen mark drawn: who did the deed, where (room px); `box`, added by brief yours-in-front: its drawn box, game px. */
-type DrawnUnseen = { by: string; x: number; y: number; box?: { x: number; y: number; w: number; h: number } };
-let drawnMarks: DrawnUnseen[] = [];
+let drawnMarks: { by: string; x: number; y: number }[] = [];
 
 /** What the last frame drew, for `window.irreverents.drawn.sight`. */
-export function drawnSight(): { bands: DrawnBand[]; unseen: DrawnUnseen[] } {
+export function drawnSight(): { bands: DrawnBand[]; unseen: { by: string; x: number; y: number }[] } {
   return { bands: drawnBands, unseen: drawnMarks };
 }
 
@@ -87,14 +85,8 @@ export function watchSightEvents(latest: { tick: number; events: readonly SimEve
   }
 }
 
-/** DRAFT (brief yours-in-front, item 4): px kept between an unseen mark moved off the page's own mark and that mark's rim. */
-const CLEAR_OF_MINE = 2;
-
-/**
- * Over the bodies, with the marks over heads: the unseen marks in this room. `mine`: the page's own mark's box this
- * frame (game px), or null.
- */
-export function drawUnseenMarks(g: CanvasRenderingContext2D, roomId: string, ox: number, oy: number, mine?: { x: number; y: number; w: number; h: number } | null): void {
+/** Over the bodies, with the marks over heads: the unseen marks in this room. */
+export function drawUnseenMarks(g: CanvasRenderingContext2D, roomId: string, ox: number, oy: number): void {
   marks = marks.filter((m) => m.until > frameNow);
   drawnMarks = [];
   for (const m of marks) {
@@ -102,20 +94,11 @@ export function drawUnseenMarks(g: CanvasRenderingContext2D, roomId: string, ox:
     const left = m.until - frameNow;
     const rise = Math.floor((MARK_FRAMES - left) / 10);
     const x = Math.round(ox + m.x);
+    const y = Math.round(oy + m.y) - 22 - rise;
     const art = look('unseen');
-    // The drawn box at a given baseline: the art's, or the stand-in's (the eye 10 left of x to the tick 8 right).
-    const boxAt = (base: number): { x: number; y: number; w: number; h: number } => (art ? { x: x - Math.floor(art.w / 2), y: base - art.h, w: art.w, h: art.h } : { x: x - 10, y: base - 6, w: 19, h: 9 });
-    let start = Math.round(oy + m.y) - 22;
-    // DRAFT (brief yours-in-front, item 4: two looks could not say what it was or whose, sitting on the page's own mark):
-    // where it would start over that mark (its 1 px rim included), it starts just above it instead; it rises as before.
-    if (mine) {
-      const b = boxAt(start);
-      if (b.x < mine.x + mine.w + 1 && b.x + b.w > mine.x - 1 && b.y < mine.y + mine.h + 1 && b.y + b.h > mine.y - 1) start = Math.min(start, mine.y - 1 - CLEAR_OF_MINE);
-    }
-    const y = start - rise;
     if (art) drawLookFrame(g, art, x - Math.floor(art.w / 2), y - art.h);
     else mark(g, x, y);
-    drawnMarks.push({ by: m.by, x: m.x, y: m.y, box: boxAt(y) });
+    drawnMarks.push({ by: m.by, x: m.x, y: m.y });
   }
 }
 
