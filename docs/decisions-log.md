@@ -178,3 +178,12 @@ document as a decision of theirs.
 - **Why this way:** the brief's choice (proof only, no placement). Nothing in the game changed: the answering rule of push 1 already does it. The proof opens the gate with two crates on its plates (a hero alone does the same with crates); the chase then carries the guard past the gate into the bandit, they trade blows and the hero leaves by the gallery door.
 - **To change it:** nothing to undo in play; the proof is `scenarios/step4-clash-courtyard-gate.json`.
 - **Where:** `docs/plan/step-4.md`, "Guards meet bandits, push 3". `DRAFT:`
+
+### 2026-12-02 · The cantina gets three shortcut doors, in plain view: the courtyard, the forest road, the quarry road
+
+- **Decided by:** orchestrator `session_017WiGzFK6Zg9aJY9eVefuFW`, opening Step 26.
+- **Instead of asking:** "How many shortcut entrances, where, and are they found or shown?" (Your library confirms the shortcuts, D-087, and leaves "exact shortcut locations/quantity and how they're discovered" OPEN.)
+- **Why this way:** "distributed widely across the playable world BETWEEN LEVELS" and "make roster resetting convenient when not chased" (D-087): the three rooms between the levels that are not the street; in plain view because convenience is the point and a secret can be laid over a door later. Each comes back out where it went in. All of them refuse a chased player, as the street's does (D-088).
+- **To change it:** a shortcut is one doorway in a room file and its twin in the cantina's; say which to add, move or hide.
+- **Where:** `docs/plan/step-26.md`, "DRAFT: choices".
+
