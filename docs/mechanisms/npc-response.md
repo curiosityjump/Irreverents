@@ -263,7 +263,11 @@ too."* Built by Step 18 slice A (`docs/plan/step-18.md`).
   away. Same side never answers (`step4-clash-same-side-no-answer`); a
   guard struck by a camp fighter answers with a hero in sight
   (`step4-clash-answer-ahead-of-hero`). The villain stays out of `pairs`:
-  only a blow starts it, never the sight of him.
+  only a blow starts it, never the sight of him. Behind the courtyard's
+  gate, held open by two crates on its plates, the street guard following
+  a hero meets `courtyard-fighter-1` and they trade blows while the hero
+  walks out by the gallery door (`step4-clash-courtyard-gate`); their
+  blows knock the crates off the plates and the gate shuts behind them.
 - **Checks:** `step18-rage-keeps-swinging`, `step18-guard-swings-again`,
   `step18-jump-over-is-a-way-out`, and `npm run e2e`'s `fight-back`
   (`scripts/e2e/fight.ts`, also in `check:live`).

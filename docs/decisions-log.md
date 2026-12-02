@@ -858,3 +858,10 @@ document as a decision of theirs.
 - **Why this way:** the owner's confirmed rule for phones (legible pixels), as the brief decided it. Chosen by the builder (`DRAFT:`): a body counts when its drawn picture comes within 3 px of the mark's own column (not of the hero's whole picture: a lying hero is wide, and every guard beside his feet would lift it); 3 px gap above the highest such body; the lift rises at once and eases down a pixel a frame only after half a second of asking for less, so a shuffling pile does not make it jump. Alone, the mark sits exactly where it did. Only the page's own mark changes; others' marks and the art are untouched.
 - **To change it:** `LIFT_MARGIN`, `LIFT_GAP`, `LIFT_HOLD` and `liftFor` in `src/client/draw/entities.ts`; the rim and the tail are two small blocks in `drawMyMark`. Revert the commit to go back.
 - **Where:** `docs/mechanisms/rendering-actors.md`, "Clear of a pile".
+
+### 2026-12-02 · The street's guard who chases you through the courtyard's opened gate fights the bandit behind it, and you walk on
+- **Decided by:** builder, brief `handoff-prompts/guards-meet-bandits.md` push 3 (Step 4), `session_017WiGzF1wvxMnVABPdURnQZ`
+- **Instead of asking:** whether the courtyard's bandit needs moving, or a new one, for the watch to meet him.
+- **Why this way:** the brief's choice (proof only, no placement). Nothing in the game changed: the answering rule of push 1 already does it. The proof opens the gate with two crates on its plates (a hero alone does the same with crates); the chase then carries the guard past the gate into the bandit, they trade blows and the hero leaves by the gallery door.
+- **To change it:** nothing to undo in play; the proof is `scenarios/step4-clash-courtyard-gate.json`.
+- **Where:** `docs/plan/step-4.md`, "Guards meet bandits, push 3". `DRAFT:`

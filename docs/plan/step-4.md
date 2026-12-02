@@ -932,6 +932,14 @@ the owner is playing and pushes are paused).**
 - **Shots:** `docs/plan/step-4-shots/clash-street-390x664.png` shows the guard and the villain together, dazed, the hero far left; `clash-street-844x390.png` shows the villain with the hero walked off, but the guard was knocked off the right edge at that moment: a weak shot, not retaken.
 - Not run: the whole e2e suite (the orchestrator's clean-worktree run covers it).
 
+### Guards meet bandits, push 3 (builder `session_017WiGzF1wvxMnVABPdURnQZ`, 2026-12-02)
+
+- **`step4-clash-courtyard-gate`** (proof only, no placement, no code): the Step 24 draft's chase with two `crate` entities on the plates (16 and 22, gate open from tick 0), the hero walking east at 0.42 to tick 4300. The guard follows into the courtyard at 3655; the hero walks through the gate, `courtyard-fighter-1` turns and clips him once (4183) and he is out by the gallery door at 4192, never hit again. The guard does not follow: he and the bandit trade blows east of the gate (bandit on guard 12 times, guard on bandit 3, 4287 to 5884); no `call-started` after the shopkeeper's at 1980.
+- **Where they end:** both at column 27 (feet x 439-441) at 6000. Their blows knock the guard into the crates, which fly off the plates; the gate shuts at 5015 with both east of it. The gallery door (29) is their way out; nobody was knocked through it in this run (D-077 not seen).
+- **Control, watched failing, and a surprise:** with the crates left out the guard never hits the bandit (0), as the brief wanted. But the brief's "the gate shut, no meeting" is not quite true: the hero and the guard behind him walk about six tiles apart, the plates' spacing, so they press both plates themselves and open the gate at 4026; the hero passes, the bandit hits the guard four times, and the gate shuts (4400) before the guard answers. So a lone hero chased through the courtyard opens the gate with his own pursuer. For the owner by playing: whether that is a happy accident.
+- **Re-measured:** nothing in the files the brief cites for this push had moved in a way that touched it (hero into the courtyard 3543 and guard 3655, as the draft wrote; the bandit's blow on the hero moved from the draft's 3990-4040 to 4183, the hero walking on instead of stopping).
+- **Not run:** e2e (no client or network change). `docs/decisions-log.md` is over its 150 KB budget (161 KB before my entry): a clone with `blob_limit_kb` hides it; I cleared the flag. Its archiving is not mine.
+
 ## Second blind look, the escalation's level 5 and ending (orchestrator `session_017WiGzJYBCYJ85Bj95B7ZLw`, 2026-11-25 07:35 UTC)
 
 One subagent (opus), shots fetched from `origin/main` at 18bf07b, each described before its claim was read. The orchestrator did not look itself. Nothing below is fixed.

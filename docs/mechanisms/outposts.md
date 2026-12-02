@@ -174,7 +174,9 @@ between two people has no row in the rules, so no witness is troubled and
 nobody calls; the alert rises only by a finished call. A person struck by
 the other side (`answers`, the same file) fights the striker first, even
 with a hero in sight, for `npcAnswerMemory`: Step 4's "guards meet
-bandits", `docs/mechanisms/npc-response.md`, "Who fights". Nothing here asks
+bandits", `docs/mechanisms/npc-response.md`, "Who fights". In a real room:
+the castle street (the villain, `step4-clash-street-guard-and-villain`) and
+the courtyard east of its opened gate (`step4-clash-courtyard-gate`). Nothing here asks
 for a door, so the camp stays in its room. Since Step 18 a guard's body lists `attack`; `step12-guards-and-camp-clash`
 (control: no pairs) asserts only the fighter's blows on the guard.
 

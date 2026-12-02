@@ -1,0 +1,171 @@
+{
+  "id": "step4-clash-courtyard-gate",
+  "gate": null,
+  "proves": "guards meet bandits behind the courtyard gate (D-069; the owner, 2026-11-23: \"no escalating combats or chases\"; docs/vision-gaps.md row 9's last part): two crates stand on the courtyard's plates (columns 16 and 22), so its gate is open from tick 0. In the castle street a hero takes goods, the street's guard comes, hits them and follows them out to the courtyard (the chase of step12-guard-follows-into-camp); the hero walks east through the open gate past the back of courtyard-fighter-1 (he turns and clips the hero once) and out by the gallery door; the guard does not follow: he and the bandit trade blows east of the gate, at least two each way, and nobody calls. Their blows knock the crates off the plates and the gate shuts behind them at about tick 5015; both end at column 27, the gallery door (29) their way out. Control (watched to fail): the two crates left out, the gate shut: the guard never reaches the bandit and no blow passes between them.",
+  "room": "castle-street",
+  "placements": true,
+  "players": [
+    {
+      "id": "a",
+      "character": "hero",
+      "spawn": 0
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 60,
+      "to": 140,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 1450,
+      "to": 1475,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 1500,
+      "to": 1505,
+      "hold": [
+        "interact"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 2800,
+      "to": 4300,
+      "x": 0.42
+    }
+  ],
+  "ticks": 6000,
+  "expect": [
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "street-guard",
+        "fromRoom": "castle-street",
+        "fromDoor": "to-courtyard",
+        "toRoom": "courtyard"
+      },
+      "between": [
+        3544,
+        3738
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:a",
+        "fromRoom": "courtyard",
+        "fromDoor": "to-gallery",
+        "toRoom": "hall-gallery"
+      },
+      "between": [
+        4100,
+        4300
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "hit",
+      "where": {
+        "by": "courtyard-fighter-1",
+        "target": "street-guard"
+      },
+      "between": [
+        4200,
+        6000
+      ],
+      "count": [
+        2,
+        99
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "hit",
+      "where": {
+        "by": "street-guard",
+        "target": "courtyard-fighter-1"
+      },
+      "between": [
+        4200,
+        6000
+      ],
+      "count": [
+        2,
+        99
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "hit",
+      "where": {
+        "target": "p:a"
+      },
+      "between": [
+        4300,
+        6000
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "call-started",
+      "where": {},
+      "between": [
+        2000,
+        6000
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "in-room",
+      "player": "a",
+      "at": 6000,
+      "room": "hall-gallery"
+    }
+  ],
+  "placedRooms": [
+    "courtyard"
+  ],
+  "entities": [
+    {
+      "id": "gate-crate-west",
+      "character": "crate",
+      "tile": [
+        16,
+        7
+      ],
+      "room": "courtyard"
+    },
+    {
+      "id": "gate-crate-east",
+      "character": "crate",
+      "tile": [
+        22,
+        7
+      ],
+      "room": "courtyard"
+    }
+  ],
+  "//": "DRAFT (Step 4, guards meet bandits, push 3): proof only, no placement; inputs are the Step 24 draft's (docs/plan/step-24-courtyard-draft/step24-courtyard-guard-meets-bandit.json) with the hero walking on to tick 4300; ticks traced with node scripts/trace.ts step4-clash-courtyard-gate."
+}
