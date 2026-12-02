@@ -2,7 +2,7 @@ import { drawRecruitCalls, drawRecruits } from './draw/recruits.ts';
 import type { Content } from '../content/types.ts';
 import type { World } from '../sim/types.ts';
 import { alertStrip, drawAlert, drawBells } from './draw/alert.ts';
-import { drawAudience } from './draw/audience.ts';
+import { drawAudience, drawCredits } from './draw/audience.ts';
 import { drawAway } from './draw/away.ts';
 import { drawCantina, drawCantinaBell, drawDoorRefused } from './draw/cantina.ts';
 import { drawBackdrop, drawFrontLayers } from './draw/backdrop.ts';
@@ -153,6 +153,7 @@ export function render(g: CanvasRenderingContext2D, world: World, content: Conte
   if (pv) drawMyMark(g, around(plateBox, alertStrip()));
   drawAlert(g, world, content, roomId, ox, oy);
   // DRAFT (brief phone-hud-legibility, second pass): the audience's caption box poked out clipped beside STAGE CLEARED; it rests while the card is up.
+  drawCredits(g, world, content, roomId); // Step 6 slice B: the three-hour ending's roll, only in the king's own room, under his ribbon
   if (!stageScreenUp()) drawAudience(g, world, content, roomId, ox, oy);
   drawHall(g, world, content, roomId, ox, oy);
   drawDoorRefused(g, world, content, roomId, ox, oy, pv?.me);
