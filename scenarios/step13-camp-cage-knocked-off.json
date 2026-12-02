@@ -1,0 +1,122 @@
+{
+  "id": "step13-camp-cage-knocked-off",
+  "proves": "Brief camp-cage-twin, item 1: who knocks a hero off the Bandit Camp's cage. The grappler stands in the cage's middle (as the e2e's page stands its own hero there) and holds Use from tick 30; the camp's second fighter, who faces east 7 s of 10 (content/placements/outpost.json), sees him, walks over and strikes at tick 81: the hero is thrown east, about 45 px, through the air (the e2e's measured 'x 519 to 556, y 141, in the air'), and the hold breaks 10 ticks later. The fighter doing his job (getting caught opens play), not a fault: nothing is changed. Control, its own run (watched to fail the other way): step13-camp-cage-thrown-first, the same with the fighter grabbed and thrown first: no blow on the hero, the skirmisher freed.",
+  "room": "outpost",
+  "placements": true,
+  "world": {
+    "roster": [
+      "grappler",
+      "infiltrator",
+      "flyer",
+      "brawler"
+    ]
+  },
+  "players": [
+    {
+      "id": "a",
+      "character": "grappler",
+      "spawn": 0,
+      "tile": [
+        32,
+        10
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 30,
+      "to": 300,
+      "hold": [
+        "interact"
+      ]
+    }
+  ],
+  "ticks": 300,
+  "expect": [
+    {
+      "fact": "event-where",
+      "event": "recruit-hold",
+      "where": {
+        "recruit": "camp-captive",
+        "by": "p:a"
+      },
+      "between": [
+        30,
+        31
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "hit",
+      "where": {
+        "by": "camp-fighter-2",
+        "target": "p:a"
+      },
+      "between": [
+        70,
+        95
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "hit",
+      "where": {
+        "target": "p:a"
+      },
+      "between": [
+        0,
+        69
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "recruit-let-go",
+      "where": {
+        "recruit": "camp-captive",
+        "by": "p:a"
+      },
+      "between": [
+        80,
+        100
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "recruited",
+      "where": {
+        "recruit": "camp-captive"
+      },
+      "between": [
+        0,
+        300
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "recruit",
+      "id": "camp-captive",
+      "at": 300,
+      "open": false
+    }
+  ]
+}
