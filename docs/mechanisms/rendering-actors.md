@@ -223,6 +223,15 @@ Push 2:
   press (was 555 ms on live), the launch at about 400 ms.
 - **Draw order:** a body in its beat, launched within 30 ticks, or
   predicted hit is drawn after the rest, in front of whoever hit it.
+  **Since brief `yours-in-front` item 1 (2026-12-02, `DRAFT:`), on each
+  page that page's own hero is the last body drawn**, after those, with
+  whatever he carries right after him; other pages draw him in the world's
+  order, so each player sees their own hero on top. A hero who is carried
+  is still drawn in his carrier's hands right after the carrier. With
+  `irreverents.probeMark` set, his record gains `front` (his picture box's
+  pixels just after he was drawn and once every body was drawn); e2e facts
+  `escalation-mine-front-level{4,5}-<w>x<h>` and
+  `escalation-mine-front-level4-trike-<w>x<h>`: no body drawn over him.
 - **One motion for grab, carry, throw** (gap 5): `throw` falls back to
   `carry` (never the attack strip); the load is held at `carryAtBy[state]`
   else `carryAt` until the server releases it; a load whose own copy is
