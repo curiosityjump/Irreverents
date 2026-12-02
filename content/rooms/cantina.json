@@ -16,6 +16,12 @@
     },
     "y": {
       "door": "to-courtyard"
+    },
+    "r": {
+      "door": "to-forest-road"
+    },
+    "m": {
+      "door": "to-quarry-road"
     }
   },
   "rows": [
@@ -27,8 +33,8 @@
     "..........................",
     "..........................",
     ".................======...",
-    "...s......y...............",
-    "...s....1.y.2...3...4.....",
+    "...s......y....r..m.......",
+    "...s....1.y.2..r3.m.4.....",
     "..######################..",
     "##########################"
   ],
@@ -48,6 +54,24 @@
       "use": "enter",
       "to": {
         "room": "courtyard",
+        "door": "to-cantina"
+      }
+    },
+    {
+      "id": "to-forest-road",
+      "//": "DRAFT (Step 26, D-087): the way back out to the forest road's shortcut (column 15, between the bell (13) and the pad at 16). INTENT: never \"refuse\" here, as to-street (there is always a way out).",
+      "use": "enter",
+      "to": {
+        "room": "forest-road",
+        "door": "to-cantina"
+      }
+    },
+    {
+      "id": "to-quarry-road",
+      "//": "DRAFT (Step 26, D-087): the way back out to the quarry road's shortcut (column 18, between the pads at 16 and 20). INTENT: never \"refuse\" here, as to-street (there is always a way out).",
+      "use": "enter",
+      "to": {
+        "room": "quarry-road",
         "door": "to-cantina"
       }
     }

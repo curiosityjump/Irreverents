@@ -27,7 +27,9 @@ middle of the cantina player can use to stop fights."*
   more doorways in, between the levels, each with its own doorway back on
   the stage floor, so a player comes out where they went in: the
   courtyard's `to-cantina` (column 21, rows 6-7) and the cantina's
-  `to-courtyard` (column 10). The cantina's doorways stand between the
+  `to-courtyard` (column 10); the forest road's (column 40, near the
+  trail) and `to-forest-road` (15); the quarry road's (column 77, on the
+  top flat by the ridge) and `to-quarry-road` (18). The cantina's doorways stand between the
   pads (the decor keeps off them: `tools/art/props/place.py`), **on the
   stage**, never past the gutter: a body whose middle leaves the edge is
   put back on a pad at any time, brawl or not, so a doorway out there

@@ -147,6 +147,16 @@ Builder of `cantina-shortcuts`, 2026-12-02.
   sign is the empty ring, as every undiscovered entrance's; after, it
   reads "Cantina". Inside, sideways: the new doorway between two stools,
   east of the bar; the barrel now stands by the street's doorway.
+- **Push 2 (the roads).** The forest road's `to-cantina` at column 40
+  (rows 8-9), seven tiles short of the trail's opening; the quarry road's
+  at column 77 (rows 8-9), on the top flat by the ridge, past the heavy
+  and the scaffold: each at its road's level end, so the three are spread
+  from the castle to both levels rather than bunched by the courtyard (the
+  roads' west ends are one door from the courtyard's own). Their twins:
+  `to-forest-road` (cantina column 15), `to-quarry-road` (18). Controls
+  watched: both in-and-out scenarios on the rooms before this push (no
+  changed-room). e2e `forest-*`, `quarry-*` (which cross both roads by
+  touch) and `cantina-shortcut*` re-run green with them.
 - **Weakest:** whether a player who has not yet been in the cantina reads
   the courtyard's arch as the tavern's (it is the same arch as the
   forest's until found). An art need for Vision Partner: a tavern sign

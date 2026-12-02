@@ -1,0 +1,105 @@
+{
+  "id": "step26-quarry-road-in-and-out",
+  "proves": "Step 26 (D-087): the quarry road's shortcut doorway (column 77, to-cantina) takes a hero who pushes up in it into the cantina, standing in the cantina's doorway to-quarry-road (column 18), and a push up there brings them back out on the quarry road, standing in the same doorway they went in by. Control (watched to fail, 2026-12-02): the rooms as they were before this push (no doorway at column 77): no changed-room, the hero stays on the road.",
+  "room": "quarry-road",
+  "players": [
+    {
+      "id": "a",
+      "tile": [
+        77,
+        9
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 30,
+      "to": 40,
+      "y": -1
+    },
+    {
+      "player": "a",
+      "from": 100,
+      "to": 110,
+      "y": -1
+    }
+  ],
+  "ticks": 150,
+  "expect": [
+    {
+      "fact": "event",
+      "event": "changed-room",
+      "between": [
+        0,
+        29
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:a",
+        "fromRoom": "quarry-road",
+        "fromDoor": "to-cantina",
+        "toRoom": "cantina",
+        "toDoor": "to-quarry-road"
+      },
+      "between": [
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "standing-on-tile",
+      "player": "a",
+      "at": 80,
+      "tile": [
+        18,
+        10
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:a",
+        "fromRoom": "cantina",
+        "fromDoor": "to-quarry-road",
+        "toRoom": "quarry-road",
+        "toDoor": "to-cantina"
+      },
+      "between": [
+        100,
+        100
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "standing-on-tile",
+      "player": "a",
+      "at": 150,
+      "tile": [
+        77,
+        10
+      ]
+    },
+    {
+      "fact": "in-room",
+      "player": "a",
+      "at": 150,
+      "room": "quarry-road"
+    }
+  ]
+}

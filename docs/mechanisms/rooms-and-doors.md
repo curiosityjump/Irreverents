@@ -78,8 +78,9 @@ that could trap someone.
   cantina's `to-street` (column 3, at the west end of its floor). Push up
   to go through either way. Step 26 (D-087): shortcut doorways in, each
   `to-cantina` in its room with its own doorway back on the cantina's
-  floor (the courtyard's at column 21, back through the cantina's
-  `to-courtyard` at column 10). What happens inside is
+  floor (the courtyard's at column 21, the forest road's at 40, the
+  quarry road's at 77; back through the cantina's `to-courtyard`,
+  `to-forest-road`, `to-quarry-road` at columns 10, 15, 18). What happens inside is
   `docs/mechanisms/cantina.md`.
 
 - **Behind the throne.** The throne room's west wall is three tiles

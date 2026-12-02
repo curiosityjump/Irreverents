@@ -18,6 +18,9 @@
     },
     "H": {
       "part": "road-bush"
+    },
+    "n": {
+      "door": "to-cantina"
     }
   },
   "rows": [
@@ -29,8 +32,8 @@
     "#..............................................#",
     "#..............................................#",
     "#..............................................T",
-    "#.ccc..........................................T",
-    "#.ccc.1...2.............HH.3...................T",
+    "#.ccc...................................n......T",
+    "#.ccc.1...2.............HH.3............n......T",
     "################################################",
     "################################################"
   ],
@@ -49,6 +52,16 @@
       "to": {
         "room": "forest-trail",
         "door": "to-road"
+      }
+    },
+    {
+      "//": "DRAFT (Step 26, D-087, docs/decisions-log.md 2026-12-02): a shortcut into the cantina (column 40, rows 8-9), at the road's forest end, seven tiles short of the trail's opening; it comes out in the cantina's doorway back here (to-forest-road). Like the street's, chased by the good guys it will not take you (D-088), unless every set of pieces is found (D-089). Marked as the tavern's by content/levels/cantina.json's entries.",
+      "id": "to-cantina",
+      "refuse": "chased",
+      "use": "enter",
+      "to": {
+        "room": "cantina",
+        "door": "to-forest-road"
       }
     }
   ],

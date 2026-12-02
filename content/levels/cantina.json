@@ -3,6 +3,6 @@
   "id": "cantina",
   "name": "Cantina",
   "rooms": ["cantina"],
-  "entries": [{ "room": "castle-street", "door": "to-cantina" }, { "room": "courtyard", "door": "to-cantina" }],
+  "entries": [{ "room": "castle-street", "door": "to-cantina" }, { "room": "courtyard", "door": "to-cantina" }, { "room": "forest-road", "door": "to-cantina" }, { "room": "quarry-road", "door": "to-cantina" }],
   "look": "arch"
 }
