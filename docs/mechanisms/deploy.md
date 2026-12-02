@@ -68,6 +68,7 @@ must poll through the gap (three minutes) before calling a push red.
   owed before 12-01: a builder writes `.railway/railway.ts` from this file,
   if Railway reads it from the repo without the owner's login. Otherwise
   it is a one-line question for the owner.
+- **Two pushes within about half a minute restart the game, documents or not.** Measured four times (2026-11-25 00:57:50 after pushes 24 s apart; 02:03:43; 15:33:46 after pushes 19 s apart; 2026-12-02 09:42:42 after pushes 13 s apart, 0821cf1 and 3bfb474, both documents only), each about three minutes after the second push, on the second commit. Documents pushes more than a minute apart did not move `/healthz`'s `startedAt` (eleven on 2026-11-25; 2026-12-01 21:44 to 2026-12-02 09:27, every one this orchestrator made). Cause not known. **Rule: one documents commit per push, pushes more than a minute apart; a brief and its Sessions line in one commit.** Also once, the other way: a code push of four commits (2026-12-02 08:30) never went live in 16 minutes and the same commits re-pushed at 08:50 went live in three; cause not known (`docs/plan/step-4.md`, "Yours in front: builder notes"). A healthy game on an older commit is a queued or failed build, not an outage: do not revert for it.
 - **A new top-level code path does not deploy until it is on the list.**
   If the running game ever needs a file outside the listed paths, add the
   path to `railway.json` *and* `scripts/lib/deploy-paths.ts` in the same
