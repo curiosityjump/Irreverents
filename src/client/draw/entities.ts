@@ -50,12 +50,6 @@ export interface Drawn {
    * feet; a box body, its box). What the page's own mark is lifted clear of, and what a check measures against.
    */
   pic?: { x: number; y: number; w: number; h: number };
-  /**
-   * Brief yours-in-front (only with `window.irreverents.probeMark` set by a check, on the page's own record): his
-   * picture box (canvas px, clipped to the canvas), its pixels just after he was drawn (`mine`) and once every body was
-   * drawn (`bodies`). Equal: no body was drawn over him. Marks and effects come after and are not in it.
-   */
-  front?: { x: number; y: number; w: number; h: number; mine: number[]; bodies: number[] };
 }
 
 /** Whose view this is, and where to record what was drawn. */
@@ -216,15 +210,7 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
   // Step 20 push 3: a person at the reins of a machine drawn from its looks is the cells' baked rider (DRAFT, draw/machines.ts).
   const order = world.entities.filter((e) => e.room === roomId && content.characters[e.kind] && !seatedInDrawnMachine(world, content, e));
   drawSlams(g, world, content, roomId, ox, oy, 'dust');
-  // DRAFT (brief yours-in-front, item 1: two blind looks could not find the player's hero's body in a level-4 pile,
-  // only his mark): on each page that page's own hero is the last body drawn, after the `front` ones, with whatever he
-  // carries right after him as before. Other pages draw him in the world's order. A hero who is himself carried is
-  // still drawn in his carrier's hands, right after the carrier (the loop skips him), so a carry still reads as one.
-  const isMine = (e: Entity): boolean => e.id === view?.me;
-  const others = order.filter((e) => !isMine(e));
-  const probe = !!view && !!(globalThis as { irreverents?: { probeMark?: boolean } }).irreverents?.probeMark;
-  let minePx: { box: { x: number; y: number; w: number; h: number }; px: number[] } | null = null;
-  for (const e of [...others.filter((e) => !front(e)), ...others.filter(front), ...order.filter(isMine)]) {
+  for (const e of [...order.filter((e) => !front(e)), ...order.filter(front)]) {
     const carrier = heldBy.get(e.id);
     if (carrier && byId.get(carrier)?.room === roomId) continue;
     const easing = released(world, e, ox, oy);
@@ -233,8 +219,6 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
     poseFor(g, world, content, e, ox, oy, easing ?? undefined);
     const drew = body(e, easing ?? undefined);
     g.restore();
-    // Brief yours-in-front: with a check's probe set, the page's own hero's picture box just after he was drawn.
-    if (probe && isMine(e)) minePx = readBox(g, pics.get(e.id));
     const held = [...heldBy].find(([, by]) => by === e.id)?.[0];
     const h = held ? byId.get(held) : undefined;
     if (!h || h.room !== roomId || !content.characters[h.kind]) continue;
@@ -254,12 +238,6 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
     g.restore();
   }
   drawSlams(g, world, content, roomId, ox, oy);
-  // Brief yours-in-front: and the same box once every body is drawn (`front.bodies`), so a check can say whether any
-  // body was drawn over him. INTENT: read back only for a check that asks (a read each frame stalls a phone's GPU).
-  if (minePx && myRec) {
-    const after = readBox(g, minePx.box);
-    if (after) myRec.front = { ...minePx.box, mine: minePx.px, bodies: after.px };
-  }
   // Effects over bodies: landing dust.
   const land = look('fx-land');
   if (land) {
@@ -302,18 +280,6 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
       g.globalAlpha = 1;
     }
   }
-}
-
-/** A box's pixels on the canvas (whole px, clipped to it), or null when none of it is on the canvas. */
-function readBox(g: CanvasRenderingContext2D, b: { x: number; y: number; w: number; h: number } | undefined): { box: { x: number; y: number; w: number; h: number }; px: number[] } | null {
-  if (!b) return null;
-  const x0 = Math.max(0, Math.round(b.x));
-  const y0 = Math.max(0, Math.round(b.y));
-  const x1 = Math.min(g.canvas.width, Math.round(b.x + b.w));
-  const y1 = Math.min(g.canvas.height, Math.round(b.y + b.h));
-  if (x1 <= x0 || y1 <= y0) return null;
-  const box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-  return { box, px: Array.from(g.getImageData(box.x, box.y, box.w, box.h).data) };
 }
 
 /** The page's own mark, placed by drawEntities this frame and drawn by drawMyMark; null when none. */
@@ -359,15 +325,6 @@ function liftFor(room: string, x: number, y: number, mark: { w: number; h: numbe
   if (target >= liftHeld.lift) Object.assign(liftHeld, { lift: target, low: 0 });
   else if (++liftHeld.low > LIFT_HOLD) liftHeld.lift = Math.max(target, liftHeld.lift - 1);
   return liftHeld.lift;
-}
-
-/**
- * Brief yours-in-front, item 4: the page's own mark's box as placed this frame (game px), lift included, before
- * drawMyMark keeps it below the plate (which only lowers it); null when none. So the unseen mark can start clear of it.
- */
-export function myMarkBox(): { x: number; y: number; w: number; h: number } | null {
-  const mark = look('player-mark');
-  return mark && myMark ? { x: myMark.x, y: myMark.y, w: mark.w, h: mark.h } : null;
 }
 
 /** Brief found-in-a-pile: how far the page's own mark is lifted this frame (px), so the Use and door hints rise with it. */

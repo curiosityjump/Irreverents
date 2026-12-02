@@ -180,35 +180,6 @@ async function markClearFor(page: any, ms: number): Promise<{ reads: number; ove
   return n;
 }
 
-/**
- * Brief yours-in-front, item 1: over `ms`, on how many reads the page's own hero's picture box changed between just
- * after he was drawn and once every body was drawn (drawn record `front`, kept only while `irreverents.probeMark` is
- * set): a body drawn over him. Marks and effects are drawn after the bodies and are not counted. `most` is the most
- * pixels of his box covered on one read.
- */
-async function frontFor(page: any, ms: number): Promise<{ reads: number; over: number; most: number }> {
-  const n = { reads: 0, over: 0, most: 0 };
-  const t0 = Date.now();
-  while (Date.now() - t0 < ms) {
-    const r = await page.evaluate(() => {
-      const w = (window as any).irreverents;
-      w.probeMark = true;
-      const f = w.drawn.entities.find((e: any) => e.mine)?.front;
-      if (!f) return null;
-      let diff = 0;
-      for (let i = 0; i < f.mine.length; i += 4) if (f.mine[i] !== f.bodies[i] || f.mine[i + 1] !== f.bodies[i + 1] || f.mine[i + 2] !== f.bodies[i + 2] || f.mine[i + 3] !== f.bodies[i + 3]) diff++;
-      return diff;
-    });
-    if (r !== null) {
-      n.reads++;
-      if (r > 0) n.over++;
-      n.most = Math.max(n.most, r);
-    }
-    await sleep(50);
-  }
-  return n;
-}
-
 /** Walks the page east (the stick held right) until it is in the street, or `ms` passes. */
 async function intoStreet(ph: any, ms = 12000): Promise<boolean> {
   const stick = await ph.page.evaluate(() => {
@@ -286,9 +257,6 @@ async function trikeShot(kit: EscalationKit, ph: any, size: { w: number; h: numb
       () => false,
     );
   if (seen && kit.shots) await ph.page.screenshot({ path: path.join(kit.out, `level4-trike-${size.w}x${size.h}.png`) });
-  // Brief yours-in-front, item 1: beside the trike's pile too, no body is drawn over the page's own hero.
-  const fr = await frontFor(ph.page, 1000);
-  kit.fact(`escalation-mine-front-level4-trike-${size.w}x${size.h}`, fr.reads > 0 && fr.over === 0, `the page's own hero read on ${fr.reads} read(s) (expected 1 or more), a body drawn over him on ${fr.over} (expected 0; at most ${fr.most} px of his picture)`);
   const d = await ph.page.evaluate(() => {
     const r = (window as any).irreverents.drawn;
     return { room: r.room, level: r.alert?.level ?? 0, trikes: r.entities.filter((e: any) => e.kind === 'guard-trike').length };
@@ -425,9 +393,6 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
           if (l.level === 5) await walkClear(ph);
           const clear = await markClearFor(ph.page, 1000);
           kit.fact(`escalation-mine-clear-level${l.level}-${s.w}x${s.h}`, clear.reads > 0 && clear.over === 0, `the page's own mark read on ${clear.reads} read(s) (expected 1 or more), over another body's picture on ${clear.over} (expected 0${clear.on.length ? `; over ${clear.on.join(', ')}` : ''}); lifted ${clear.lifted} px at most`);
-          // Brief yours-in-front, item 1: no other body is drawn over the page's own hero (he is drawn last on his page).
-          const fr = await frontFor(ph.page, 1000);
-          kit.fact(`escalation-mine-front-level${l.level}-${s.w}x${s.h}`, fr.reads > 0 && fr.over === 0, `the page's own hero read on ${fr.reads} read(s) (expected 1 or more), a body drawn over him on ${fr.over} (expected 0; at most ${fr.most} px of his picture)`);
           if (kit.shots) await ph.page.screenshot({ path: path.join(kit.out, `level${l.level}-${s.w}x${s.h}.png`) });
           const at = await markFor(ph.page, 1000);
           kit.fact(`escalation-mine-marked-level${l.level}-${s.w}x${s.h}`, at.marked > 0 && at.covered === 0, `the page's own mark drawn on ${at.marked} read(s) (expected 1 or more), something over it on ${at.covered} (expected 0)`);
