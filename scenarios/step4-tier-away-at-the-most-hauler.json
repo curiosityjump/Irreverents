@@ -1,0 +1,187 @@
+{
+  "id": "step4-tier-away-at-the-most-hauler",
+  "proves": "Step 4's town tiers, there is always a way out (CLAUDE.md; D-019): solo, the hauler takes goods in the shopkeeper's view, the bell brings the guard, the hauler hits him and the fight brings the alert to 3, level 3's row walks in from both sides (the owner's 'from the sides': here one by the west door, between the hero and the way out) and the street at its cap of 8 (counting arrivals who followed a hero out); then the hauler runs west, jumping, past the west arrivals, and gets out of the street by the west door; no blow lands on them from tick 3604 on, nobody keeps them in view, the alert cools to 0 and every guard the rows brought walks out and is gone. Control (watched to fail): the guards' runSpeed (the arrivals' body) above the hauler's. Brief camp-cage-twin item 3 (the hauler, recruited at Step 13, had no at-the-most file): the grappler's own presses, unchanged; she leaves at 3604, 78 ticks after him (her run 80)",
+  "room": "castle-street",
+  "placements": true,
+  "players": [
+    {
+      "id": "a",
+      "character": "hauler",
+      "spawn": 0
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 60,
+      "to": 186,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 1500,
+      "to": 1505,
+      "hold": [
+        "interact"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 2706,
+      "to": 2710,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 3400,
+      "to": 3700,
+      "x": -1
+    },
+    {
+      "player": "a",
+      "from": 3400,
+      "to": 3414,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 3440,
+      "to": 3454,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 3480,
+      "to": 3494,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 3520,
+      "to": 3534,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 3560,
+      "to": 3574,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 3600,
+      "to": 3614,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 3640,
+      "to": 3654,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 3680,
+      "to": 3694,
+      "hold": [
+        "jump"
+      ]
+    }
+  ],
+  "ticks": 9000,
+  "expect": [
+    {
+      "fact": "event",
+      "event": "dispatch-arrived",
+      "between": [
+        3341,
+        3341
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "alert",
+      "area": "castle-street",
+      "at": 3342,
+      "is": 3
+    },
+    {
+      "fact": "people",
+      "room": "castle-street",
+      "at": 3342,
+      "count": [
+        8,
+        8
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:a",
+        "fromRoom": "castle-street",
+        "fromDoor": "to-throne-room"
+      },
+      "between": [
+        3604,
+        3604
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "hit",
+      "where": {
+        "target": "p:a"
+      },
+      "between": [
+        3604,
+        9000
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "alert",
+      "area": "castle-street",
+      "at": 9000,
+      "is": 0
+    },
+    {
+      "fact": "people",
+      "arrivals": true,
+      "between": [
+        8900,
+        9000
+      ],
+      "count": [
+        0,
+        0
+      ]
+    }
+  ]
+}
