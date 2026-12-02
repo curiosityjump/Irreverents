@@ -437,6 +437,6 @@ Full text: `docs/plan/step-25.md`
 
 ## Step 26 — The cantina's shortcut entrances
 
-**Status: open, claimed by orchestrator session_017WiGzEdFgh1Mmt9Mxxy4zx (builders: named in the step file's "Briefs"), 2026-12-02.** (Opened 08:15 UTC from `docs/vision-gaps.md` row 3: the street's doorway is still the only way into the cantina; D-087 confirms shortcut entrances across the between-level world, all locked to a chased player, D-088. Brief `handoff-prompts/cantina-shortcuts.md`.)
+**Status: open, claimed by orchestrator session_017WiGzEdFgh1Mmt9Mxxy4zx (builders: session_017WiGzGi1zCXL8VvrhryCLq), 2026-12-02.** (Opened 08:15 UTC from `docs/vision-gaps.md` row 3: the street's doorway is still the only way into the cantina; D-087 confirms shortcut entrances across the between-level world, all locked to a chased player, D-088. Brief `handoff-prompts/cantina-shortcuts.md`.)
 
 Full text: `docs/plan/step-26.md`
