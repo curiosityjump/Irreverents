@@ -156,3 +156,9 @@ this file.
 By `send_message` to the session on the Orchestrator line of
 `docs/questions-for-the-owner.md`. Never stall on the owner: decide from
 his words, mark `DRAFT:`, log it in `docs/decisions-log.md`, carry on.
+
+## Landed so far
+
+- **Push 1** (85fab9c, live): a banner keeps clear of the plate and the alarm's bars together; every escalation row checks the two boxes never overlap.
+- **Push 2** (176f2e0, live): the page's own mark is drawn last, after the impact pass; facts `escalation-mine-marked-*`. At 390x664 in the level-4 pile the mark alone does not make the hero findable (he lies flat under a guard): the orchestrator's call.
+- **Push 3: not landed** (two more tries failed; recipe and reading in `docs/plan/step-4.md`, builder notes). **Item 4:** cause found, the fix named, not built. **Push 5:** not attempted. Stopped at the budget.
