@@ -26,6 +26,14 @@ export interface Audience {
     /** Lines with slots: {list}, {list+1}, {n}, {n+40}, {nth} (src/content/speech.ts). */
     lines: string[];
   }[];
+  /**
+   * Step 6 slice B (D-033): after this many seconds of undisturbed listening the speech
+   * turns into `credits` (src/sim/systems/audience-listen.ts). Optional: a speech without
+   * it never ends. DRAFT: the owner's "approximately three hours" is 10800.
+   */
+  listenFor?: number;
+  /** The end-credits lines, said at the speech's pace in its ribbon, and rolled up the view. DRAFT: placeholders. */
+  credits?: string[];
 }
 
 /** INTENT: the owner's three-hour figure (doc 03): nobody who waits that long may catch the king repeating himself. */
@@ -46,7 +54,7 @@ const kind: ContentKind = {
   parse(raw, read) {
     const o = read.object(raw, '');
     if (!o) return null;
-    read.only(o, ['id', 'speaker', 'startLine', 'opening', 'lists', 'tail'], '');
+    read.only(o, ['id', 'speaker', 'startLine', 'opening', 'lists', 'tail', 'listenFor', 'credits'], '');
     const out: Audience = {
       id: read.string(o, 'id', ''),
       speaker: read.string(o, 'speaker', ''),
@@ -55,6 +63,19 @@ const kind: ContentKind = {
       lists: {},
       tail: [],
     };
+    // Step 6 slice B: the three-hour ending. Both or neither (a count with nothing to show, or credits never reached, is a mistake).
+    if (o.listenFor !== undefined) out.listenFor = read.number(o, 'listenFor', '', { min: 1 });
+    if (o.credits !== undefined) {
+      out.credits = read.stringList(o, 'credits', '');
+      if (out.credits.length === 0) read.fail('credits', 'must hold at least one line');
+      out.credits.forEach((text, k) => {
+        const rows = wrapSpeech(text);
+        if (text.length > SPEECH_MAX || rows.length > SPEECH_ROWS || rows.some((r) => r.length > SPEECH_WRAP)) {
+          read.fail(`credits[${k}]`, `"${text}" does not fit the ribbon: ${text.length} letters wrapping to ${rows.length} rows (at most ${SPEECH_MAX} letters, in ${SPEECH_ROWS} rows of ${SPEECH_WRAP})`);
+        }
+      });
+    }
+    if ((o.listenFor === undefined) !== (o.credits === undefined)) read.fail(o.listenFor === undefined ? 'credits' : 'listenFor', 'goes with "listenFor" and "credits" together: how long to listen, and what is said then');
     if (out.speaker !== '' && !ID_PATTERN.test(out.speaker)) read.fail('speaker', `"${out.speaker}" is not a valid id`);
     if (out.opening.length === 0) read.fail('opening', 'must hold at least one line');
     else if (out.startLine >= out.opening.length) read.fail('startLine', `is ${out.startLine}, but the opening has only ${out.opening.length} lines`);
