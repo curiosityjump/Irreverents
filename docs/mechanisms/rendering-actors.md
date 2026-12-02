@@ -83,9 +83,7 @@ the items below to their homes.
   the red veil only for a person with no sprite sheet.
 - **`away.ts`**: a sprite body is dimmed by `entities.ts` and gets
   `away-dots`; a rectangle body keeps the veil.
-- **`audience.ts`**: the king's line in the `ribbon` nine-slice; while
-  his three-hour credits run, the credits line there and the credits'
-  roll up the middle of the view (`drawCredits`, Step 6).
+- **`audience.ts`**: the king's line in the `ribbon` nine-slice.
 - **`fx.ts`**: a thin layer over the foundation lane's `draw/looks.ts`
   that remembers the frame's content (`useContent`), so `look(id)` works
   in files whose entry points get no content; plus `drawFrame` and

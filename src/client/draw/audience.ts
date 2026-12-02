@@ -1,7 +1,6 @@
 import type { Content } from '../../content/types.ts';
 import { speechLine, speechLineNumber, wrapSpeech } from '../../content/speech.ts';
 import { speechTicksPerLine } from '../../sim/systems/audience-speech.ts';
-import { creditsLineNumber, speakerHome } from '../../sim/systems/audience-listen.ts';
 import type { World } from '../../sim/types.ts';
 import { drawnOffset, drawnTop } from './entities.ts';
 import { drawNine, drawText, edgedText, font, lineHeight, textWidth } from './fx.ts';
@@ -25,9 +24,7 @@ export function drawAudience(g: CanvasRenderingContext2D, world: World, content:
     const e = world.entities.find((x) => x.id === a.speaker);
     const box = e ? content.characters[e.kind]?.box : undefined;
     if (!e || !box || e.room !== roomId) continue;
-    // Step 6 slice B (D-033): while his credits run, his words are the credits line instead of the speech's.
-    const credit = a.credits ? creditsLineNumber(content, e.c.listen?.credits) : null;
-    const rows = wrapSpeech(credit !== null ? (a.credits![Math.min(credit, a.credits!.length - 1)] ?? '') : speechLine(a, speechLineNumber(a, e.c.audience?.ticks, per)));
+    const rows = wrapSpeech(speechLine(a, speechLineNumber(a, e.c.audience?.ticks, per)));
     if (rows.length === 0) continue;
     g.font = 'bold 8px monospace';
     g.textBaseline = 'top';
@@ -88,53 +85,6 @@ export function drawAudience(g: CanvasRenderingContext2D, world: World, content:
         g.fillStyle = WORDS;
         g.fillText(r, x + 3, y + 2 + i * row);
       }
-    });
-  }
-}
-
-/** DRAFT: the roll's row height when there is no pixel font, and the gap between credits lines (in rows). */
-const ROLL_ROW = 10;
-const ROLL_GAP = 2;
-const ROLL_BAND = 'rgba(20, 12, 30, 0.55)';
-
-/**
- * Step 6 slice B (D-033, "a secret, seamless actual end-credits alternate
- * ending"): while a speaker's credits run, his credits lines roll slowly up
- * the middle of the view, over the play, for players in his home room only.
- * INTENT: it takes no input and holds nobody: it is drawn, nothing more, and a
- * player may walk out mid-roll. DRAFT: the look (pace = the whole roll takes
- * as long as he takes to say the lines; pale letters on a faint dark band; drawn under the speaker's ribbon).
- */
-export function drawCredits(g: CanvasRenderingContext2D, world: World, content: Content, roomId: string): void {
-  for (const a of Object.values(content.audience ?? {})) {
-    if (!a.credits?.length || speakerHome(content, a.speaker) !== roomId) continue;
-    const e = world.entities.find((x) => x.id === a.speaker);
-    const at = e?.c.listen?.credits;
-    if (at === null || at === undefined) continue;
-    const per = speechTicksPerLine(content.tuning.world.speechLineTime);
-    const total = a.credits.length * per;
-    g.font = 'bold 8px monospace';
-    g.textBaseline = 'top';
-    const row = font('light') !== null ? lineHeight('light', ROLL_ROW) + 2 : ROLL_ROW;
-    const lines: string[] = [];
-    a.credits.forEach((text, i) => {
-      if (i > 0) for (let k = 0; k < ROLL_GAP; k++) lines.push('');
-      lines.push(...wrapSpeech(text));
-    });
-    const W = g.canvas.width;
-    const H = g.canvas.height;
-    // From just below the view's bottom edge to just above its top: the last line leaves as he finishes.
-    const travel = H + lines.length * row;
-    const top = H - (Math.min(at, total) / total) * travel;
-    lines.forEach((r, i) => {
-      const y = Math.round(top + i * row);
-      if (r === '' || y < -row || y > H) return;
-      const w = Math.ceil(textWidth(g, r, 'light'));
-      const x = Math.round((W - w) / 2);
-      // A faint dark band under each row, so pale letters read over a lit window or a torch.
-      g.fillStyle = ROLL_BAND;
-      g.fillRect(x - 3, y - 1, w + 6, row);
-      if (!drawText(g, r, x, y, 'light')) edgedText(g, r, x, y, WORDS, RIBBON);
     });
   }
 }

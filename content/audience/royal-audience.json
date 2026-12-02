@@ -1,5 +1,5 @@
 {
-  "//": "DRAFT: every word here is a placeholder for the owner to rewrite; the wording is the owner's taste. The king is earnest: no line winks at the player. 'opening' is said once, in order; 'tail' then goes round for ever, each digression said 'run' times in a row, stepping through 'lists' (slots: {list}, {list+1}, {n}, {n+40}, {nth}). npm run check refuses a line that repeats within three hours or does not fit two rows of 28 letters. How to add lines: docs/mechanisms/royal-audience.md. DRAFT (Step 6 slice B, D-033; docs/decisions-log.md 2026-12-02): 'listenFor' is the seconds of undisturbed listening, with a player in the throne room, before his words turn into 'credits' (the owner's approximately three hours is 10800); the credits lines are placeholders, no real names.",
+  "//": "DRAFT: every word here is a placeholder for the owner to rewrite; the wording is the owner's taste. The king is earnest: no line winks at the player. 'opening' is said once, in order; 'tail' then goes round for ever, each digression said 'run' times in a row, stepping through 'lists' (slots: {list}, {list+1}, {n}, {n+40}, {nth}). npm run check refuses a line that repeats within three hours or does not fit two rows of 28 letters. How to add lines: docs/mechanisms/royal-audience.md.",
   "id": "royal-audience",
   "speaker": "king",
   "startLine": 4,
@@ -144,19 +144,5 @@
     { "run": 3, "lines": ["Ledger year {n}: {fields}, sown to {crops}.", "It yielded {n+40} bushels, less the tithe."] },
     { "run": 2, "lines": ["Before {guests}, {gestures}."] },
     { "run": 1, "lines": ["Which returns us, a {nth+1} time, to {seals}."] }
-  ],
-  "listenFor": 10800,
-  "credits": [
-    "And so, before the seals are set, I must thank...",
-    "...those without whom none of this would be.",
-    "Made by: the one who dreamed it.",
-    "Played first by: a brother-in-law.",
-    "Tested by: the owner's friends.",
-    "The king: himself, at length.",
-    "The court: the advisor, the champion.",
-    "The watch: as many as it took.",
-    "No pills were harmed. Some were taken.",
-    "And you, who listened. All of it. Truly.",
-    "The End."
   ]
 }

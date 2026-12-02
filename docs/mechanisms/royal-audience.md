@@ -2,8 +2,7 @@
 
 **Reference.** Open it before touching `content/audience/`,
 `src/content/speech.ts`, `src/content/kinds/audience.ts`,
-`src/sim/systems/audience-speech.ts`, `src/sim/systems/audience-listen.ts`,
-`src/client/draw/audience.ts`, `scripts/checks/step6-three-hours.ts` or the
+`src/sim/systems/audience-speech.ts`, `src/client/draw/audience.ts` or the
 `speech` fact. Step 6 owns all of them.
 
 ## What it is, and why it is shaped this way
@@ -36,8 +35,6 @@ kind, the speech never visibly loops, and it is never dialogue. So:
 | `opening` | authored lines, said once, in order. |
 | `lists` | named lists the tail steps through. |
 | `tail` | digressions, said in order, round after round, for ever. Each is `{ "run": times, "lines": [...] }`: its lines are said `run` times in a row, one step further through the lists each time, then the next digression begins. |
-| `listenFor` | optional, with `credits`: seconds of undisturbed listening before the credits (the king: 10800, three hours). |
-| `credits` | optional, with `listenFor`: the end-credits lines, each fitting the ribbon like a speech line. `DRAFT:` placeholders, no real names. |
 
 Slots in a tail line: `{names}` is that list's entry for this pass
 (wrapping round), `{names+1}` the entry one further on (so a line can hand
@@ -118,47 +115,7 @@ Checks: `step6-court-pills-seen` (and its control `-unseen`),
 `step6-court-king-hit`; every earlier throne-room scenario and the
 e2e's king-wall and suplex facts pass unchanged with the court in.
 
-## The three-hour ending (Step 6 slice B, push 2)
+## Not built yet
 
-The owner's D-033: *"Approximately three hours of uninterrupted listening
-triggers a secret, seamless actual end-credits alternate ending."* The
-lead's `DRAFT:` choices are in `docs/decisions-log.md`, 2026-12-02.
-
-- **The count** is `c.listen = { ticks, credits }` on the speaker, kept by
-  the system `audience-listen` (order 615, after `npc-mood` at 610, so the
-  tick's `mood-changed` events are all in `ctx.events`). A field of its
-  own: `c.audience` stays `audience-speech`'s alone (`INTENT:`). Each tick
-  `ticks` goes up by one while the speaker is in his **home room** (the
-  room of the placements file that places him, `speakerHome()`) and at
-  least one player's body is in that room; it goes to 0 when nobody is
-  there or on any `mood-changed` of a body in that room. Nothing else: no
-  stillness needed, no bar, hint or countdown. One of two players walking
-  out while the other stays does not reset it. A server restart is a new
-  world, so a new count.
-- **At `listenFor`** (`listenFor × 60` ticks, to the tick) the event
-  `credits-started { speaker, room }`; `credits` counts ticks into the
-  credits, and his ribbon shows credits line `floor(credits / ticks per
-  line)` in place of the speech, at the speech's pace. `c.audience.ticks`
-  counts on beneath, so when the last credits line has been said
-  (`credits-ended`) he resumes wherever his speech has got to, with no
-  repeated line, and `ticks` starts again from 0. Once begun, the credits
-  run to their end whatever happens (`INTENT:` at the site: it holds
-  nobody).
-- **The roll** (`drawCredits` in `src/client/draw/audience.ts`, called from
-  `src/client/render.ts` just before the ribbon): while the credits run,
-  players whose view is his home room see every credits line roll slowly up
-  the middle of the view, from the bottom edge to above the top, taking as
-  long as he takes to say them; pale letters on a faint dark band, under
-  his ribbon. It takes no input. `DRAFT:` look. Seen at 844×390 by touch,
-  with `listenFor` lowered locally (never pushed).
-- **Its check**, `scripts/checks/step6-three-hours.ts` (a script check,
-  run by `npm run check`; about 70 s, most of it the one full-length run):
-  one idle brawler in the throne room with the court placed, three hours
-  at full length (credits at the tick, not within ten minutes, the
-  credits' end, the speech's count run on beneath); then, with
-  `listenFor` lowered to 20 minutes in the check's own copy of the
-  content: a punch on the king half way gives no credits; the only player
-  walking out and back resets the count; one of two walking out does not.
-  Controls watched to fail: no reset on a mood change, no player needed,
-  every player needed. Measured: an idle hero and the court change
-  nobody's mood in three hours (the full run passes to the tick).
+The three-hour ending (slice B, push 2): the listening count and the
+credits.
