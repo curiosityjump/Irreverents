@@ -126,6 +126,45 @@ export const FLASH_FAULT = `window.__flashFault = (f, b, p) => {
   return '';
 };`;
 
+/**
+ * Brief yours-in-front, item 2: page-side, fed each frame's drawn record and the cage's id, keeps on `window.__captive`
+ * how much the captive's drawn picture (`cages[].captive`) overlaps the page's own hero's (`entities[mine].pic`) across,
+ * where the two meet up and down: `hold` over frames of a shut cage with the hold past a quarter (he has stepped aside),
+ * `freed` over frames of the open cage while the recruit is drawn outside it. `most` px; `frames` counted.
+ */
+export const CAPTIVE_SEEN = `window.__captive = { hold: { frames: 0, most: 0, apart: 1e9 }, freed: { frames: 0, most: 0, apart: 1e9 } };
+window.__captiveSee = (d, id) => {
+  const c = (d.recruits?.cages ?? []).find((x) => x.id === id);
+  const me = d.entities.find((e) => e.mine);
+  if (!c || !c.captive || !me || !me.pic) return;
+  const a = c.captive, b = me.pic;
+  const across = a.y < b.y + b.h && a.y + a.h > b.y ? Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) : 0;
+  const k = !c.open && (c.gauge ?? 0) >= 0.25 ? 'hold' : c.open && c.outside ? 'freed' : null;
+  if (!k) return;
+  window.__captive[k].frames++;
+  window.__captive[k].most = Math.max(window.__captive[k].most, across);
+  window.__captive[k].apart = Math.min(window.__captive[k].apart, Math.abs(a.x + a.w / 2 - (b.x + b.w / 2)));
+};`;
+
+/** DRAFT (brief yours-in-front, item 2): the most px the freed recruit's and the hero's drawn pictures may share across. */
+export const CAPTIVE_OVERLAP = 3;
+/**
+ * DRAFT (brief yours-in-front, item 2): during the hold, the least px between the middles of the captive's and the
+ * hero's drawn pictures. Not "a few px of overlap", as the brief asked: inside a 32 px cage, a 22 px skirmisher and a
+ * 29 px grappler share 12 px at best (measured), so the fact asks that he has stepped aside, and reports the overlap.
+ */
+export const HOLD_APART = 8;
+
+/** The hold and freed parts of CAPTIVE_SEEN as one verdict and its words. */
+export function captiveVerdict(c: { hold: { frames: number; most: number; apart: number }; freed: { frames: number; most: number } } | null | undefined, who: string): { ok: boolean; why: string } {
+  if (!c) return { ok: false, why: 'never held Use at the cage' };
+  const ok = c.hold.frames > 0 && c.hold.apart >= HOLD_APART && c.freed.frames > 0 && c.freed.most <= CAPTIVE_OVERLAP;
+  return {
+    ok,
+    why: `past a quarter of the hold ${who} was drawn on ${c.hold.frames} frame(s), stepped aside, the middle at least ${Math.round(c.hold.apart)} px from the hero's (expected 1 or more frames, at least ${HOLD_APART} px), still sharing up to ${c.hold.most} px across with the hero; freed, drawn outside the open cage on ${c.freed.frames} frame(s), sharing at most ${c.freed.most} px (expected 1 or more, at most ${CAPTIVE_OVERLAP})`,
+  };
+}
+
 export async function shots(ph: Phone, dir: string, name: string): Promise<void> {
   if (!dir) return;
   await ph.page.screenshot({ path: path.join(dir, `${name}-844x390.png`) });
@@ -325,6 +364,8 @@ export async function hiddenRecruitFacts(kit: Kit & { shots?: string }): Promise
     let gauge = 0;
     let flashFace: string | null | undefined;
     let flash: { frames: number; bad: number; why: string } | null = null;
+    type Seen = { hold: { frames: number; most: number; apart: number }; freed: { frames: number; most: number } };
+    let captive: Seen | null = null;
     if (inCave) {
       const w = await ph.page.evaluate(() => (window as any).irreverents.content.characters[(window as any).irreverents.drawn.me.kind].box.w);
       await standAt(ph, 8 * 16 - w / 2, -1);
@@ -332,11 +373,13 @@ export async function hiddenRecruitFacts(kit: Kit & { shots?: string }): Promise
       if (process.env.E2E_TOUCH_BREAK === 'interact') await ph.page.addStyleTag({ content: '[data-action="interact"] { display: none !important; }' });
       state = await ph.page.evaluate(() => (document.querySelector('#actions [data-action="interact"]') as HTMLElement | null)?.dataset.state ?? null);
       await ph.page.addScriptTag({ content: FLASH_FAULT });
+      await ph.page.addScriptTag({ content: CAPTIVE_SEEN });
       await ph.page.evaluate(() => {
         const w = window as any;
         w.__free = { gauge: 0, banner: null, flashFace: undefined, flashFrames: 0, flashBad: 0, flashWhy: '' };
         const look = (): void => {
           const d = w.irreverents.drawn;
+          w.__captiveSee(d, 'cave-captive');
           const c = (d.recruits?.cages ?? []).find((x: any) => x.id === 'cave-captive');
           if (c?.gauge) w.__free.gauge = Math.max(w.__free.gauge, c.gauge);
           if (d.banner && !w.__free.banner) w.__free.banner = d.banner.text;
@@ -372,7 +415,11 @@ export async function hiddenRecruitFacts(kit: Kit & { shots?: string }): Promise
       flashFace = f.flashFace;
       banner = f.banner ?? ((await ph.page.evaluate(() => (window as any).irreverents.drawn.banner?.text ?? null)) as string | null);
       if (freed) await shots(ph, dir, 'hidden-freed');
+      captive = (await ph.page.evaluate(() => (window as any).__captive)) as Seen;
     }
+    // Brief yours-in-front, item 2: she is seen while the hero holds Use at her cage, and once freed beside it.
+    const cv = captiveVerdict(captive, 'her picture');
+    fact('hidden-recruit-captive-seen', cv.ok, cv.why);
     fact(
       'hidden-recruit-freed',
       freed && state === 'free' && !!banner,
