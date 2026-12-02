@@ -28,7 +28,8 @@ const FACE_WELL = '#0f0f1c';
 export interface DrawnRecruits {
   /**
    * The cages this frame drew in this room: the recruit file, its hero, whether it stands open, and the layer it
-   * was drawn in (`behind` the bodies once open, `front` of them while shut: the bars over the captive).
+   * was drawn in: `behind` the bodies, open or shut, since brief trike-rams-camp-seen item 2 (before, `front` while
+   * shut). The field stays so a check can say which.
    */
   cages: { id: string; character: string; open: boolean; gauge: number | null; layer: 'behind' | 'front' }[];
   /** The captives' calls this frame drew: over the cage, or at the screen's edge. */
@@ -54,10 +55,14 @@ function captiveBody(content: Content, e: Entity, character: string, cageW: numb
 
 /**
  * The cages and the heroes in them. Called twice a frame by render.ts: `behind` before the bodies (it starts the
- * frame's read-out) draws every open cage; `front` after them draws every shut cage, its captive and its bars.
+ * frame's read-out) draws every cage, open or shut, a shut one with its captive and then its bars; `front` after
+ * them draws only the hold's gauge over a shut cage someone is opening.
  * INTENT (brief recruit-shown-right, 2026-11-25): an open cage never draws over a living body. The swap on the spot
  * leaves the new hero standing in the cage's tiles, and a blind look read the posts and lintel over them as a fault;
  * a shut cage keeps its bars over its captive.
+ * INTENT (brief trike-rams-camp-seen, item 2, 2026-12-02; DRAFT): a shut cage never draws over a living body
+ * either. Drawn in front, its bars hid the hero holding Use at it (the look at `rescue-gauge-*`: only his mark and
+ * the chevron said where he was). The bars stay over the captive, never over a living body.
  */
 export function drawRecruits(g: CanvasRenderingContext2D, world: World, content: Content, roomId: string, ox: number, oy: number, view: PlayerView | undefined, layer: 'behind' | 'front'): void {
   if (layer === 'behind') last = { cages: [], calls: [], flash: null };
@@ -65,12 +70,18 @@ export function drawRecruits(g: CanvasRenderingContext2D, world: World, content:
   if (!view) return;
   for (const { r, e, state } of recruitsOf(world, content)) {
     if (e.room !== roomId) continue;
-    if ((layer === 'behind') !== state.open) continue;
     const T = content.rooms[roomId]!.tile;
     const cageW = r.w * T;
     const x = ox + Math.round(e.x);
     const y = oy + Math.round(e.y);
     const gauge = state.hold ? Math.min(1, state.hold.ticks / Math.max(1, Math.round(r.hold * 60))) : null;
+    const id = state.open ? r.openLook : r.look;
+    const l = id ? look(content, id) : null;
+    if (layer === 'front') {
+      // The hold: a bar over the cage filling while Use is held (t-no-numbers: a bar, never a count), over the bodies.
+      if (gauge !== null) drawGauge(g, x - 2, y - (l?.h ?? T + 8) - 8, cageW + 4, gauge);
+      continue;
+    }
     out.cages.push({ id: r.id, character: r.character, open: state.open, gauge, layer });
     const hero = state.open ? null : captiveBody(content, e, r.character, cageW);
     if (hero) {
@@ -83,25 +94,20 @@ export function drawRecruits(g: CanvasRenderingContext2D, world: World, content:
         g.fillRect(ox + Math.round(hero.x), oy + Math.round(hero.y), box.w, box.h);
       }
     }
-    const id = state.open ? r.openLook : r.look;
-    const l = id ? look(content, id) : null;
     if (l && id) {
       // The cage's art, standing on the floor, spread over the cage's tiles.
       for (let i = 0; i * l.w < cageW; i++) drawLook(g, content, id, x + i * l.w, y - l.h);
     } else drawBars(g, x, y, cageW, T + 8, state.open);
-    // The hold: a bar over the cage filling while Use is held (t-no-numbers: a bar, never a count).
-    if (gauge !== null) {
-      const gw = cageW + 4;
-      const gx = x - 2;
-      const gy = y - (l?.h ?? T + 8) - 8;
-      g.fillStyle = GAUGE_EDGE;
-      g.fillRect(gx - 1, gy - 1, gw + 2, 6);
-      g.fillStyle = GAUGE_WELL;
-      g.fillRect(gx, gy, gw, 4);
-      g.fillStyle = GAUGE_FILL;
-      g.fillRect(gx, gy, Math.round(gw * gauge), 4);
-    }
   }
+}
+
+function drawGauge(g: CanvasRenderingContext2D, gx: number, gy: number, gw: number, gauge: number): void {
+  g.fillStyle = GAUGE_EDGE;
+  g.fillRect(gx - 1, gy - 1, gw + 2, 6);
+  g.fillStyle = GAUGE_WELL;
+  g.fillRect(gx, gy, gw, 4);
+  g.fillStyle = GAUGE_FILL;
+  g.fillRect(gx, gy, Math.round(gw * gauge), 4);
 }
 
 /**

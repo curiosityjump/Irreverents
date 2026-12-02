@@ -17,7 +17,9 @@
 // step13-camp-cage-knocked-off). Then Use held by touch frees the skirmisher:
 // the banner is his shown name and "joins!" with his own face flashed
 // (rescue-banner); a tap of Use swaps him in, standing in the open cage, which
-// is drawn behind the bodies (rescue-open-cage). Shots rescue-gauge,
+// is drawn behind the bodies (rescue-open-cage). Mid-hold, the shut cage is
+// drawn behind the bodies too, the hero in front of its bars (rescue-hold-seen;
+// brief trike-rams-camp-seen item 2). Shots rescue-gauge,
 // rescue-freed and rescue-swapped at 844x390 and 390x664 through the kept
 // shots folder (E2E_SHOTS=1 writes docs/plan/step-13-shots/).
 // Control: E2E_TOUCH_BREAK=interact takes the Use button off the page: the
@@ -93,6 +95,15 @@ export async function rescueFacts(kit: Kit & { shots?: string }): Promise<void> 
         ? `the second fighter ${freed.thrown ? 'grabbed and thrown by touch' : `NOT thrown (${freed.why})`}; standing in the cage's middle the Use button said ${JSON.stringify(freed.state)}, a touch held on it filled the hold to ${Math.round(freed.gauge * 100)}% and the page drew the cage ${freed.open ? 'open' : 'STILL SHUT'}; the rescue's banner read ${JSON.stringify(freed.banner)} (expected ${JSON.stringify(want)}, no "Graybox"), the flash beside the plate drew ${freed.flashFace === undefined ? 'NOTHING seen' : freed.flashFace === null ? 'a COLOUR SQUARE (no cut face)' : freed.flashFace}`
         : 'never in the camp',
     );
+    // Brief trike-rams-camp-seen item 2: the hero holding Use at the shut cage is drawn in front of its bars.
+    const h = freed?.held;
+    fact(
+      'rescue-hold-seen',
+      !!h && h.overlaps && h.cage?.open === false && (h.cage?.gauge ?? 0) > 0 && h.cage?.layer === 'behind',
+      h
+        ? `mid-hold the hero's box ${h.overlaps ? 'overlaps' : 'does NOT overlap'} the cage's tiles; the page drew the cage ${h.cage ? `${h.cage.open ? 'OPEN' : 'shut'}, gauge ${Math.round((h.cage.gauge ?? 0) * 100)}%, ${h.cage.layer === 'behind' ? 'behind the bodies (the hero in front of its bars)' : `in the ${h.cage.layer} layer, its bars OVER the hero`}` : 'NOT AT ALL'}`
+        : 'never held Use at the shut cage',
+    );
     const c = freed?.inCage;
     fact(
       'rescue-open-cage',
@@ -116,8 +127,23 @@ interface Freed {
   banners: string[];
   flashFace?: string | null;
   swapped: boolean;
+  /** Brief trike-rams-camp-seen item 2: mid-hold, the shut cage's drawn record and whether the hero's box overlaps its tiles. */
+  held?: { cage: any; overlaps: boolean } | null;
   inCage: { cage: any; overlaps: boolean; x: number; x0: number; x1: number } | null;
 }
+
+/** Mid-hold: the shut camp cage as the page drew it this frame, and whether the page's own hero's box overlaps its tiles. */
+const heldAt = (ph: Phone): Promise<Freed['held']> =>
+  ph.page.evaluate(() => {
+    const irr = (window as any).irreverents;
+    const d = irr.drawn;
+    const rec = irr.content.recruits['camp-captive'];
+    const T = irr.content.rooms[rec.room].tile;
+    const box = irr.content.characters[d.me.kind].box;
+    const cage = (d.recruits?.cages ?? []).find((x: any) => x.id === 'camp-captive') ?? null;
+    const x0 = rec.tile[0] * T;
+    return { cage, overlaps: d.me.x < x0 + rec.w * T && d.me.x + box.w > x0 };
+  });
 
 /** The page's own hero stood in the camp cage's middle, facing west (its own body is the page's to move). */
 const standInCage = (ph: Phone): Promise<void> =>
@@ -245,6 +271,7 @@ async function freeByPlay(ph: Phone, dir: string): Promise<Freed> {
     if (use) {
       await ph.cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...use, id: 2 }] });
       await sleep(1100);
+      out.held = await heldAt(ph);
       await ph.page.screenshot({ path: path.join(dir, 'rescue-gauge-390x664.png') });
       await ph.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     }
@@ -263,7 +290,18 @@ async function freeByPlay(ph: Phone, dir: string): Promise<Freed> {
       }
       await ph.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     }
-  } else out.open = await hold(null);
+  } else {
+    // Brief trike-rams-camp-seen item 2: read the cage mid-hold (half of it), then hold through.
+    const use = await pointOn(ph, '[data-action="interact"]');
+    if (use) {
+      await ph.cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...use, id: 2 }] });
+      await sleep(900);
+      out.held = await heldAt(ph);
+      await ph.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await sleep(100);
+    }
+    out.open = await hold(null);
+  }
   await sleep(250);
   const seen = (await ph.page.evaluate(() => (window as any).__rescue)) as { gauge: number; banners: string[]; banner: string | null; flashFace?: string | null };
   out.gauge = seen.gauge;
