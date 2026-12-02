@@ -425,7 +425,7 @@ Full text: `docs/plan/step-23.md`
 
 ## Step 24 — An enemy who fights from range
 
-**Status: open, claimed by orchestrator session_017WiGzEdFgh1Mmt9Mxxy4zx (builders: session_017WiGzGjrN3nx7bE2xZmtX8, slice 3), 2026-11-24.** (Opened 06:45 UTC from `docs/vision-gaps.md` row 1, the top gap nothing covered: no ranged kind, nobody hostile in the castle's rooms. Slice 1, `handoff-prompts/ranged-enemy.md`: one thrower as data on the Hall gallery's balcony, a telegraphed arc, his shot yours to throw back. Drafted by a subagent from the library and the code; nothing in it was run.)
+**Status: open, claimed by orchestrator session_017WiGzEdFgh1Mmt9Mxxy4zx (builders: session_017WiGzHyzwKf2uhionx5AEj on `tower-climb-red.md`; slice 3's beats reviewed at 164820f), 2026-11-24.** (Opened 06:45 UTC from `docs/vision-gaps.md` row 1, the top gap nothing covered: no ranged kind, nobody hostile in the castle's rooms. Slice 1, `handoff-prompts/ranged-enemy.md`: one thrower as data on the Hall gallery's balcony, a telegraphed arc, his shot yours to throw back. Drafted by a subagent from the library and the code; nothing in it was run.)
 
 Full text: `docs/plan/step-24.md`
 
