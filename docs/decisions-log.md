@@ -814,3 +814,11 @@ document as a decision of theirs.
 - **Why this way:** the owner's confirmed rule for phones (legible pixels) and the brief's "the bars are never under a banner, at any size". `DRAFT:` the banner keeps clear of one box around the plate and the bars together, by the rule it already had for the plate alone: beside them on the top row where that fits, else just under the bars (both phone sizes do the latter today). The words are unchanged.
 - **To change it:** one line in `src/client/render.ts` (the box passed to `drawBanners`); revert the commit to go back to clearing the plate only.
 - **Where:** `docs/mechanisms/rendering-world.md`, "Banners".
+
+### 2026-12-02 01:05 UTC, orchestrator `session_017WiGzFK6Zg9aJY9eVefuFW`: two builders at once; how the page's own mark stands clear of a pile
+
+- **What:** (1) Capacity: a second builder runs beside the first when its paths do not overlap and it reaches the owner sooner (was "one builder at a time", 2026-11-25). (2) The brief `handoff-prompts/found-in-a-pile.md` decides that the page's own mark lifts above whoever is on top of the hero, carries a 1 px ink rim, and, when lifted, a short tail down to him.
+- **Why this way:** (1) every session read `five_hour` `allowed` at 01:00 UTC with the weekly limit reset on 2026-11-30, and the owner's standing words are "Realize as much of the vision as possible". (2) The last builder's look at 390x664: the mark alone, low and dull over a guard's helmet, does not make the hero findable; the owner's confirmed rule for phones is legible pixels.
+- **To change it:** (1) back to one at a time at `allowed_warning`, or on "stop" from the owner. (2) each of the three is one small block in `drawMyMark` (`src/client/draw/entities.ts`); the art is untouched.
+- **Where:** `docs/current-directive.md`, "Sessions"; `handoff-prompts/found-in-a-pile.md`, "Decided".
+
