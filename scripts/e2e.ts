@@ -443,7 +443,7 @@ async function main(): Promise<void> {
       // The owner's 'come in from the sides' (row-both-sides): sideways, by touch, the camp's second row is drawn on screen west and east of the hero within 8 s of its banner (docs/plan/step-4.md, "Camp entries").
       await (await import('./e2e/camp-row.ts')).campRowFacts({ browser, devices, base, out, fact, errors, shots: keptShots('step-4-shots') });
       // Step 13's facts (rescue-*): into the camp by touch, the captive's cage and call drawn, the party plate's faces (docs/mechanisms/recruits.md).
-      await (await import('./e2e/rescue.ts')).rescueFacts({ browser, devices, base, out, fact, errors });
+      await (await import('./e2e/rescue.ts')).rescueFacts({ browser, devices, base, out, fact, errors, shots: keptShots('step-13-shots') });
       // The switch gap (switch-refused): three pages hold the whole party and a Switch tap changes nothing (docs/mechanisms/party-and-switching.md).
       await (await import('./e2e/switch.ts')).switchFacts({ browser, devices, base, out, fact, errors });
       // Doorways by Use (door-*): the Use button says "Go in" in a doorway and a tap of it goes through (docs/mechanisms/rooms-and-doors.md).

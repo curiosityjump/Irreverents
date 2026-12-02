@@ -113,8 +113,8 @@ async function pushUp(ph: Phone): Promise<void> {
   await sleep(200);
 }
 
-/** The page held sideways (as it is) and then upright (390x664), for looking at. */
-async function shots(ph: Phone, dir: string, name: string): Promise<void> {
+/** The page held sideways (as it is) and then upright (390x664), for looking at. Exported (brief camp-cage-twin): scripts/e2e/rescue.ts takes the camp's shots the same way. */
+export async function shots(ph: Phone, dir: string, name: string): Promise<void> {
   if (!dir) return;
   await ph.page.screenshot({ path: path.join(dir, `${name}-844x390.png`) });
   const was = ph.page.viewportSize();
