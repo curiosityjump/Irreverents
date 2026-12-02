@@ -240,3 +240,27 @@ Builder of `cantina-shortcuts`, 2026-12-02.
   upright `standAt` did not get the hero to `x + 90` and he half covers
   the tavern's arch again. The sign and its post still read as that
   arch's. Not verified: a blind look at the new shots (the reviewer's).
+
+### Item 5 (the courtyard only), same builder, 2026-12-02
+
+- **(a) The sign.** First tried moving the courtyard's doorway to the open
+  run at column 12: dropped, the courtyard's placements stand roadblocks
+  on 11-13 (`content/placements/courtyard.json`) and column 15 is held for
+  the undercroft (the room's own "//"), which is why the first builder put
+  it at 21. Instead a `named` level's sign is **seated** on its own arch's
+  crown (`src/client/draw/levels.ts`, `SEAT`), the name alone on a plate
+  about the arch's width (no pie, so no purple ring in one shot and a coin
+  in the other), never lifted and lifting nothing; the post is gone. The
+  camp's empty ring keeps its normal place.
+- **(b) The hero clear.** East of the arch the closed gate (column 25)
+  stops a hero in the camp's gate, so the hero stands west of the mine
+  mouth: `x - 112` sideways, `x - 100` upright (at `x - 80` upright the
+  hero stood in the mine's doorway: GO IN). The first page's hero, who
+  came out in the tavern's doorway, is walked off west before the upright
+  run. The test-only start position (14a0e01) was not needed.
+- **(c) Upright inside.** The hero stands between the Courtyard and
+  Forest doorways (by the bell): Courtyard, Forest and Quarry plates whole
+  in view, Street off its west edge.
+- Not mine, untouched: the empty rings, the triangles, the gutter. The
+  found forest sign upright (wide, cut by the edge) is the levels' sign as
+  it was.

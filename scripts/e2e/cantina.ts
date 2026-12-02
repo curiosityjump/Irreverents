@@ -270,16 +270,19 @@ export async function cantinaShortcutFacts(kit: Kit & { shots: string }): Promis
     const run = async (ph: Phone, size: string): Promise<{ inside: boolean; out: boolean; at: string }> => {
       const yard = (await walkInto(ph, 1, 'castle-street')) && (await walkInto(ph, 1, 'courtyard'));
       if (!yard) return { inside: false, out: false, at: `${await room(ph)} (never reached the courtyard)` };
-      // The hero beside the doorway, not on it: east of the camp's gate next door (column 22-23), so the arch, its sign and its post stand clear (Step 26, brief cantina-shortcuts-told), then the shot.
+      // The hero clear of every doorway (Step 26 item 5): west of the quarry's mine mouth, five to seven tiles short of the
+      // tavern's arch (east of it the camp's gate and the closed gate at 25 leave no room), facing it, then the shot.
       const x = await doorX(ph, 'courtyard', 'to-cantina');
-      await standAt(ph, x + 90, 1);
+      // Upright the view is narrower (about 234 game px): a little closer, so the arch is not at its edge.
+      await standAt(ph, x - (size === '390x664' ? 100 : 112), 1);
       await ph.page.screenshot({ path: path.join(kit.shots, `courtyard-shortcut-${size}.png`) });
       const inside = await throughDoor(ph, 'courtyard', 'to-cantina', 'cantina');
       if (!inside) return { inside, out: false, at: `${await room(ph)} x ${Math.round((await me(ph))?.x ?? -1)}` };
       await sleep(400);
-      // The wall of doorways: the hero walks east of them, then the shot.
-      const street = await doorX(ph, 'cantina', 'to-street');
-      await standAt(ph, street + 16 * 4, 1);
+      // The wall of doorways: the hero between the Courtyard and Forest doorways (by the bell), so upright the view's
+      // plates are whole (Courtyard, Forest, Quarry; Street off its west edge), then the shot (Step 26 item 5).
+      const mid = ((await doorX(ph, 'cantina', 'to-courtyard')) + (await doorX(ph, 'cantina', 'to-forest-road'))) / 2;
+      await standAt(ph, mid, 1);
       await ph.page.screenshot({ path: path.join(kit.shots, `cantina-doorways-${size}.png`) });
       // Step 26 (brief cantina-shortcuts-told): the same pair for a road. Out by the forest road's doorway (that is where it comes out:
       // at the road's own shortcut), a step west of it for the shot, and back in, before going home to the courtyard.
@@ -299,6 +302,8 @@ export async function cantinaShortcutFacts(kit: Kit & { shots: string }): Promis
     };
     const a = await run(A, '844x390');
     fact('cantina-shortcut', a.inside && a.out, `by touch, a phone walked into the courtyard, up through its shortcut into the cantina (${a.inside}), out to the forest road by its doorway and back in by the road's shortcut, and up through the cantina's doorway back out where it went in (${a.out}): ${a.at}`);
+    // The first page's hero came out standing in the tavern's doorway: walk it off west, out of the upright shot's arch.
+    await standAt(A, (await doorX(A, 'courtyard', 'to-cantina')) - 160, -1);
     const u = await run(U, '390x664');
     fact('cantina-shortcut-upright', u.inside && u.out, `the same upright (390x664): in ${u.inside}, out where it went in ${u.out}: ${u.at}`);
   } finally {

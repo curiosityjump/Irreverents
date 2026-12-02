@@ -37,10 +37,14 @@ and how much of it, as a pie, never as a list or a count of places left.
 - `named` (optional, Step 26, `DRAFT:`): `true` shows the name on its
   entrances' sign before anyone has been inside, on a post planted on the
   arch's top (so it reads as that doorway's when lifted over a
-  neighbour's). Only the cantina has it (D-087: a shortcut is only
+  neighbour's; item 5 seats it instead, below). Only the cantina has it (D-087: a shortcut is only
   convenient if you know it is the tavern's); every other level keeps
   D-078's found-first rule. Its pie, pieces and stars still wait for it to
   be found; `drawn.levels` then has `discovered: false` with the name set.
+  Item 5: the sign is **seated** on the arch's crown (`SEAT`, 6 px down
+  over the art's top), name only (no pie: the cantina is one room), never
+  lifted and lifting nothing, so between the courtyard's mine and camp it
+  is its own arch's and nobody else's.
   Take it out for found-first again (decisions-log 2026-12-02).
 - The check refuses a room or entry door that does not exist, an entry
   from inside the level or leading elsewhere, a hidden entry door (an

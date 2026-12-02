@@ -34,6 +34,8 @@ const BANNER_FRAMES = 120;
 const ART = 32;
 const PIE = 12;
 const GAP = 12;
+/** DRAFT (Step 26): px a seated sign's foot comes down over its arch's crown (the art's stone starts a little below its top). */
+const SEAT = 6;
 
 export interface DrawnEntrance {
   level: string;
@@ -103,13 +105,13 @@ export function drawLevelEntrances(g: CanvasRenderingContext2D, world: World, co
       const best = found ? stageBest(world, content, level.id) : null;
       // DRAFT (Step 22 push 5, "found without being told": the entrance sign says it is a stage): a named level that is a stage shows its row of three stars even before a best, all empty, so the sign reads as a challenge with a rating before anyone has cleared it.
       const stage = !!found && Object.values(content.stages ?? {}).some((st) => st.on && st.level === level.id);
-      signs.push({ name, quarters: found ? p.quarters : 0, mid: x + Math.floor(aw / 2), bottom: y - GAP, pieces, best: best ?? (stage ? { stars: 0 } : null), post: !!level.named });
+      signs.push({ name, quarters: found ? p.quarters : 0, mid: x + Math.floor(aw / 2), bottom: y - GAP, pieces, best: best ?? (stage ? { stars: 0 } : null), seat: !!level.named && !pieces && !best && !stage });
       entrances.push({ level: level.id, room: roomId, door: door.id, look: art ? id : '', discovered: p.discovered, name, quarters: found ? p.quarters : 0, ...(pieces ? { pieces } : {}), ...(best ? { best } : {}), ...(stage ? { stage } : {}) });
     }
   }
 }
 
-let signs: { name: string | null; quarters: number; mid: number; bottom: number; pieces: boolean[] | null; best: { stars: number } | null; post: boolean }[] = [];
+let signs: { name: string | null; quarters: number; mid: number; bottom: number; pieces: boolean[] | null; best: { stars: number } | null; seat: boolean }[] = [];
 /** Step 22 push 3: the height the best clear's row (14 px stars) adds under a sign's name and pieces. */
 const BEST_H = 16;
 const STAR = 14;
@@ -129,6 +131,24 @@ const INLINE_PIECES_W = 38;
 export function drawLevelSigns(g: CanvasRenderingContext2D, content: Content): void {
   const placed: { x: number; y: number; w: number; h: number }[] = [];
   for (const s of [...signs].sort((a, b) => a.mid - b.mid)) {
+    // DRAFT (Step 26, item 5: a blind look read the courtyard's "Cantina" sign, a post under it, as the mine's or
+    // the camp's, three doorways in six tiles): a `named` level's sign is seated on its own arch's crown, a plate
+    // of the name alone (no pie: the cantina is one room, its pie says nothing), and stays there. It is never lifted
+    // and lifts nothing, so it cannot drift over a neighbour; the neighbours' signs keep their place 12 px up.
+    if (s.seat && s.name) {
+      const w = Math.ceil(textWidth(g, s.name, 'light')) + 6;
+      const h = PIE + 4;
+      const x = Math.round(s.mid - w / 2);
+      const y = s.bottom + GAP + SEAT - h;
+      plate(g, x, y, w, h);
+      if (!drawText(g, s.name, x + 3, y + Math.floor((h - 10) / 2) + 1, 'light')) {
+        g.font = 'bold 8px monospace';
+        g.textBaseline = 'top';
+        g.fillStyle = LIGHT;
+        g.fillText(s.name, x + 3, y + 4);
+      }
+      continue;
+    }
     // DRAFT (brief phone-hud-legibility, 2026-11-24: a sign's second line held one grey piece and read as empty):
     // pieces that fit beside the name go on its line, between the name and the pie; a longer set keeps its own row.
     const nameW = s.name ? textWidth(g, s.name, 'light') : 0;
@@ -150,14 +170,6 @@ export function drawLevelSigns(g: CanvasRenderingContext2D, content: Content): v
       }
     }
     placed.push({ x, y, w, h });
-    // DRAFT (Step 26: a blind look could not tell which of the courtyard's three close doorways the "Cantina" sign named): a `named` level's sign stands on a post planted on its own arch's top, so it reads as that doorway's even when lifted over a neighbour's.
-    if (s.post) {
-      const top = s.bottom + GAP;
-      g.fillStyle = INK;
-      g.fillRect(s.mid - 2, y + h, 4, top - y - h);
-      g.fillStyle = EDGE;
-      g.fillRect(s.mid - 1, y + h, 2, top - y - h);
-    }
     if (s.name) sign(g, content, s.name, s.quarters, x, y, w, h - extra, extra);
     else pie(g, content, 0, x, y);
     if (inline) drawPieces(g, content, s.pieces!, x + 3 + nameW + 4, y + Math.floor((PIE + 4 - 12) / 2));
