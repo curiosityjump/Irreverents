@@ -302,7 +302,7 @@ Full text: `docs/plan/step-5.md`
 
 ## Step 6 — The king who never stops talking
 
-**Status: open, claimed by session_017WiGzJsaWkZb4z1N4C2zmp, 2026-12-02.** (Slice B, the court, released 2026-12-02 09:35 UTC by orchestrator session_017WiGzFK6Zg9aJY9eVefuFW: the step file's first section. Earlier: Released 2026-11-23 10:40 UTC by orchestrator session_017WiGzHX8g2sXimNRnqp2oZ: its first lead session_017WiGzH9B4usC2uz4woP8Sa is idle with a large context and is not to be reused; a fresh lead starts from the step file's handoff notes. Held, like Steps 3 and 8, for the usage allowance (resets about 13:00 UTC) and the owner's first play. Earlier: Opened 2026-11-23 04:54 UTC: the throne room is on `main` (9a4f6a8). First half first; its second half needs Step 4's rules.)
+**Closed 2026-12-02, 21:35 UTC.** The king talks forever, in a court that reacts: hit him and his champion comes down, take the advisor's pills in his sight and the watch is called; three undisturbed hours of listening run into the credits. Four signals pass on `main` and live; the court is proved on a phone by touch (`court-pills-seen`, `court-champion`). Left: the owner's taste on the credits and the roll; not tried on a real iPhone. Handoff notes: the step file.
 
 Full text: `docs/plan/step-6.md`
 
