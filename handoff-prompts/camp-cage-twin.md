@@ -4,9 +4,8 @@
 `session_017WiGzFK6Zg9aJY9eVefuFW` for one builder. Step 13
 (`docs/plan/step-13.md`, "Briefs" and the builder notes at lines 196-198)
 and Step 4 (`docs/plan/step-4.md`, the `tier-away` scenarios). Start-up
-read: `docs/roles/builder-card.md`. **Held until the builder on
-`alarm-read-on-a-phone.md` has stopped** (it owns `src/client/draw/banner.ts`
-and new `scenarios/step4-*.json` files until then). Stop at about 280k
+read: `docs/roles/builder-card.md`. Released 2026-12-02 00:10 UTC at ed8767d (the builder on
+`alarm-read-on-a-phone.md` stopped; its lane is free). Stop at about 280k
 tokens, at a clean point, and say what is left.
 
 ## The task, and what it moves
@@ -21,6 +20,18 @@ this order:
 1. **Who knocks the hero off the camp's cage.** Find it, write it down.
 2. **The camp's twin facts and its shots**, in `scripts/e2e/rescue.ts`.
 3. **The hauler's way out at alarm level 3**, one scenario and its control.
+4. **The trike's driver stops striking his own trike** (added at release;
+   Step 4). The last builder's finding, `docs/plan/step-4.md`, "The alarm
+   read on a phone: builder notes", item 4, not re-measured by me:
+   `strikeTick` (`src/sim/verbs/attack.ts:134`) skips only the attacker,
+   so a seated driver's swing hits his own ride (a real hit: launched,
+   marked, worn); in `step4-tier-courtyard-level4-trike` there are 8
+   `hit`s on `courtyard:help0:0:ride` between ticks 1086 and 1462. Its
+   named fix: `if (o.c.seat?.driver === e.id) continue;` beside the
+   `sparedByOwn` line. Build it with a scenario that counts those hits
+   (8 before, 0 after: the before is the watched control), and check the
+   street's driver too. A hero in a stolen machine swinging at it is a
+   different case: leave what happens there as it is and say what it is.
 
 ## What was measured (2026-12-01, at 1829086, by a read-only subagent; re-check a line before you lean on it)
 
@@ -131,7 +142,7 @@ in prose ("Control (watched to fail): ...").
 - The page's world is a prediction; the last builder could not see the
   attacker in it. Read the server side.
 - `banner.ts` may have changed under you (the alarm brief moved the
-  ending's banner): re-read how `drawn.banner` is recorded before
+  ending's banner at 85fab9c; `drawn.banner` gained `x,y,w,h`): re-read how `drawn.banner` is recorded before
   asserting on it.
 - An e2e fact that passes when the thing it guards is broken is worse
   than none: every new fact has a watched failure.
@@ -144,6 +155,8 @@ in prose ("Control (watched to fail): ...").
 additive exports in `scripts/e2e/hidden-recruit.ts`;
 `docs/plan/step-13-shots/rescue-*`; new `scenarios/step13-*.json`;
 `scenarios/step4-tier-away-at-the-most-hauler.json` and its control;
+for item 4 the one line in `src/sim/verbs/attack.ts` and a new
+`scenarios/step4-*.json`;
 the notes below. **Not yours:** `content/rooms/outpost.json`,
 `content/placements/outpost.json`, `content/outposts/outpost.json`
 (read them; a change there is a flag to the orchestrator first, except
