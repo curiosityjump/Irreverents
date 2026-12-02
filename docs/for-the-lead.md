@@ -158,3 +158,95 @@ actually read (questions for the owner go through
 - **This clone's trap:** `npm run check`'s `art-images` failed until the backdrop PNGs flagged skip-worktree were checked out (`git update-index --no-skip-worktree` + `git checkout --`); not a repository problem.
 - **Bark placement:** a champion's bark can run under the HUD panel at the top left at 844×390; the king's bark sits touching the bottom of his ribbon. Left as they are.
 - **e2e flakes, pushed anyway on the lead's rule** (fail on my tree in some runs, not every run): `escalation-level4-trike-390x664` failed in 2 of 3 runs on my tree (one full `npm run e2e`, two escalation-only runs) and passed in 2 of 2 on clean `main` (3bfb474); `escalation-mine-clear-level4-390x664` failed in 1 of 3 on my tree, 0 of 2 on main. The court touches nothing in the street; the hero in those facts is the saved level-4 street world's. The full `npm run e2e` with the final layout: 214 ok, 1 failed (the first above). Not a proof it is not mine: two clean runs on main is a small sample.
+
+### Push 2 draft: `src/sim/systems/audience-listen.ts` (not run, not type-checked; add the two events to `EventMap`: `'credits-started'` and `'credits-ended'`, each `{ speaker: string; room: string }`)
+
+```ts
+import type { Content } from '../../content/types.ts';
+import type { System } from '../types.ts';
+import { findEntity } from '../world.ts';
+import { speechTicksPerLine } from './audience-speech.ts';
+
+declare module '../types.ts' {
+  interface Components {
+    /** On a speaker whose speech has an ending (content/audience/ `listenFor`): how long he has been listened to. */
+    listen?: {
+      /** Ticks of undisturbed listening in his home room, with a player there; 0 after any disturbance. */
+      ticks: number;
+      /** While the credits run: ticks into them; null otherwise. */
+      credits: number | null;
+    };
+  }
+}
+
+const homes = new WeakMap<Content, Record<string, string | null>>();
+/** The room the speaker's placements file puts him in, or null. */
+export function speakerHome(content: Content, speaker: string): string | null {
+  let m = homes.get(content);
+  if (!m) homes.set(content, (m = {}));
+  if (!(speaker in m)) m[speaker] = Object.values(content.placements ?? {}).find((pl) => pl.place.some((p) => p.id === speaker))?.room ?? null;
+  return m[speaker]!;
+}
+
+/** The credits line showing now, or null when the credits are not running. */
+export function creditsLineNumber(content: Content, ticks: number | null | undefined): number | null {
+  if (ticks === null || ticks === undefined) return null;
+  return Math.floor(ticks / speechTicksPerLine(content.tuning.world.speechLineTime));
+}
+
+/**
+ * The secret ending of the royal audience (design library doc 03; D-033:
+ * "approximately three hours of uninterrupted listening triggers a secret,
+ * seamless actual end-credits alternate ending"). Writeup:
+ * docs/mechanisms/royal-audience.md, "The three-hour ending".
+ *
+ * Each tick, after the mood rules (npc-mood, 610) so this tick's
+ * `mood-changed` events are all in: the count goes up by one while the
+ * speaker is in his home room and at least one player's body is there, and
+ * goes to 0 on any `mood-changed` of a person in that room or when nobody
+ * listens. At `listenFor` seconds the credits start: the speaker's own
+ * words turn into them at the speech's pace (src/client/draw/audience.ts),
+ * and when the last has been said the count starts again from 0.
+ * INTENT: a separate field from `c.audience`, which stays audience-speech's
+ * alone; the speech's own count runs on beneath the credits, so he resumes
+ * where it has got to. INTENT: it holds nobody: no input, door or gate reads it.
+ * DRAFT (the lead's choices, docs/decisions-log.md 2026-12-02): one of two
+ * players leaving does not reset it; a server restart starts it again;
+ * nothing beyond the mood rule (a king thrown out of sight of everyone keeps
+ * the count while he is still in his room).
+ */
+const system: System = {
+  id: 'audience-listen',
+  order: 615,
+  run(ctx) {
+    const { world, content } = ctx;
+    const per = speechTicksPerLine(content.tuning.world.speechLineTime);
+    for (const id of Object.keys(content.audience ?? {}).sort()) {
+      const a = content.audience[id]!;
+      if (a.listenFor === undefined || !a.credits?.length) continue;
+      const e = findEntity(world, a.speaker);
+      const home = speakerHome(content, a.speaker);
+      if (!e || home === null) continue;
+      const l = (e.c.listen ??= { ticks: 0, credits: null });
+      if (l.credits !== null) {
+        l.credits++;
+        if (l.credits >= a.credits.length * per) {
+          l.credits = null;
+          l.ticks = 0;
+          ctx.emit('credits-ended', { speaker: e.id, room: home });
+        }
+        continue;
+      }
+      const disturbed = ctx.events.some((ev) => ev.type === 'mood-changed' && findEntity(world, ev.entity as string)?.room === home);
+      const listened = e.room === home && world.entities.some((p) => p.player !== null && p.room === home);
+      l.ticks = disturbed || !listened ? 0 : l.ticks + 1;
+      if (l.ticks >= Math.round(a.listenFor * 60)) {
+        l.ticks = 0;
+        l.credits = 0;
+        ctx.emit('credits-started', { speaker: e.id, room: home });
+      }
+    }
+  },
+};
+export default system;
+```
