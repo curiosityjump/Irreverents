@@ -644,3 +644,8 @@ By a subagent reading all 15 shots in `docs/plan/step-24-shots/1b/` at phone siz
   fastest scripted clear, under the 28.9 s `docs/mechanisms/stages.md`
   quotes as the star times' source: the star times were not moved), and
   the flyer's fight run with its own command.
+- **Tower (push 3).** All four walk: the top's fighters 13-16 and 15-17
+  (east of where they stood, short of the depot doorway at 19), the heavy
+  14 west to 10 on his plank, the low fighter 5 east to 9. Four recorded
+  runs re-recorded by their own `stage-bot.ts` commands: the brawler's,
+  grappler's and infiltrator's fights and the grappler's sneak.

@@ -125,48 +125,40 @@
   },
   {
    "player": "a",
-   "from": 644,
-   "to": 648,
+   "from": 652,
+   "to": 656,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 668,
-   "to": 672,
+   "from": 676,
+   "to": 680,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 692,
-   "to": 696,
+   "from": 700,
+   "to": 704,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 716,
-   "to": 720,
+   "from": 724,
+   "to": 728,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 740,
-   "to": 744,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 764,
-   "to": 768,
+   "from": 748,
+   "to": 752,
    "hold": [
     "attack"
    ]
@@ -177,22 +169,6 @@
    "to": 789,
    "hold": [
     "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 788,
-   "to": 792,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 812,
-   "to": 816,
-   "hold": [
-    "attack"
    ]
   },
   {
@@ -229,64 +205,56 @@
   },
   {
    "player": "a",
-   "from": 1373,
-   "to": 1377,
+   "from": 1424,
+   "to": 1428,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 1422,
-   "to": 1426,
+   "from": 1478,
+   "to": 1482,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 1541,
-   "to": 1545,
+   "from": 1843,
+   "to": 1847,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 1821,
-   "to": 1825,
+   "from": 1867,
+   "to": 1871,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 1845,
-   "to": 1849,
+   "from": 1904,
+   "to": 1908,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 1869,
-   "to": 1873,
+   "from": 1928,
+   "to": 1932,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 1893,
-   "to": 1897,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 1917,
-   "to": 1921,
+   "from": 1952,
+   "to": 1956,
    "hold": [
     "attack"
    ]
@@ -337,204 +305,248 @@
   },
   {
    "player": "a",
-   "from": 2127,
-   "to": 2145,
+   "from": 2124,
+   "to": 2228,
+   "x": -1
+  },
+  {
+   "player": "a",
+   "from": 2228,
+   "to": 2246,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2159,
-   "to": 2177,
+   "from": 2229,
+   "to": 2233,
    "hold": [
-    "jump"
+    "attack"
    ]
   },
   {
    "player": "a",
-   "from": 2191,
-   "to": 2209,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2223,
-   "to": 2241,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2255,
-   "to": 2273,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2287,
-   "to": 2305,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2319,
-   "to": 2337,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2351,
-   "to": 2369,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2359,
-   "to": 3249,
+   "from": 2233,
+   "to": 2251,
    "x": 1
   },
   {
    "player": "a",
-   "from": 2363,
-   "to": 2367,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2581,
-   "to": 2585,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2605,
-   "to": 2609,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2666,
-   "to": 2684,
+   "from": 2260,
+   "to": 2278,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2778,
-   "to": 2796,
+   "from": 2292,
+   "to": 2310,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2879,
-   "to": 2883,
+   "from": 2301,
+   "to": 2305,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 2903,
-   "to": 2907,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2927,
-   "to": 2931,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2951,
-   "to": 2955,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2975,
-   "to": 2979,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2999,
-   "to": 3003,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 3023,
-   "to": 3027,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 3031,
-   "to": 3049,
+   "from": 2324,
+   "to": 2342,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 3143,
-   "to": 3161,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 3198,
-   "to": 3202,
+   "from": 2325,
+   "to": 2328,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 3238,
-   "to": 3242,
+   "from": 2355,
+   "to": 2359,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2356,
+   "to": 2374,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2388,
+   "to": 2406,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2420,
+   "to": 2438,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2452,
+   "to": 2470,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2460,
+   "to": 3289,
+   "x": 1
+  },
+  {
+   "player": "a",
+   "from": 2493,
+   "to": 2497,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2521,
+   "to": 2525,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2634,
+   "to": 2638,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2706,
+   "to": 2724,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2818,
+   "to": 2836,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2919,
+   "to": 2923,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2943,
+   "to": 2947,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2967,
+   "to": 2971,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2991,
+   "to": 2995,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 3015,
+   "to": 3019,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 3039,
+   "to": 3043,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 3063,
+   "to": 3067,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 3071,
+   "to": 3089,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 3183,
+   "to": 3201,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 3224,
+   "to": 3228,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 3275,
+   "to": 3279,
    "hold": [
     "attack"
    ]
   }
  ],
- "ticks": 3309,
+ "ticks": 3349,
  "expect": [
   {
    "fact": "event-where",
@@ -546,7 +558,7 @@
    },
    "between": [
     1,
-    3309
+    3349
    ],
    "count": [
     1,
@@ -561,7 +573,7 @@
    },
    "between": [
     0,
-    3309
+    3349
    ],
    "count": [
     0,
@@ -574,7 +586,7 @@
    "where": {},
    "between": [
     0,
-    3309
+    3349
    ],
    "count": [
     0,
@@ -589,7 +601,7 @@
    },
    "between": [
     0,
-    3309
+    3349
    ],
    "count": [
     2,
@@ -597,5 +609,5 @@
    ]
   }
  ],
- "//": "DRAFT (Step 22 3b): the inputs were recorded by `FIGHT_ON_THE_MOVE=1 node scripts/stage-bot.ts grappler fights` (a simple scripted player deciding each tick from the world: walk east, jump at a wall, a hole or a deep drop, walk off a step or a one-way ledge, climb the tower by jumping under its floors, punch a bad guy in front). Re-record with the same command when the quarry changes; the claims are what must hold. 'Sneaks' means no punch and no alarm: nobody of the stage stays unaware (unseen is false in every run: the main way passes the toll-keeper and the road's fighters in their view). Control (watched to fail, all ten): content/stages/iron-quarry.json's end box moved up out of reach (rows 1-2), and no stage-cleared (docs/plan/step-22.md)."
+ "//": "DRAFT (Step 22 3b): the inputs were recorded by `FIGHT_ON_THE_MOVE=1 node scripts/stage-bot.ts grappler fights` (re-recorded by Step 24 slice 3 when the ridge's and the tower's guards got their beats) (a simple scripted player deciding each tick from the world: walk east, jump at a wall, a hole or a deep drop, walk off a step or a one-way ledge, climb the tower by jumping under its floors, punch a bad guy in front). Re-record with the same command when the quarry changes; the claims are what must hold. 'Sneaks' means no punch and no alarm: nobody of the stage stays unaware (unseen is false in every run: the main way passes the toll-keeper and the road's fighters in their view). Control (watched to fail, all ten): content/stages/iron-quarry.json's end box moved up out of reach (rows 1-2), and no stage-cleared (docs/plan/step-22.md)."
 }

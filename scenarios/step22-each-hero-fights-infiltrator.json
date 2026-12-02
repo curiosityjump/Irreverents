@@ -149,16 +149,16 @@
   },
   {
    "player": "a",
-   "from": 536,
-   "to": 540,
+   "from": 564,
+   "to": 568,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 540,
-   "to": 558,
+   "from": 568,
+   "to": 586,
    "hold": [
     "jump"
    ]
@@ -341,6 +341,22 @@
   },
   {
    "player": "a",
+   "from": 1731,
+   "to": 1735,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 1755,
+   "to": 1759,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
    "from": 1760,
    "to": 1778,
    "hold": [
@@ -374,13 +390,13 @@
   {
    "player": "a",
    "from": 1870,
-   "to": 2774,
+   "to": 2568,
    "x": 1
   },
   {
    "player": "a",
-   "from": 1873,
-   "to": 1877,
+   "from": 1886,
+   "to": 1890,
    "hold": [
     "attack"
    ]
@@ -388,15 +404,39 @@
   {
    "player": "a",
    "from": 1897,
-   "to": 1901,
+   "to": 1915,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 1932,
+   "to": 1936,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 1921,
-   "to": 1925,
+   "from": 1953,
+   "to": 1971,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 1956,
+   "to": 1960,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 1988,
+   "to": 1992,
    "hold": [
     "attack"
    ]
@@ -404,95 +444,55 @@
   {
    "player": "a",
    "from": 1994,
-   "to": 1998,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 1998,
-   "to": 2016,
+   "to": 2012,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2067,
-   "to": 2071,
+   "from": 2056,
+   "to": 2060,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 2091,
-   "to": 2095,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2115,
-   "to": 2117,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2192,
-   "to": 2210,
+   "from": 2063,
+   "to": 2081,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2200,
-   "to": 2204,
+   "from": 2080,
+   "to": 2084,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 2215,
-   "to": 2233,
+   "from": 2104,
+   "to": 2108,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2161,
+   "to": 2179,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2224,
-   "to": 2228,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2237,
-   "to": 2255,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2248,
-   "to": 2252,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2259,
-   "to": 2277,
+   "from": 2236,
+   "to": 2254,
    "hold": [
     "jump"
    ]
@@ -500,85 +500,29 @@
   {
    "player": "a",
    "from": 2272,
-   "to": 2276,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2281,
-   "to": 2299,
+   "to": 2290,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2296,
-   "to": 2300,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2303,
-   "to": 2321,
+   "from": 2371,
+   "to": 2389,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2343,
-   "to": 2347,
-   "hold": [
-    "attack"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2349,
-   "to": 2367,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2442,
-   "to": 2460,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2478,
-   "to": 2496,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2577,
-   "to": 2595,
-   "hold": [
-    "jump"
-   ]
-  },
-  {
-   "player": "a",
-   "from": 2733,
-   "to": 2751,
+   "from": 2527,
+   "to": 2545,
    "hold": [
     "jump"
    ]
   }
  ],
- "ticks": 2834,
+ "ticks": 2628,
  "expect": [
   {
    "fact": "event-where",
@@ -590,7 +534,7 @@
    },
    "between": [
     1,
-    2834
+    2628
    ],
    "count": [
     1,
@@ -605,7 +549,7 @@
    },
    "between": [
     0,
-    2834
+    2628
    ],
    "count": [
     0,
@@ -618,7 +562,7 @@
    "where": {},
    "between": [
     0,
-    2834
+    2628
    ],
    "count": [
     0,
@@ -633,7 +577,7 @@
    },
    "between": [
     0,
-    2834
+    2628
    ],
    "count": [
     2,
@@ -641,5 +585,5 @@
    ]
   }
  ],
- "//": "DRAFT (Step 22 3b): the inputs were recorded by `FIGHT_ON_THE_MOVE=1 HOP=1 HOP_AT=10 node scripts/stage-bot.ts infiltrator fights` (re-recorded by Step 24 slice 3 when the ridge's guards got their beats; HOP_AT 30 no longer knocks anyone flat) (a simple scripted player deciding each tick from the world: walk east, jump at a wall, a hole or a deep drop, walk off a step or a one-way ledge, climb the tower by jumping under its floors, punch a bad guy in front). Re-record with the same command when the quarry changes; the claims are what must hold. 'Sneaks' means no punch and no alarm: nobody of the stage stays unaware (unseen is false in every run: the main way passes the toll-keeper and the road's fighters in their view). Control (watched to fail, all ten): content/stages/iron-quarry.json's end box moved up out of reach (rows 1-2), and no stage-cleared (docs/plan/step-22.md)."
+ "//": "DRAFT (Step 22 3b): the inputs were recorded by `FIGHT_ON_THE_MOVE=1 HOP=1 HOP_AT=10 node scripts/stage-bot.ts infiltrator fights` (re-recorded by Step 24 slice 3 when the ridge's and the tower's guards got their beats; HOP_AT 30 no longer knocks anyone flat) (a simple scripted player deciding each tick from the world: walk east, jump at a wall, a hole or a deep drop, walk off a step or a one-way ledge, climb the tower by jumping under its floors, punch a bad guy in front). Re-record with the same command when the quarry changes; the claims are what must hold. 'Sneaks' means no punch and no alarm: nobody of the stage stays unaware (unseen is false in every run: the main way passes the toll-keeper and the road's fighters in their view). Control (watched to fail, all ten): content/stages/iron-quarry.json's end box moved up out of reach (rows 1-2), and no stage-cleared (docs/plan/step-22.md)."
 }

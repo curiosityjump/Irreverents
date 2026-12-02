@@ -1,5 +1,5 @@
 {
-  "//": "DRAFT (Step 16 slice 2): two fighters on the tower's top floor (columns 13 and 15), waiting for whoever climbs up. Columns are first guesses; ids are permanent. DRAFT (Step 22 push 5 part 2): a heavy on a ledge halfway up (column 14, row 13's ledge, facing the climb) and a fighter lower down (column 5, row 19's ledge, turning every 3 s), so the climb is a fight on the way up.",
+  "//": "DRAFT (Step 16 slice 2): two fighters on the tower's top floor (columns 13 and 15), waiting for whoever climbs up. Columns are first guesses; ids are permanent. DRAFT (Step 22 push 5 part 2): a heavy on a ledge halfway up (column 14, row 13's ledge, facing the climb) and a fighter lower down (column 5, row 19's ledge, turning every 3 s), so the climb is a fight on the way up. DRAFT (Step 24 slice 3, handoff-prompts/enemies-walk-a-beat.md; docs/decisions-log.md 2026-12-02 'Standing bad guys get walking beats'): all four walk beats (scenario step24-beat-quarry-tower): the top's fighters from 13 to 16 and from 15 to 17, east of where they stood and short of the depot doorway at 19, the heavy on his plank from 14 west to 10, the low fighter from 5 east to 9.",
   "id": "quarry-tower",
   "room": "quarry-tower",
   "place": [
@@ -16,7 +16,22 @@
           "face": "left"
         },
         {
-          "wait": 5
+          "wait": 4
+        },
+        {
+          "walk-to": 16
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "face": "left"
+        },
+        {
+          "wait": 1
+        },
+        {
+          "walk-to": 13
         }
       ]
     },
@@ -33,7 +48,19 @@
           "face": "left"
         },
         {
-          "wait": 5
+          "wait": 3
+        },
+        {
+          "walk-to": 17
+        },
+        {
+          "wait": 2
+        },
+        {
+          "walk-to": 15
+        },
+        {
+          "wait": 1
         }
       ]
     },
@@ -50,7 +77,25 @@
           "face": "left"
         },
         {
-          "wait": 5
+          "wait": 3
+        },
+        {
+          "walk-to": 10
+        },
+        {
+          "wait": 2
+        },
+        {
+          "face": "right"
+        },
+        {
+          "wait": 1
+        },
+        {
+          "walk-to": 14
+        },
+        {
+          "wait": 1
         }
       ]
     },
@@ -70,10 +115,19 @@
           "wait": 3
         },
         {
+          "walk-to": 9
+        },
+        {
+          "wait": 1.5
+        },
+        {
           "face": "left"
         },
         {
           "wait": 3
+        },
+        {
+          "walk-to": 5
         }
       ]
     }

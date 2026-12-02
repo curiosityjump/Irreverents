@@ -1,0 +1,2638 @@
+{
+ "id": "step24-beat-quarry-tower",
+ "proves": "Step 24 slice 3 (DRAFT, handoff-prompts/enemies-walk-a-beat.md): in the tower the two top fighters, the heavy on the middle plank and the low fighter walk their beats as placement data, two full loops: each reaches both ends of his beat twice and stays on his own floor (feet on the row he was placed on, at least a tile inside its ends) on every sampled tick, and nobody ever stands in the top's doorways (to the shelf, column 0; to the depot, column 19)",
+ "room": "quarry-tower",
+ "placements": true,
+ "players": [
+  {
+   "id": "a",
+   "character": "grappler",
+   "room": "quarry-road",
+   "spawn": 0
+  }
+ ],
+ "inputs": [],
+ "ticks": 925,
+ "expect": [
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 1,
+   "x": [
+    213,
+    219
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 514,
+   "x": [
+    213,
+    219
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 302,
+   "x": [
+    261,
+    267
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 815,
+   "x": [
+    261,
+    267
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 1,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 20,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 40,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 60,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 80,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 100,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 120,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 140,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 160,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 180,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 200,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 220,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 240,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 260,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 280,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 300,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 320,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 340,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 360,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 380,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 400,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 420,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 440,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 460,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 480,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 500,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 520,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 540,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 560,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 580,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 600,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 620,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 640,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 660,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 680,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 700,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 720,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 740,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 760,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 780,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 800,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 820,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 840,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 860,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 880,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 900,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-1",
+   "at": 920,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 1,
+   "x": [
+    245,
+    251
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 383,
+   "x": [
+    245,
+    251
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 222,
+   "x": [
+    277,
+    283
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 664,
+   "x": [
+    277,
+    283
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 1,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 20,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 40,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 60,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 80,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 100,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 120,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 140,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 160,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 180,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 200,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 220,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 240,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 260,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 280,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 300,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 320,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 340,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 360,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 380,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 400,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 420,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 440,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 460,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 480,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 500,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 520,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 540,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 560,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 580,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 600,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 620,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 640,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 660,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 680,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 700,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 720,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 740,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 760,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 780,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 800,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 820,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 840,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 860,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 880,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 900,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-2",
+   "at": 920,
+   "x": [
+    32,
+    288
+   ],
+   "y": [
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 287,
+   "x": [
+    165,
+    171
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 921,
+   "x": [
+    165,
+    171
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 1,
+   "x": [
+    229,
+    235
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 574,
+   "x": [
+    229,
+    235
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 1,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 20,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 40,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 60,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 80,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 100,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 120,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 140,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 160,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 180,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 200,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 220,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 240,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 260,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 280,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 300,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 320,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 340,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 360,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 380,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 400,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 420,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 440,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 460,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 480,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 500,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 520,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 540,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 560,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 580,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 600,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 620,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 640,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 660,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 680,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 700,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 720,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 740,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 760,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 780,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 800,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 820,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 840,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 860,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 880,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 900,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-heavy",
+   "at": 920,
+   "x": [
+    144,
+    240
+   ],
+   "y": [
+    207.5,
+    208.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 1,
+   "x": [
+    85,
+    91
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 613,
+   "x": [
+    85,
+    91
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 261,
+   "x": [
+    149,
+    155
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 875,
+   "x": [
+    149,
+    155
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 1,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 20,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 40,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 60,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 80,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 100,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 120,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 140,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 160,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 180,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 200,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 220,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 240,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 260,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 280,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 300,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 320,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 340,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 360,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 380,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 400,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 420,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 440,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 460,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 480,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 500,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 520,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 540,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 560,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 580,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 600,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 620,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 640,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 660,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 680,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 700,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 720,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 740,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 760,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 780,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 800,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 820,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 840,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 860,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 880,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 900,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "tower-fighter-3",
+   "at": 920,
+   "x": [
+    80,
+    176
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "people",
+   "room": "quarry-tower",
+   "between": [
+    0,
+    925
+   ],
+   "x": [
+    0,
+    16
+   ],
+   "count": [
+    0,
+    0
+   ]
+  },
+  {
+   "fact": "people",
+   "room": "quarry-tower",
+   "between": [
+    0,
+    925
+   ],
+   "x": [
+    304,
+    320
+   ],
+   "count": [
+    0,
+    0
+   ]
+  }
+ ]
+}
