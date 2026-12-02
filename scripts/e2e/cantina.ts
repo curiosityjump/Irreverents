@@ -215,3 +215,82 @@ export async function cantinaFacts(kit: Kit): Promise<void> {
     await B.ctx.close();
   }
 }
+
+/** Where a page's own character stands still in an enter doorway's middle (room pixels, its left edge). */
+const doorX = (ph: Phone, roomId: string, doorId: string): Promise<number> =>
+  ph.page.evaluate(
+    ([r, d]: string[]) => {
+      const irr = (window as any).irreverents;
+      const rm = irr.content.rooms[r!];
+      const door = rm.doors.find((x: any) => x.id === d);
+      return (door.tx + door.w / 2) * rm.tile - irr.content.characters[irr.drawn.me.kind].box.w / 2;
+    },
+    [roomId, doorId],
+  );
+
+/** By touch: pushes up in a doorway (standing still in its middle first; a one-column doorway is narrower than a touch's drift) until the page draws its character in `goal`. */
+async function throughDoor(ph: Phone, roomId: string, doorId: string, goal: string): Promise<boolean> {
+  const x = await doorX(ph, roomId, doorId);
+  const nudge = [0, -4, 4, -8];
+  for (let i = 0; i < nudge.length && (await room(ph)) !== goal; i++) {
+    if (i > 0 || Math.abs(((await me(ph)).x as number) - x) > 4) await standAt(ph, x + nudge[i]!, 0);
+    await pushUp(ph);
+    try {
+      await ph.page.waitForFunction((g: string) => (window as any).irreverents.drawn.room === g, goal, { polling: 'raf', timeout: 3000 });
+    } catch {
+      // tried again below
+    }
+  }
+  return (await room(ph)) === goal;
+}
+
+/**
+ * Step 26 (D-087; docs/plan/step-26.md): a phone, by touch alone, walks from
+ * the start room through the street into the courtyard, goes up through the
+ * courtyard's shortcut into the cantina, and back up through the cantina's
+ * doorway to the courtyard, coming out standing in the doorway it went in by.
+ * Kept shots (keptShots('step-26-shots')), at 844x390 and 390x664: the
+ * courtyard's shortcut with the hero beside it, and the cantina's doorways.
+ */
+export async function cantinaShortcutFacts(kit: Kit & { shots: string }): Promise<void> {
+  const { fact } = kit;
+  const url = `${kit.base}/?room=e2e-shortcut-${Math.random().toString(36).slice(2, 10)}`;
+  const A = await phone(kit, url, 'shortcut-a');
+  // The same walk upright: its own context, as phone() makes a sideways one (iPhone 14 upright is 390x664).
+  const uctx = await kit.browser.newContext({ ...kit.devices['iPhone 14'] });
+  const upage = await uctx.newPage();
+  upage.on('pageerror', (e: Error) => kit.errors.push(`shortcut-up: ${e.message}`));
+  const U: Phone = { name: 'shortcut-up', ctx: uctx, page: upage, cdp: await uctx.newCDPSession(upage), id: '' };
+  try {
+    await upage.goto(url);
+    await upage.waitForFunction(() => (window as any).irreverents?.drawn.status === 'online' && (window as any).irreverents.drawn.me, null, { timeout: 10000 });
+    U.id = (await upage.evaluate(() => (window as any).irreverents.player)) as string;
+    const run = async (ph: Phone, size: string): Promise<{ inside: boolean; out: boolean; at: string }> => {
+      const yard = (await walkInto(ph, 1, 'castle-street')) && (await walkInto(ph, 1, 'courtyard'));
+      if (!yard) return { inside: false, out: false, at: `${await room(ph)} (never reached the courtyard)` };
+      // The hero beside the doorway, a step short of it, then the shot.
+      const x = await doorX(ph, 'courtyard', 'to-cantina');
+      await standAt(ph, x - 24, 1);
+      await ph.page.screenshot({ path: path.join(kit.shots, `courtyard-shortcut-${size}.png`) });
+      const inside = await throughDoor(ph, 'courtyard', 'to-cantina', 'cantina');
+      if (!inside) return { inside, out: false, at: `${await room(ph)} x ${Math.round((await me(ph))?.x ?? -1)}` };
+      await sleep(400);
+      // The wall of doorways: the hero walks east of them, then the shot.
+      const street = await doorX(ph, 'cantina', 'to-street');
+      await standAt(ph, street + 16 * 4, 1);
+      await ph.page.screenshot({ path: path.join(kit.shots, `cantina-doorways-${size}.png`) });
+      const out = await throughDoor(ph, 'cantina', 'to-courtyard', 'courtyard');
+      const m = await me(ph);
+      // Within a tile (16 px) of the doorway's middle: the push up that took it through also steers it a little after it arrives.
+      const there = Math.abs((m?.x ?? -999) - x) <= 16;
+      return { inside, out: out && there, at: `${await room(ph)} x ${Math.round(m?.x ?? -1)} (the doorway's middle ${Math.round(x)})` };
+    };
+    const a = await run(A, '844x390');
+    fact('cantina-shortcut', a.inside && a.out, `by touch, a phone walked into the courtyard, up through its shortcut into the cantina (${a.inside}) and up through the cantina's doorway back out where it went in (${a.out}): ${a.at}`);
+    const u = await run(U, '390x664');
+    fact('cantina-shortcut-upright', u.inside && u.out, `the same upright (390x664): in ${u.inside}, out where it went in ${u.out}: ${u.at}`);
+  } finally {
+    await A.ctx.close();
+    await uctx.close();
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "//": "DRAFT (Step 11): the cantina, off the castle street (doc 31's cheap layout): one stage floor a little wider than a screen, a raised side platform, a gutter of open air one tile lower past each end of the floor, and the way back to the street in a doorway at the west end of the floor, away from the pads and the fighting. The ring-out edge, the pads and the regulars' loops are in content/cantina/cantina.json, not here. The id and the door id are permanent; the layout is a first pass.",
+  "//": "DRAFT (Step 11): the cantina, off the castle street (doc 31's cheap layout): one stage floor a little wider than a screen, a raised side platform, a gutter of open air one tile lower past each end of the floor, and the way back to the street in a doorway at the west end of the floor, away from the pads and the fighting. The ring-out edge, the pads and the regulars' loops are in content/cantina/cantina.json, not here. The id and the door ids are permanent; the layout is a first pass. DRAFT (Step 26, D-087, docs/plan/step-26.md): a doorway back to each shortcut between the levels stands on the stage floor between the pads, west to east as the shortcuts lie from the castle: the courtyard (column 10), the forest road (15), the quarry road (18); the tables that stood at 10 and 18 and the barrel at 15 moved off them (content/decor/cantina.json, tools/art/props/place.py). On the stage, inside the ring-out edge, because a body whose middle leaves the edge is put back on a pad at any time, brawl or not: a doorway past the gutter could never be reached from the stage.",
   "id": "cantina",
   "name": "The Cantina",
   "tile": 16,
@@ -13,6 +13,9 @@
     "4": "spawn",
     "s": {
       "door": "to-street"
+    },
+    "y": {
+      "door": "to-courtyard"
     }
   },
   "rows": [
@@ -24,8 +27,8 @@
     "..........................",
     "..........................",
     ".................======...",
-    "...s......................",
-    "...s....1...2...3...4.....",
+    "...s......y...............",
+    "...s....1.y.2...3...4.....",
     "..######################..",
     "##########################"
   ],
@@ -36,6 +39,15 @@
       "use": "enter",
       "to": {
         "room": "castle-street",
+        "door": "to-cantina"
+      }
+    },
+    {
+      "id": "to-courtyard",
+      "//": "DRAFT (Step 26, D-087): the way back out to the courtyard's shortcut (column 10, between the pads at 8 and 12). INTENT: never \"refuse\" here, as to-street (there is always a way out).",
+      "use": "enter",
+      "to": {
+        "room": "courtyard",
         "door": "to-cantina"
       }
     }

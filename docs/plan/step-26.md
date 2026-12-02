@@ -96,3 +96,59 @@ the shots says a player would know the door is a way into the tavern.
   `session_017WiGzH9GXjUcQsHsKrET8B`, spawned 2026-12-02 08:06 UTC at c765391 (budget 280k).
 
 ## Builder notes
+
+Builder of `cantina-shortcuts`, 2026-12-02.
+
+- **Push 1 (the courtyard's, end to end).** Courtyard `to-cantina` at
+  column 21, rows 6-7, `"refuse": "chased"`; the cantina's `to-courtyard`
+  at column 10, rows 8-9, never refuses; an entry in
+  `content/levels/cantina.json`, so it wears the street's own arch and,
+  once the cantina is found, its "Cantina" sign and pie (the street's
+  door is marked the same way: no new art).
+- **Two places tried and dropped.** (1) The courtyard's west end (column
+  2): a hero walking in from the street stops with their middle at x 31
+  (8 of 8 runs, the grappler), one pixel short of column 2; a later
+  release under load would leave them in the doorway and turn
+  `door-go-in` red (`scripts/e2e/doors.ts` reads the Use button there,
+  expecting none). (2) A back room in the cantina past the east gutter
+  (the room 14 columns wider): a probe scenario showed a body walking off
+  the stage's east end is put back on a pad outside a brawl too
+  (`cantina-ringout` reads the edge always), so no one on the stage could
+  reach those doorways. Hence the stage, between the pads.
+- **Decor moved** (not in the brief's list; needed so the doorway is not
+  drawn behind the furniture, the "not behind anything drawn in front"
+  rule): `content/decor/cantina.json` lost the tables at 9 and 17 and the
+  barrel moved from 15 to 2; `tools/art/props/place.py`'s `cantina()`
+  says the same, so a re-run of the art tool keeps it. Nothing else of
+  the cantina moved: no `step11-*` scenario was re-pinned.
+- **The chase lock's scenario seeds `world.chased`** (no `~cantina`, so
+  nothing rewrites it) instead of a guard chasing the hero into the
+  courtyard: traced, the street's run of `step11-chase-locks-door`
+  carried on east reaches the courtyard at tick 2949 with the guard back
+  at walking pace in the street (he had lost the hero), so a real chase
+  there would rest on timing. The door reads only the list; a guard
+  writing it is `step11-chase-locks-door`'s. Not verified: a guard
+  chasing a hero to the courtyard's shortcut (and following through it
+  with all found). The follow is the same code as the street's door.
+- **Watched failures** (2026-12-02): `step26-courtyard-in-and-out` on the
+  rooms before Step 26 (no changed-room); `step26-chase-locks-shortcut`
+  with the doorway's `refuse` taken out (a goes in); 
+  `step26-all-found-opens-shortcut` with town-6 left out of the seed (a
+  refused, stays in the courtyard).
+- **The menu's "Back to the cantina" lets a chased hero in.** Measured
+  with a probe (`menu-back-cantina` with `world.chased: ["p:a"]`): the
+  hero is moved to the cantina, no refusal; `src/sim/systems/menu-back.ts`
+  has no chase test. Unchanged (it is in `docs/deliberate-designs.md`);
+  flagged to the orchestrator: D-088 says "ALL CANTINA ENTRANCES".
+- **The shots** (`docs/plan/step-26-shots/`, written at the last push).
+  Courtyard, sideways: the cantina's arch stands between the quarry's
+  mine mouth and the camp's gate art, a tile clear of each, the hero just
+  west of it; crowded but its own arch. Before the cantina is found its
+  sign is the empty ring, as every undiscovered entrance's; after, it
+  reads "Cantina". Inside, sideways: the new doorway between two stools,
+  east of the bar; the barrel now stands by the street's doorway.
+- **Weakest:** whether a player who has not yet been in the cantina reads
+  the courtyard's arch as the tavern's (it is the same arch as the
+  forest's until found). An art need for Vision Partner: a tavern sign
+  look for its doorways (a hanging tankard), which nothing has today.
+

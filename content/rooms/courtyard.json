@@ -34,6 +34,9 @@
     },
     "f": {
       "door": "to-forest"
+    },
+    "n": {
+      "door": "to-cantina"
     }
   },
   "rows": [
@@ -43,8 +46,8 @@
     "#........................#...#",
     "#........................G...#",
     "#........................G...#",
-    "W.......fff......qqq.....G...E",
-    "W..1.2..fff...3.Pqqq4.Qo.G...E",
+    "W.......fff......qqq.n...G...E",
+    "W..1.2..fff...3.Pqqq4nQo.G...E",
     "##############################"
   ],
   "doors": [
@@ -87,6 +90,16 @@
       "use": "enter",
       "to": {
         "room": "forest-road",
+        "door": "to-courtyard"
+      }
+    },
+    {
+      "//": "DRAFT (Step 26, D-087, docs/decisions-log.md 2026-12-02 'the cantina's shortcut entrances'): a shortcut into the cantina (column 21, rows 6-7), between the quarry's doorway (17-19) and the camp's (23), a tile clear of each; not at the west end, where a hero walking in from the street stops with their middle at x 31, a pixel short of column 2 (measured 2026-12-02), and not among the trike, the roadblock or the tile kept for the undercroft (15); it comes out in the cantina's own doorway back here (to-courtyard). Like the street's, chased by the good guys it will not take you (D-088), unless every set of pieces is found (D-089). Marked as the tavern's by content/levels/cantina.json's entries (the street's arch and sign).",
+      "id": "to-cantina",
+      "refuse": "chased",
+      "use": "enter",
+      "to": {
+        "room": "cantina",
         "door": "to-courtyard"
       }
     }

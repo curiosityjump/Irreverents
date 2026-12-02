@@ -1,8 +1,8 @@
 {
-  "//": "DRAFT: Step 14 slice A. Step 11's cantina, behind the street's doorway at column 20; the glowing open arch from P05.",
+  "//": "DRAFT: Step 14 slice A. Step 11's cantina, behind the street's doorway at column 20; the glowing open arch from P05. DRAFT (Step 26, D-087): the shortcut doorways into it between the levels are entries too, so each wears the street's arch and, once the cantina is found, its name.",
   "id": "cantina",
   "name": "Cantina",
   "rooms": ["cantina"],
-  "entries": [{ "room": "castle-street", "door": "to-cantina" }],
+  "entries": [{ "room": "castle-street", "door": "to-cantina" }, { "room": "courtyard", "door": "to-cantina" }],
   "look": "arch"
 }

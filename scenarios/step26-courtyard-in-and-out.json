@@ -1,0 +1,105 @@
+{
+  "id": "step26-courtyard-in-and-out",
+  "proves": "Step 26 (D-087): the courtyard's shortcut doorway (column 21, to-cantina) takes a hero who pushes up in it into the cantina, standing in the cantina's doorway to-courtyard (column 10, between the pads at 8 and 12), and a push up there brings them back out in the courtyard, standing in the same doorway they went in by. Control (watched to fail, 2026-12-02): the rooms as they were before Step 26 (no doorway at column 21): no changed-room, the hero stays in the courtyard.",
+  "room": "courtyard",
+  "players": [
+    {
+      "id": "a",
+      "tile": [
+        21,
+        7
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 30,
+      "to": 40,
+      "y": -1
+    },
+    {
+      "player": "a",
+      "from": 100,
+      "to": 110,
+      "y": -1
+    }
+  ],
+  "ticks": 150,
+  "expect": [
+    {
+      "fact": "event",
+      "event": "changed-room",
+      "between": [
+        0,
+        29
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:a",
+        "fromRoom": "courtyard",
+        "fromDoor": "to-cantina",
+        "toRoom": "cantina",
+        "toDoor": "to-courtyard"
+      },
+      "between": [
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "standing-on-tile",
+      "player": "a",
+      "at": 80,
+      "tile": [
+        10,
+        10
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:a",
+        "fromRoom": "cantina",
+        "fromDoor": "to-courtyard",
+        "toRoom": "courtyard",
+        "toDoor": "to-cantina"
+      },
+      "between": [
+        100,
+        100
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "standing-on-tile",
+      "player": "a",
+      "at": 150,
+      "tile": [
+        21,
+        8
+      ]
+    },
+    {
+      "fact": "in-room",
+      "player": "a",
+      "at": 150,
+      "room": "courtyard"
+    }
+  ]
+}

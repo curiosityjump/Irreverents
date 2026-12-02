@@ -236,7 +236,7 @@ def graybox_hall(R):
 # ---------------------------------------------------------------- round 3 (handoff-prompts/look3-props.md)
 
 def cantina(R):
-    """The tavern (DRAFT: first pass). Floor row 10 (top at y 160), doorway column 3, pads at columns 8, 12, 16
+    """The tavern (DRAFT: first pass). Floor row 10 (top at y 160), doorways at columns 3, 10, 15 and 18, pads at columns 8, 12, 16
     and 20 and the bell at 13 (content/cantina/cantina.json): furniture stands only between them, so nothing
     covers a pad's floor line, the bell or the doorway. The stage is marked by red swags across its top and
     bunting between them; the light is a chandelier over the middle and two lanterns, each with a glow."""
@@ -245,13 +245,14 @@ def cantina(R):
     R.add('tavern', 'shelf-bottles', 4, 7, dx=3, dy=-6, support='wall')
     R.add('tavern', 'mirror', 5, 7, dx=8, dy=-5, support='wall')
     R.add('tavern', 'shelf-plates', 6, 7, dx=9, dy=-6, support='wall')
-    # tables with stools in the gaps between the pads
+    # stools in the gaps between the pads. DRAFT (Step 26, D-087): the tables between them came out and the
+    # barrel moved from column 15 to 2, so nothing covers the doorways back to the shortcuts (columns 10, 15, 18;
+    # content/rooms/cantina.json): the stools now flank the doorways at 10 and 18
     for tx, dx in ((9, 1), (17, 1)):
         R.add('tavern', 'stool', tx, 9, dx=dx)
-        R.add('tavern', 'table', tx, 9, dx=dx + 11)
         R.add('tavern', 'stool', tx, 9, dx=dx + 31, flip=True)
     R.add('tavern', 'table-mug', 14, 9, dx=2)
-    R.add('tavern', 'barrel', 15, 9, dx=1)
+    R.add('tavern', 'barrel', 2, 9, dx=1)
     # kegs past the last pad, under the raised side platform
     R.add('tavern', 'kegs', 21, 9, dx=2)
     # banners on the wall, one rule: every 5th column from 10

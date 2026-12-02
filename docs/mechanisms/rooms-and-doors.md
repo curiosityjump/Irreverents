@@ -76,7 +76,10 @@ that could trap someone.
 - **The cantina** (Step 11, `DRAFT:` layout): the street's enter doorway
   `to-cantina` (column 20, rows 9-10, between the two buildings) and the
   cantina's `to-street` (column 3, at the west end of its floor). Push up
-  to go through either way. What happens inside is
+  to go through either way. Step 26 (D-087): shortcut doorways in, each
+  `to-cantina` in its room with its own doorway back on the cantina's
+  floor (the courtyard's at column 21, back through the cantina's
+  `to-courtyard` at column 10). What happens inside is
   `docs/mechanisms/cantina.md`.
 
 - **Behind the throne.** The throne room's west wall is three tiles
@@ -265,8 +268,9 @@ owner's "There is no stick to push up...").
   good guard is chasing now; `systems/cantina-chase.ts` writes it in the
   server's world, a page takes it by key) and emits `door-refused
   {entity, player, room, door, why}` once per push, writing the body's
-  `c.doorRefused` for the page to show a sign. Only the street's
-  `to-cantina` has it; the cantina's own door out never does (`INTENT:`
+  `c.doorRefused` for the page to show a sign. The doorways into the
+  cantina have it (the street's `to-cantina`, and Step 26's shortcuts'
+  `to-cantina`); the cantina's own doors out never do (`INTENT:`
   there is always a way out). `docs/mechanisms/cantina.md`.
 - **Order.** The system runs at 600, after physics (500): a door acts on
   where the body is at the end of the tick, and the next tick's physics

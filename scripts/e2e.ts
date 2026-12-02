@@ -483,6 +483,8 @@ async function main(): Promise<void> {
       await (await import('./e2e/forest.ts')).forestFacts({ browser, devices, base, out, fact, errors });
       // Step 11's facts (cantina-*): into the cantina by touch, the party row, the swap and the brawl's counter on two phones (docs/mechanisms/cantina.md, signal 8).
       await (await import('./e2e/cantina.ts')).cantinaFacts({ browser, devices, base, out, fact, errors });
+      // Step 26's facts (cantina-shortcut*): by touch into the cantina by the courtyard's shortcut and back out where it went in, sideways and upright (docs/plan/step-26.md).
+      await (await import('./e2e/cantina.ts')).cantinaShortcutFacts({ browser, devices, base, out, fact, errors, shots: keptShots('step-26-shots') });
       // Step 17's facts (start-*): the start screen, New game, a friend joining by the shared link, and back, by touch (docs/mechanisms/saves.md).
       await (await import('./e2e/start-screen.ts')).startFacts({ browser, devices, base, out, fact, errors, shots: keptShots('step-17-shots') });
       // The phone HUD's facts (hud-targets-*): every control at least 44 px at three phone sizes (brief phone-hud-legibility).

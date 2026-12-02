@@ -23,6 +23,19 @@ middle of the cantina player can use to stop fights."*
   at column 3. The street's `to-cantina` doorway is column 20, rows 9-10.
   Push up to go through; nothing else uses them (a regular never pushes
   up, a thrown body never uses an enter door).
+- **The shortcuts** (Step 26, D-087, `DRAFT:` places; `docs/plan/step-26.md`):
+  more doorways in, between the levels, each with its own doorway back on
+  the stage floor, so a player comes out where they went in: the
+  courtyard's `to-cantina` (column 21, rows 6-7) and the cantina's
+  `to-courtyard` (column 10). The cantina's doorways stand between the
+  pads (the decor keeps off them: `tools/art/props/place.py`), **on the
+  stage**, never past the gutter: a body whose middle leaves the edge is
+  put back on a pad at any time, brawl or not, so a doorway out there
+  could never be reached. Each shortcut is an entry of
+  `content/levels/cantina.json`, so it wears the street's arch and, once
+  the cantina is found, its sign. Scenarios `step26-*`; e2e
+  `cantina-shortcut`, `cantina-shortcut-upright` (shots in
+  `docs/plan/step-26-shots/`).
 - **`content/roster.json`**: every character a player could be, in
   order. Must hold the party (`party.json`); the two roster-only
   characters `brawler` and `skirmisher` are not in the party (slice B
@@ -152,9 +165,9 @@ middle of the cantina player can use to stop fights."*
   deleted one would linger). `DRAFT:` an active chase, not a raised alert;
   a bad-side chaser (Step 12's camp fighters, `c.outpostFight`) never
   counts.
-- **The door:** the street's `to-cantina` carries `"refuse": "chased"`
+- **The door:** the street's `to-cantina` (and every shortcut's, Step 26) carries `"refuse": "chased"`
   (`docs/mechanisms/rooms-and-doors.md`); the page's own step refuses its
-  own push up (`door-refused`). The cantina's `to-street` never refuses.
+  own push up (`door-refused`). The cantina's doorways out never refuse.
   **Except** (Step 14 slice B, D-089 with D-090): with every level's set of
   pieces complete (`everySetComplete`, `src/sim/completion.ts`) the door
   takes a chased hero, and it is no shelter: the chasing guard follows

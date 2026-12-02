@@ -1,0 +1,118 @@
+{
+  "id": "step26-chase-locks-shortcut",
+  "proves": "Step 26 (D-088: ALL cantina entrances are locked to a chased player): the courtyard's shortcut doorway refuses a hero on the world's chased list exactly as the street's does. Two heroes stand in the doorway and push up on the same tick: a, on the list (seeded in world.chased; no ~cantina here, so nothing rewrites it: that a chasing guard puts a player on the list is step11-chase-locks-door's), gets door-refused (chased) and stays in the courtyard; b, not on it, goes in (the unchased control, in the same run). Control (watched to fail, 2026-12-02): the doorway without \"refuse\", a goes in too.",
+  "room": "courtyard",
+  "players": [
+    {
+      "id": "a",
+      "character": "hero",
+      "tile": [
+        21,
+        7
+      ]
+    },
+    {
+      "id": "b",
+      "tile": [
+        21,
+        7
+      ]
+    }
+  ],
+  "world": {
+    "chased": [
+      "p:a"
+    ]
+  },
+  "inputs": [
+    {
+      "player": "a",
+      "from": 30,
+      "to": 40,
+      "y": -1
+    },
+    {
+      "player": "b",
+      "from": 30,
+      "to": 40,
+      "y": -1
+    }
+  ],
+  "ticks": 100,
+  "expect": [
+    {
+      "fact": "event",
+      "event": "changed-room",
+      "between": [
+        0,
+        29
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:b",
+        "fromRoom": "courtyard",
+        "fromDoor": "to-cantina",
+        "toRoom": "cantina",
+        "toDoor": "to-courtyard"
+      },
+      "between": [
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "in-room",
+      "player": "b",
+      "at": 100,
+      "room": "cantina"
+    },
+    {
+      "fact": "event-where",
+      "event": "door-refused",
+      "where": {
+        "entity": "p:a",
+        "player": "a",
+        "room": "courtyard",
+        "door": "to-cantina",
+        "why": "chased"
+      },
+      "between": [
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event",
+      "event": "door-refused",
+      "between": [
+        0,
+        100
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "in-room",
+      "player": "a",
+      "at": 100,
+      "room": "courtyard"
+    }
+  ]
+}
