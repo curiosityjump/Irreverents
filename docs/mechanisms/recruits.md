@@ -142,8 +142,17 @@ ids never change.
   the hold kept on let-go, the second press frees), `step13-new-game-roster`
   (the cantina gains the skirmisher's regular on the rescue; control: no
   hold, none), `scripts/checks/step13-roster.ts` (two connections in a kept
-  game; control: `unlock` adding nothing), and the e2e facts `rescue-cage`,
-  `rescue-plate` (`scripts/e2e/rescue.ts`).
+  game; control: `unlock` adding nothing), `step13-camp-cage-knocked-off`
+  (in the cage's middle, the second fighter strikes and the hold breaks) and
+  `step13-camp-cage-thrown-first` (him grabbed and thrown first: freed; each
+  the other's control), and the e2e facts `rescue-cage`, `rescue-plate`,
+  `rescue-banner` and `rescue-open-cage` (`scripts/e2e/rescue.ts`: the
+  camp's twin of the hidden recruit's banner and open-cage facts, freed by
+  touch after the same grab and throw; control `E2E_TOUCH_BREAK=interact`).
+  An e2e reads the camp's people from `drawn.entities`:
+  `window.irreverents.world` is the page's first world object, which later
+  snapshots replace, so the camp's people are never in it (the page's own
+  hero is, and moving it there moves the hero).
 
 ## Their reach (push 4)
 
