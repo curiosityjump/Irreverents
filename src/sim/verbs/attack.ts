@@ -138,6 +138,9 @@ export function strikeTick(ctx: StepContext, e: Entity, input: Input, t: Record<
     // DRAFT (the outpost's `sparedByOwn`, docs/decisions-log.md "A lookout is not felled by his own
     // camp's fight"): his own side's swing passes the lookout by.
     if (sparedByOwn(ctx.world, ctx.content, o, e.id)) continue;
+    // Brief camp-cage-twin item 4: a person seated at a machine's reins never strikes the machine they sit on
+    // (scenarios/step4-trike-driver-spares-his-ride). A hero riding one has no separate seat: their body is the machine.
+    if (o.c.seat?.driver === e.id) continue;
     struck.push(o.id);
     o.c.lastHit = { tick: ctx.world.tick, by: e.id };
     ctx.emit('hit', { by: e.id, target: o.id, player: e.player });

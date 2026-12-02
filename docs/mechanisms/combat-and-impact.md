@@ -122,6 +122,13 @@ the server.
   `strikeTick` and passed through by a body his own side sent flying in
   `impact-bodies`: no hit, shove, impact or wear
   (`docs/mechanisms/outposts.md`, `sparedByOwn`).
+- **A person seated at a machine's reins** (`c.seat.driver` on the machine,
+  2026-12-02, brief camp-cage-twin item 4) is never struck by their own swing
+  in `strikeTick`: before, a seated guard's swings at a hero launched, marked
+  and wore his own trike (`step4-trike-driver-spares-his-ride`). Off the seat
+  he is anyone, and his blows on the empty machine land. A hero riding a
+  machine has no seat to spare: their body is the machine
+  (`docs/mechanisms/machines.md`).
 - **A kind with no `weight` or `toughness`** (an NPC kind with
   `"verbs": []`, or `hero`) gets `defaultWeight` and
   `defaultToughness`, so anything can be hit, grabbed and thrown.
