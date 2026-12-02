@@ -335,12 +335,18 @@ function tintedFrame(img: HTMLImageElement, sx: number, sy: number, w: number, h
  * Round 3: the first row of a frame with any opaque pixel, measured once per frame and cached
  * (0 when it cannot be read). Overlays sit on the picture, not on the cell's empty headroom.
  */
-const opaque = new Map<string, number>();
-function opaqueTop(img: HTMLImageElement, sx: number, sy: number, w: number, h: number): number {
+const opaque = new Map<string, { top: number; left: number; right: number }>();
+/**
+ * The frame's first non-transparent row, and (brief found-in-a-pile) its first and last non-transparent columns, in
+ * cell px; cached per frame. Columns are cell-wide (0, w) when unknown.
+ */
+function opaqueBounds(img: HTMLImageElement, sx: number, sy: number, w: number, h: number): { top: number; left: number; right: number } {
   const key = `${img.src}|${sx},${sy}`;
   const known = opaque.get(key);
   if (known !== undefined) return known;
   let row = 0;
+  let left = 0;
+  let right = w;
   try {
     const c = document.createElement('canvas');
     c.width = w;
@@ -349,19 +355,29 @@ function opaqueTop(img: HTMLImageElement, sx: number, sy: number, w: number, h: 
     g.drawImage(img, sx, sy, w, h, 0, 0, w, h);
     const data = g.getImageData(0, 0, w, h).data;
     row = h;
+    let lo = w;
+    let hi = -1;
     for (let i = 3; i < data.length; i += 4) {
       if (data[i]! > 0) {
-        row = Math.floor((i - 3) / 4 / w);
-        break;
+        const p = (i - 3) / 4;
+        if (row === h) row = Math.floor(p / w);
+        const col = p % w;
+        if (col < lo) lo = col;
+        if (col > hi) hi = col;
       }
     }
     if (row >= h) row = 0;
+    if (hi >= lo) {
+      left = lo;
+      right = hi + 1;
+    }
   } catch {
     row = 0;
   }
   if (opaque.size > 2048) opaque.clear();
-  opaque.set(key, row);
-  return row;
+  const b = { top: row, left, right };
+  opaque.set(key, b);
+  return b;
 }
 
 /** Facts the caller may want after drawing: where the top of the picture is (for marks over the head). */
@@ -375,6 +391,9 @@ export interface Drew {
   hold?: { x: number; y: number };
   /** Round 3: during `grab`, how far the heave has come (0 at the press, 1 when the load is up): the caller eases the load from where it is to `hold`. */
   heave?: number;
+  /** Brief found-in-a-pile: screen x of the picture's first opaque column and one past its last, as drawn (absent: the box's). */
+  left?: number;
+  right?: number;
 }
 
 /**
@@ -485,8 +504,12 @@ export function drawSprite(g: CanvasRenderingContext2D, world: World, content: C
     hold = { x: e.facing < 0 ? left + dw - ca.x * scaleX : left + ca.x * scaleX, y: top + ca.y * scaleY };
     if (state === 'grab') heave = Math.max(0, Math.min(1, (t - since + 1) / Math.max(1, onceTicksOn(sheet, 'grab', mood))));
   }
-  const head = top + Math.round(opaqueTop(img, sx, sy, cw, ch) * scaleY);
-  return { state, top, head, hold, heave };
+  const ob = opaqueBounds(img, sx, sy, cw, ch);
+  const head = top + Math.round(ob.top * scaleY);
+  // Brief found-in-a-pile: the picture's opaque columns on screen, mirrored with the facing (a turned tumble is not followed).
+  const l = Math.round(e.facing < 0 ? left + dw - ob.right * scaleX : left + ob.left * scaleX);
+  const r = Math.round(e.facing < 0 ? left + dw - ob.left * scaleX : left + ob.right * scaleX);
+  return { state, top, head, hold, heave, left: l, right: r };
 }
 
 /** Whether a sheet draws its own rage (mood 3 frames). */

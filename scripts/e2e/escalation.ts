@@ -142,6 +142,36 @@ async function markFor(page: any, ms: number): Promise<{ marked: number; covered
   return n;
 }
 
+/**
+ * Brief found-in-a-pile: over `ms`, on how many reads the page's own mark (its box and 1 px rim) overlapped another
+ * body's drawn picture (drawn record `pic`), on how many it was drawn at all, and the most it was lifted. What would
+ * have caught the level-4 pile at 390x664: the mark drawn, uncovered, but sitting on the armoured guard's helmet.
+ */
+async function markClearFor(page: any, ms: number): Promise<{ reads: number; over: number; lifted: number; on: string[] }> {
+  const n = { reads: 0, over: 0, lifted: 0, on: [] as string[] };
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    const r = await page.evaluate(() => {
+      const d = (window as any).irreverents.drawn;
+      const me = d.entities.find((e: any) => e.mine);
+      const m = me?.mark;
+      if (!m) return null;
+      const on = d.entities
+        .filter((e: any) => !e.mine && e.pic && e.pic.x < m.x + m.w + 1 && e.pic.x + e.pic.w > m.x - 1 && e.pic.y < m.y + m.h + 1 && e.pic.y + e.pic.h > m.y - 1)
+        .map((e: any) => e.kind);
+      return { on, lifted: m.lifted ?? 0 };
+    });
+    if (r) {
+      n.reads++;
+      if (r.on.length) n.over++;
+      n.lifted = Math.max(n.lifted, r.lifted);
+      for (const k of r.on) if (!n.on.includes(k)) n.on.push(k);
+    }
+    await sleep(50);
+  }
+  return n;
+}
+
 /** Walks the page east (the stick held right) until it is in the street, or `ms` passes. */
 async function intoStreet(ph: any, ms = 12000): Promise<boolean> {
   const stick = await ph.page.evaluate(() => {
@@ -279,7 +309,9 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
       // drawn and nothing is drawn over it, at the page's size, then (with the shots) at each phone size.
       const marks = await markFor(ph.page, 2000);
       kit.fact(`escalation-mine-marked-level${l.level}`, marks.marked > 0 && marks.covered === 0, `the page's own mark drawn on ${marks.marked} read(s) (expected 1 or more), something over it on ${marks.covered} (expected 0)`);
-      if (kit.shots) {
+      // Brief found-in-a-pile: at each phone size (with or without the shots), the mark also stands clear of every
+      // other body's drawn picture (escalation-mine-clear-*); before, only at the shots' sizes and only "uncovered".
+      {
         for (const s of [{ w: 844, h: 390 }, { w: 390, h: 664 }]) {
           await ph.page.setViewportSize({ width: s.w, height: s.h });
           await sleep(400);
@@ -287,7 +319,9 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
           // pile at the west door and could not be found. At 5 the shot is taken once he has walked clear of the watch
           // (at 4, walking lets the live world climb to 5 before the shot, and the trike drives off the view).
           if (l.level === 5) await walkClear(ph);
-          await ph.page.screenshot({ path: path.join(kit.out, `level${l.level}-${s.w}x${s.h}.png`) });
+          const clear = await markClearFor(ph.page, 1000);
+          kit.fact(`escalation-mine-clear-level${l.level}-${s.w}x${s.h}`, clear.reads > 0 && clear.over === 0, `the page's own mark read on ${clear.reads} read(s) (expected 1 or more), over another body's picture on ${clear.over} (expected 0${clear.on.length ? `; over ${clear.on.join(', ')}` : ''}); lifted ${clear.lifted} px at most`);
+          if (kit.shots) await ph.page.screenshot({ path: path.join(kit.out, `level${l.level}-${s.w}x${s.h}.png`) });
           const at = await markFor(ph.page, 1000);
           kit.fact(`escalation-mine-marked-level${l.level}-${s.w}x${s.h}`, at.marked > 0 && at.covered === 0, `the page's own mark drawn on ${at.marked} read(s) (expected 1 or more), something over it on ${at.covered} (expected 0)`);
         }

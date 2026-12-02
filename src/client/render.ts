@@ -8,7 +8,7 @@ import { drawCantina, drawCantinaBell, drawDoorRefused } from './draw/cantina.ts
 import { drawBackdrop, drawFrontLayers } from './draw/backdrop.ts';
 import { drawDecor } from './draw/decor.ts';
 import { drawDoorHint } from './draw/door-hint.ts';
-import { drawEntities, drawMyMark } from './draw/entities.ts';
+import { drawEntities, drawMyMark, myMarkLift } from './draw/entities.ts';
 import { watchWords } from './draw/fx.ts';
 import type { PlayerView } from './draw/entities.ts';
 import { drawHall, drawLegendPicture } from './draw/hall.ts';
@@ -142,7 +142,7 @@ export function render(g: CanvasRenderingContext2D, world: World, content: Conte
   drawImpact(g, world, roomId, ox, oy);
   drawDoorHint(g, world, content, roomId, ox, oy, pv);
   // Step 19: the mark over what a press of Use would act on (the button names it: use-prompt.ts).
-  if (pv && mine && mine.room === roomId) drawUseHint(g, useHere(world, content, mine), ox, oy, pv.frame, mine.y);
+  if (pv && mine && mine.room === roomId) drawUseHint(g, useHere(world, content, mine), ox, oy, pv.frame, mine.y - myMarkLift());
   drawNpcs(g, world, content, roomId, ox, oy);
   drawUnseenMarks(g, roomId, ox, oy);
   drawRecruitCalls(g, world, content, roomId, ox, oy);

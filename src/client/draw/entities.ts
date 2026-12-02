@@ -44,7 +44,12 @@ export interface Drawn {
    * `window.irreverents.probeMark` set by a check, `px` holds the box's pixels as they were just after the mark was
    * drawn, so the check can compare them with the finished frame (anything drawn over the mark after it shows).
    */
-  mark?: { x: number; y: number; w: number; h: number; px?: number[] };
+  mark?: { x: number; y: number; w: number; h: number; px?: number[]; lifted?: number };
+  /**
+   * Brief found-in-a-pile: the body's picture as this page drew it (canvas px: its opaque columns and top, down to its
+   * feet; a box body, its box). What the page's own mark is lifted clear of, and what a check measures against.
+   */
+  pic?: { x: number; y: number; w: number; h: number };
 }
 
 /** Whose view this is, and where to record what was drawn. */
@@ -75,6 +80,7 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
   myRec = null;
   offsets.clear();
   tops.clear();
+  pics.clear();
   // Round 3 (gap 4): the page's own swing, predicted onto what it strikes (draw/impact.ts).
   const mine = view ? world.entities.find((e) => e.id === view.me) : undefined;
   if (mine && mine.room === roomId) {
@@ -159,6 +165,10 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
     if (rec && rider) rec.rider = rider;
     if (drew) {
       tops.set(e.id, drew.head);
+      const x0 = drew.left ?? x;
+      const x1 = drew.right ?? x + kind.box.w;
+      pics.set(e.id, { x: x0, y: drew.head, w: Math.max(1, x1 - x0), h: Math.max(1, y + kind.box.h - drew.head) });
+      if (rec) rec.pic = pics.get(e.id);
       const head = heads.find((h) => h.e === e);
       if (head) head.top = drew.head;
       if (drew.state === 'down' && !e.c.flattened) drawDizzy(g, world, e, x, drew.head, kind.box);
@@ -167,6 +177,8 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
       return drew;
     }
     const { w, h } = kind.box;
+    pics.set(e.id, lyingOut(e) ? { x: x + Math.round((w - h) / 2), y: y + h - w, w: h, h: w } : { x, y, w, h });
+    if (rec) rec.pic = pics.get(e.id);
     if (lyingOut(e)) {
       // DRAFT: knocked out reads as lying down: the same box on its side at
       // the body's feet, dimmed, eye shut. No bar, no number, no countdown.
@@ -257,7 +269,10 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
       // and the marks over the watch): the page's own mark is kept for drawMyMark, which render.ts calls after the bodies'
       // effects and the impact pass. Other players' marks stay here, as they were.
       if (h.e.id === view?.me) {
-        myMark = { ...at, alpha: h.alpha, color: h.color, tick: world.tick };
+        // DRAFT (brief found-in-a-pile): lifted clear of every body drawn across the mark's column, then held there
+        // a moment before it eases back down (liftFor), so it does not jump as the pile shuffles. Alone, lift 0: as before.
+        const lift = liftFor(roomId, at.x, at.y + bob, mark, h.e.id, held, oy + Math.round(h.e.y) + (offsets.get(h.e.id)?.y ?? 0) + content.characters[h.e.kind]!.box.h);
+        myMark = { x: at.x, y: at.y - lift, alpha: h.alpha, color: h.color, tick: world.tick, lift, tailTo: lift > 0 ? top - 3 : null };
         continue;
       }
       if (h.alpha < 1) g.globalAlpha = h.alpha;
@@ -268,7 +283,54 @@ export function drawEntities(g: CanvasRenderingContext2D, world: World, content:
 }
 
 /** The page's own mark, placed by drawEntities this frame and drawn by drawMyMark; null when none. */
-let myMark: { x: number; y: number; alpha: number; color: string; tick: number } | null = null;
+let myMark: { x: number; y: number; alpha: number; color: string; tick: number; lift: number; tailTo: number | null } | null = null;
+
+/**
+ * Brief found-in-a-pile: each body's picture as drawn this frame (canvas px), what the page's own mark is lifted clear of.
+ */
+const pics = new Map<string, { x: number; y: number; w: number; h: number }>();
+/** DRAFT (brief found-in-a-pile): px either side of the mark's column a body's picture may come before it counts. */
+const LIFT_MARGIN = 3;
+/** DRAFT: px kept between the top of a body the mark is lifted over and the mark's rim (the rim is 1 px more). */
+const LIFT_GAP = 3;
+/** DRAFT: frames the lifted mark holds before it eases down, and then 1 px a frame: a pile that shuffles does not make it jump. */
+const LIFT_HOLD = 30;
+/** The lift held now (px), the room it was for, and how many frames a lower one has been asked for. */
+const liftHeld = { lift: 0, room: '', low: 0 };
+
+/**
+ * How far (px) the page's own mark is raised this frame above where it sits over his head (x, y: its box there, without
+ * the bob): the least that clears every other body whose picture comes within LIFT_MARGIN of the mark's column and
+ * reaches between the mark and his feet (`bottom`), repeated as each lift may meet the next body up. Rises at once;
+ * comes down only after LIFT_HOLD frames of asking for less, a pixel a frame.
+ */
+function liftFor(room: string, x: number, y: number, mark: { w: number; h: number }, me: string, carried: string | null | undefined, bottom: number): number {
+  let top = y;
+  for (let pass = 0; pass < 6; pass++) {
+    let moved = false;
+    for (const [id, p] of pics) {
+      if (id === me || id === carried) continue;
+      if (p.x + p.w + LIFT_MARGIN <= x - 1 || p.x - LIFT_MARGIN >= x + mark.w + 1) continue;
+      if (p.y + p.h <= top - 1 || p.y >= bottom) continue;
+      const want = p.y - LIFT_GAP - 1 - mark.h;
+      if (want < top) {
+        top = want;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const target = y - top;
+  if (liftHeld.room !== room) Object.assign(liftHeld, { lift: 0, room, low: 0 });
+  if (target >= liftHeld.lift) Object.assign(liftHeld, { lift: target, low: 0 });
+  else if (++liftHeld.low > LIFT_HOLD) liftHeld.lift = Math.max(target, liftHeld.lift - 1);
+  return liftHeld.lift;
+}
+
+/** Brief found-in-a-pile: how far the page's own mark is lifted this frame (px), so the Use and door hints rise with it. */
+export function myMarkLift(): number {
+  return myMark?.lift ?? 0;
+}
 /** Where the page's own mark was last drawn (screen px, game scale) and its size, or null: the page's drawn record. */
 /** The page's own record this frame (drawMyMark adds `mark` to it). */
 let myRec: Drawn | null = null;
@@ -283,10 +345,28 @@ export function drawMyMark(g: CanvasRenderingContext2D): void {
   const mark = look('player-mark');
   if (!mark || !myMark) return;
   if (myMark.alpha < 1) g.globalAlpha = myMark.alpha;
-  drawFrame(g, mark, frameOf(mark, myMark.tick, true), myMark.x, myMark.y, { source: tinted(mark, myMark.color) });
+  const f = frameOf(mark, myMark.tick, true);
+  // DRAFT (brief found-in-a-pile): lifted off his head, a 1 px tail in his colour, rimmed in ink, runs down to his top,
+  // so the eye is led from the mark to the body under the pile.
+  if (myMark.tailTo !== null) {
+    const tx = myMark.x + Math.floor(mark.w / 2);
+    const y0 = myMark.y + mark.h;
+    const len = myMark.tailTo - y0;
+    if (len > 0) {
+      g.fillStyle = MARK_RIM;
+      g.fillRect(tx - 1, y0, 3, len + 1);
+      g.fillStyle = myMark.color;
+      g.fillRect(tx, y0, 1, len);
+    }
+  }
+  // DRAFT (brief found-in-a-pile): a 1 px ink rim (the Use hint's way), drawn round the tinted mark rather than through
+  // it, so his colour reads against a gold and tan pile.
+  const rim = tinted(mark, MARK_RIM);
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) drawFrame(g, mark, f, myMark.x + dx, myMark.y + dy, { source: rim });
+  drawFrame(g, mark, f, myMark.x, myMark.y, { source: tinted(mark, myMark.color) });
   g.globalAlpha = 1;
   if (!myRec) return;
-  const box: NonNullable<Drawn['mark']> = { x: myMark.x, y: myMark.y, w: mark.w, h: mark.h };
+  const box: NonNullable<Drawn['mark']> = { x: myMark.x, y: myMark.y, w: mark.w, h: mark.h, lifted: myMark.lift };
   // INTENT: read back only for a check that asks: a read of the canvas each frame stalls a phone's GPU.
   if ((globalThis as { irreverents?: { probeMark?: boolean } }).irreverents?.probeMark && box.x >= 0 && box.y >= 0 && box.x + box.w <= g.canvas.width && box.y + box.h <= g.canvas.height) {
     box.px = Array.from(g.getImageData(box.x, box.y, box.w, box.h).data);
@@ -464,6 +544,8 @@ function drawSwing(g: CanvasRenderingContext2D, world: World, content: Content, 
 }
 
 const DARK = '#1b1b2f';
+/** Brief found-in-a-pile: the ink of the page's own mark's rim and tail (the Use hint's edge). */
+const MARK_RIM = '#1b1b2f';
 const SWING_TICKS = 7;
 
 /**

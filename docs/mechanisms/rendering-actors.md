@@ -43,6 +43,20 @@ the items below to their homes.
   `irreverents.probeMark` set by a check, also the box's pixels just after
   it was drawn (fact `escalation-mine-marked-*`: the finished frame must
   match them). Other players' marks stay where they were.
+  **Clear of a pile** (brief found-in-a-pile, `DRAFT:`): the own mark is
+  lifted above every other body whose drawn picture comes within 3 px of
+  the mark's column and reaches between the mark and his feet (`liftFor`,
+  repeated as a lift meets the next body up; 3 px gap). It rises at once
+  and comes down only after 30 frames of asking for less, a pixel a
+  frame, so a shuffling pile does not make it jump. Alone it sits where
+  it always did. It has a 1 px ink rim (`#1b1b2f`, drawn round the tinted
+  mark), and when lifted a 1 px tail in his colour, rimmed, runs down to
+  his drawn top. The Use and door hints rise with it (`myMarkLift()`).
+  Each body's picture as drawn (opaque columns and top from the sheet,
+  down to the feet; a box body, its box; a machine, its box) goes on its
+  record as `pic`, and the own mark's record gains `lifted` (px): fact
+  `escalation-mine-clear-level{4,5}-<w>x<h>`, the mark and its rim over
+  no other body's `pic`.
   `fx-slash` for a swing: placed from the body's middle forward, mirrored
   by facing, scaled in quarter steps by `attackReach + box.w / 2`.
   A carried body mid-suplex goes over the carrier's head on an arc, and a

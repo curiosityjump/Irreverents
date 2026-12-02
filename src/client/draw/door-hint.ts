@@ -1,6 +1,7 @@
 import type { Content } from '../../content/types.ts';
 import { enterDoorwayAt } from '../../sim/systems/room-doors.ts';
 import type { World } from '../../sim/types.ts';
+import { myMarkLift } from './entities.ts';
 import type { PlayerView } from './entities.ts';
 import { drawFrame, frameOf, look } from './fx.ts';
 
@@ -31,7 +32,8 @@ export function drawDoorHint(g: CanvasRenderingContext2D, world: World, content:
   // Above the doorway, or above the character standing in it (and the player's own mark over its
   // head) when that stands taller: a big hero hides a two-tile doorway.
   // DRAFT: 20 px clears an 8 px player-mark with room to spare.
-  const top = oy + Math.min(door.ty * T - 10, Math.round(me.y) - 20) - bob;
+  // Brief found-in-a-pile: the own mark lifted clear of a pile lifts this with it (myMarkLift; 0 when not lifted).
+  const top = oy + Math.min(door.ty * T - 10, Math.round(me.y) - 20 - myMarkLift()) - bob;
   const art = look('door-hint');
   if (art) {
     drawFrame(g, art, frameOf(art, view.frame, true), mid - Math.floor(art.w / 2), top + 6 - art.h);

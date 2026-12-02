@@ -850,3 +850,11 @@ document as a decision of theirs.
 - **Why this way:** legible pixels: the flash covered the last friend's face and hearts on the party plate. `DRAFT:` the same face and blink, at the left end of the banner, for as long as the banner is up.
 - **To change it:** the face's size is one number (`FACE`) in `src/client/draw/recruits.ts`; the banner's `picture` is optional, so dropping it from the "joins!" banner removes the face; or revert the commit.
 - **Where:** `docs/mechanisms/recruits.md`, "On a phone"; `docs/mechanisms/rendering-world.md`, "Banners".
+
+
+### 2026-12-02 · Found in a pile: your own mark lifts clear of whoever is on top of your hero, with an ink rim and a stem down to him
+- **Decided by:** builder, brief `handoff-prompts/found-in-a-pile.md` (Step 4), `session_017WiGzGFt7fZqy4mhWnyPqy`
+- **Instead of asking:** how a player finds their own hero lying flat under an armoured guard in a level-4 pile on an upright phone.
+- **Why this way:** the owner's confirmed rule for phones (legible pixels), as the brief decided it. Chosen by the builder (`DRAFT:`): a body counts when its drawn picture comes within 3 px of the mark's own column (not of the hero's whole picture: a lying hero is wide, and every guard beside his feet would lift it); 3 px gap above the highest such body; the lift rises at once and eases down a pixel a frame only after half a second of asking for less, so a shuffling pile does not make it jump. Alone, the mark sits exactly where it did. Only the page's own mark changes; others' marks and the art are untouched.
+- **To change it:** `LIFT_MARGIN`, `LIFT_GAP`, `LIFT_HOLD` and `liftFor` in `src/client/draw/entities.ts`; the rim and the tail are two small blocks in `drawMyMark`. Revert the commit to go back.
+- **Where:** `docs/mechanisms/rendering-actors.md`, "Clear of a pile".
