@@ -102,6 +102,7 @@ const ROLL_CENTRE = 0.42;
 const ROLL_TOP_MIN = 0.22; // below the party plate (top left)
 const ROLL_BOTTOM_MAX = 0.8; // above the touch controls (bottom corners, sideways)
 const ROLL_BACK = 'rgba(20, 12, 30, 0.72)';
+const ROLL_STRIP = 'rgba(20, 12, 30, 0.92)';
 
 /**
  * Step 6 slice B (D-033, "a secret, seamless actual end-credits alternate
@@ -132,11 +133,16 @@ export function drawCredits(g: CanvasRenderingContext2D, world: World, content: 
     // Rows as wide as the view allows (a credits line on one row when sideways), never narrower than the ribbon's.
     const letter = textWidth(g, 'MMMMMMMMMM', 'light') / 10 + 0.1;
     const wrap = Math.max(SPEECH_WRAP, Math.min(SPEECH_MAX, Math.floor((W - 20) / letter)));
-    const lines: string[] = [];
+    // Each credits line is one block of rows; a block fades as a whole (lead's review, a0443ce).
+    const blocks: { first: number; rows: string[] }[] = [];
+    let at0 = 0;
     a.credits.forEach((t, i) => {
-      if (i > 0) for (let k = 0; k < ROLL_GAP; k++) lines.push('');
-      lines.push(...wrapSpeech(t, wrap));
+      if (i > 0) at0 += ROLL_GAP;
+      const rows = wrapSpeech(t, wrap);
+      blocks.push({ first: at0, rows });
+      at0 += rows.length;
     });
+    const lines = blocks.flatMap((k) => k.rows);
     const width = Math.ceil(Math.max(...lines.map((r) => textWidth(g, r, 'light')))) + 12;
     const bandW = Math.min(W - 6, width);
     const bandH = Math.min(ROLL_ROWS * row, Math.floor((ROLL_BOTTOM_MAX - ROLL_TOP_MIN) * H));
@@ -149,18 +155,29 @@ export function drawCredits(g: CanvasRenderingContext2D, world: World, content: 
     g.beginPath();
     g.rect(bandX, bandTop, bandW, bandH);
     g.clip();
-    // From below the band's bottom to above its top: the last row leaves as the credits end.
-    const travel = bandH + lines.length * row;
+    // From below the band's bottom to above its top: the last block leaves as the credits end.
+    const travel = bandH + at0 * row;
     const top = bandTop + bandH - (Math.min(at, total) / total) * travel;
-    lines.forEach((r, i) => {
-      const y = Math.round(top + i * row);
-      if (r === '' || y < bandTop || y + text > bandTop + bandH) return;
-      // Faded to nothing by the time any part of the row would cross the band's edge: nothing is ever cut.
-      const edge = Math.min(y - bandTop, bandTop + bandH - (y + text));
-      g.globalAlpha = Math.max(0, Math.min(1, edge / fade));
-      const x = Math.round((W - textWidth(g, r, 'light')) / 2);
-      if (!drawText(g, r, x, y, 'light')) edgedText(g, r, x, y, WORDS, RIBBON);
-    });
+    for (const k of blocks) {
+      const y0 = Math.round(top + k.first * row);
+      const y1 = y0 + (k.rows.length - 1) * row + text;
+      // Faded to nothing by the time any row of the block would cross the band's edge: nothing is ever cut,
+      // and a wrapped line's rows always share one brightness.
+      const edge = Math.min(y0 - bandTop, bandTop + bandH - y1);
+      if (edge <= 0) continue;
+      const alpha = Math.min(1, edge / fade);
+      k.rows.forEach((r, i) => {
+        const y = y0 + i * row;
+        const w = Math.ceil(textWidth(g, r, 'light'));
+        const x = Math.round((W - w) / 2);
+        // INTENT (lead's review, a0443ce): a near-opaque strip under each row, so the words sit above the bodies
+        // behind the band (the advisor on his ledge once showed through the end of a line, upright).
+        g.globalAlpha = alpha;
+        g.fillStyle = ROLL_STRIP;
+        g.fillRect(x - 3, y - 1, w + 6, text + 2);
+        if (!drawText(g, r, x, y, 'light')) edgedText(g, r, x, y, WORDS, RIBBON);
+      });
+    }
     g.restore();
   }
 }
