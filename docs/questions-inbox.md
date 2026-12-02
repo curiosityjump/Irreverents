@@ -50,4 +50,11 @@ wording when it rewrites an entry.
 
 ## Entries
 
-*(empty)*
+### Q-? · Should guards ever be able to climb or jump after you?
+- **Asked by:** orchestrator, Step 4, `session_017WiGzEdFgh1Mmt9Mxxy4zx`, 2026-12-02 23:00 UTC, parent `session_017WiGzFK6Zg9aJY9eVefuFW`
+- **Question:** Your rule D-069 says "Guards can chase into physically interconnected other game levels, where they may engage the bad guys already present." Today no guard, shopkeeper or bandit can jump or climb even one step: that was chosen so that you can always get away by jumping somewhere they cannot follow. The cost: a guard who chases you onto the quarry road or into the Bandit Camp stops at the first ledge, so he never reaches the bandits there and the three-way fight never starts. Three ways it could be: (a) as now, nobody but heroes climbs, and the three-way fights happen only where the ground is flat (we are putting bandits on the flat forest road so it happens there); (b) guards who are chasing you can hop up low steps, one or two tiles, so they follow you into the quarry and the camp, and you escape by going higher or by outrunning them; (c) everyone can climb like a hero, and getting away is only by speed and hiding.
+- **Unblocks:** nothing waits; it stays (a) until you say. (b) would be a new piece of work in how guards move.
+- **Recommendation:** (a) for now, and say (b) if, after playing a chase into the forest, you want the watch to follow you up into the quarry too. "yes" takes (a).
+- **Answer goes to:** `docs/deliberate-designs.md` ("People can be outrun and jumped over"); `docs/plan/step-4.md`
+- **Source:** `docs/plan/step-4.md`, "Builder notes: three-sided-seen"; `docs/deliberate-designs.md:81-82`
+- **Blocking:** no

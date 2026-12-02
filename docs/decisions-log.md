@@ -263,3 +263,11 @@ document as a decision of theirs.
 - **Why this way:** with both, every line showed twice at once, and a roll over the whole view ran across the heroes, the court and the party panel and was cut at the screen's edges: not legible on a phone, which the owner confirmed must hold ("legible pixels"). Changes the lead's earlier choice (2026-12-02, the ribbon shows the credits).
 - **To change it:** the band's place, rows and backing are numbers at the top of `drawCredits` in `src/client/draw/audience.ts`; to have the bubble say the credits again, one line in `drawAudience` there.
 - **Where:** `docs/mechanisms/royal-audience.md`, "The three-hour ending"; `docs/plan/step-6.md`, Handoff notes.
+
+### 2026-12-02 · The watch reaches a level's bandits by a flat road, not by learning to climb
+- **Decided by:** orchestrator `session_017WiGzEdFgh1Mmt9Mxxy4zx` (Step 4, brief `watch-meets-bandits-on-the-road.md`)
+- **Instead of asking:** how guards who chase you out of the town should come to fight the bad guys of another level (D-069), when a guard stops at the first step he meets.
+- **Why this way:** people never jump or climb so that a hero always has a way out (`docs/deliberate-designs.md`, "People can be outrun and jumped over"; "There is always a way out"). Letting guards climb would take that away everywhere at once. The forest road is flat "so a guard chasing you on foot can follow you all the way" and had nobody on it, so two bandits placed there make the meeting happen with no rule changed. `DRAFT:`.
+- **To change it:** delete `content/placements/forest-road.json` and its scenarios; or, if the owner wants guards who climb, that is a new brief in `src/sim/npc`.
+- **Where:** `docs/plan/step-4.md`, the brief's section.
+
