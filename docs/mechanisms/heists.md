@@ -98,7 +98,10 @@ one the page shows on the button.
 - **An unseen deed**: a `deed` event by a player with no `witnesses`
   (from the server's events, `net.latest()`, fed by `watchSightEvents`
   in main.ts) draws a closed eye and a tick over where it was done for a
-  second and a half (`drawn.sight.unseen`). The look `unseen`, when cut,
+  second and a half (`drawn.sight.unseen`, each with its drawn `box`).
+  Where it would start over the page's own mark (`myMarkBox()`, rim
+  included), it starts 2 px above that mark instead and rises as before
+  (brief `yours-in-front` item 4, `DRAFT:`). The look `unseen`, when cut,
   replaces the drawn stand-in. A buy at a counter is never unseen: the one
   it is done to always perceives it.
 - Scenarios `step19-unseen-take-street` (the shopkeeper's 1.5 s glance
