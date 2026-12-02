@@ -621,3 +621,18 @@ By a subagent reading all 15 shots in `docs/plan/step-24-shots/1b/` at phone siz
 
 ## Builder notes: beats
 
+
+- **Ridge (push 1).** Fighter 1 walks 36-39, fighter 2 40-44, the brute
+  74-77: each starts where he stood, facing west, and walks east and back.
+  West of where they stood is the chasm the quiet way drops down: the
+  first try (fighter 1 to column 32) saw every unseen run there, so no
+  ridge beat goes west of its old column. Two recorded fight runs broke
+  and were re-recorded with `scripts/stage-bot.ts` (their `//` names the
+  command): the brawler's with its own command, the infiltrator's with
+  `HOP_AT=10`, because the bot's old `HOP_AT=30` knocks nobody flat on
+  the new ridge. **Flag:** even before this slice, the bot does not
+  reproduce the committed infiltrator fight run (its own run knocks
+  nobody flat), so that recording's "two or more flattened" rested on
+  incidental slams; it still does. A beaten-and-recovered case was not
+  run per room: every step is an absolute column inside the span, so a
+  guard resuming mid-loop after walking home stays on his beat.

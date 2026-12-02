@@ -205,8 +205,8 @@
   },
   {
    "player": "a",
-   "from": 1470,
-   "to": 1474,
+   "from": 1508,
+   "to": 1512,
    "hold": [
     "attack"
    ]
@@ -229,16 +229,32 @@
   },
   {
    "player": "a",
-   "from": 1956,
-   "to": 1960,
+   "from": 1980,
+   "to": 1984,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 1980,
-   "to": 1981,
+   "from": 2004,
+   "to": 2008,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2028,
+   "to": 2032,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2052,
+   "to": 2056,
    "hold": [
     "attack"
    ]
@@ -527,5 +543,5 @@
    ]
   }
  ],
- "//": "DRAFT (Step 22 3b): the inputs were recorded by `FIGHT_ON_THE_MOVE=1 node scripts/stage-bot.ts brawler fights` (a simple scripted player deciding each tick from the world: walk east, jump at a wall, a hole or a deep drop, walk off a step or a one-way ledge, climb the tower by jumping under its floors, punch a bad guy in front). Re-record with the same command when the quarry changes; the claims are what must hold. 'Sneaks' means no punch and no alarm: nobody of the stage stays unaware (unseen is false in every run: the main way passes the toll-keeper and the road's fighters in their view). Control (watched to fail, all ten): content/stages/iron-quarry.json's end box moved up out of reach (rows 1-2), and no stage-cleared (docs/plan/step-22.md)."
+ "//": "DRAFT (Step 22 3b): the inputs were recorded by `FIGHT_ON_THE_MOVE=1 node scripts/stage-bot.ts brawler fights` (re-recorded by Step 24 slice 3 when the ridge's guards got their beats) (a simple scripted player deciding each tick from the world: walk east, jump at a wall, a hole or a deep drop, walk off a step or a one-way ledge, climb the tower by jumping under its floors, punch a bad guy in front). Re-record with the same command when the quarry changes; the claims are what must hold. 'Sneaks' means no punch and no alarm: nobody of the stage stays unaware (unseen is false in every run: the main way passes the toll-keeper and the road's fighters in their view). Control (watched to fail, all ten): content/stages/iron-quarry.json's end box moved up out of reach (rows 1-2), and no stage-cleared (docs/plan/step-22.md)."
 }

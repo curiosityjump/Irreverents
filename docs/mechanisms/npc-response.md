@@ -175,6 +175,19 @@ One function per behaviour id; an NPC kind picks one per mood.
   routine needs at least one wait. A walk that makes no headway for 45
   ticks is given up (there is always a way out). A `do` whose target is
   not in the room is skipped.
+  **A walking beat** (Step 24 slice 3) is only this: `walk-to` steps
+  and waits, e.g. `[{"face":"left"},{"wait":4},{"walk-to":39},{"wait":1.5},{"face":"left"},{"wait":1},{"walk-to":36}]`
+  (`content/placements/quarry-ridge.json`). The sight band moves and
+  flips with the body by itself. **The drop trap:** nothing stops a
+  `walk-to` at a ledge (the runner has no edge check), so keep every
+  column at least one tile inside the floor's ends, and off doorways,
+  plates and hatches. Every step names an absolute column, so a guard
+  who walks home after a fight and resumes mid-loop stays on his beat.
+  Prove each beat with a `step24-beat-<room>` scenario (both ends reached
+  twice, the feet's row and span sampled, nobody in a doorway). In the
+  quarry, a beat shifts every recorded stage run after it: re-record a
+  run that breaks with the command in its `//`
+  (`docs/mechanisms/stages.md`), and never loosen what it claims.
 - **`plead`**: stop and face the first offender in the room.
 - **`charge`**: walk to `lastSeen`, the place an offender was last
   **seen**, never where they are (D-065: not omniscient), and stop
