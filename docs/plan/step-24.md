@@ -606,3 +606,18 @@ Sent to the thrower's builder as part of its brief's next push; nothing here is 
 ## Look at slice 1b's retaken shots (orchestrator session_017WiGzHY5UZsWTLCH8cLm8M, 2026-11-24 ~19:00 UTC)
 
 By a subagent reading all 15 shots in `docs/plan/step-24-shots/1b/` at phone size, against ce0d56c: the shot in flight is now easy to spot and reads as hot in `shot-in-the-air-sideways` and `-upright`; in `shot-in-the-air-small-sideways` it is caught at the release point and merges with the thrower's red hood ("the thrower is on fire"); `hero-struck-*` still shows no reaction on the hero; `at-rest-sideways` is now really 844x390; sideways at rest the thrower is not visible at all (the plate and the top edge: with the plate's builder). These shots predate the camera's second push. Not briefed: a struck hero's visible reaction.
+
+## Slice 3: beats (opened 2026-12-02 13:35 UTC by orchestrator `session_017WiGzEdFgh1Mmt9Mxxy4zx`)
+
+**Why.** `docs/vision-gaps.md` row 1: "27 of the 30 never walk a beat". The owner's promise is enemies "to fight and sneak past" (D-060, D-056) and "the satisfaction of a zero-alarm infiltration" (`docs/vision.md`); the library's owner-confirmed outpost rule names "mixed patrols" (doc 07 l.87). Re-counted at a6c57a2 by a read-only subagent: 31 bad guys placed in real rooms with the street's villain, 4 with a `walk-to`.
+
+**Goal.** Most standing fighters, heavies and brutes walk a beat, as placement data; every sneak that passes today still passes.
+
+**Signal.** `npm run check` with one `step24-beat-<room>` per room given beats, and every existing scenario green with no expectation loosened; the full e2e. **Stopping condition:** 12 or more of the 30 walk (3 today), live.
+
+**Decided (`DRAFT:`, decisions-log 2026-12-02):** no beat for the six callers, the three throwers, the toll pair, the villain; no `src/` change. **Open (the owner's, by playing):** whether patrols make a sneak too hard; how long a beat is.
+
+**Briefs.** `enemies-walk-a-beat.md`: a fresh builder, by spawn; its id is in `docs/current-directive.md`, "Sessions".
+
+## Builder notes: beats
+

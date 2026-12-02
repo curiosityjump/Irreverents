@@ -247,3 +247,11 @@ document as a decision of theirs.
 - **Why this way:** D-087 says the shortcuts "make roster resetting convenient"; a blind look at the live doors could not tell any of them led to the tavern, nor the four ways out apart. A level's name stays hidden until found everywhere else (D-078, deliberate); the cantina alone gets a data flag that shows it from the first minute. Inside, a short shown word above each arch, as data. `DRAFT:` both; the library leaves how shortcuts are discovered OPEN.
 - **To change it:** remove the flag from `content/levels/cantina.json` (found-first again); remove or reword the doors' shown words in `content/rooms/cantina.json`.
 - **Where:** `handoff-prompts/cantina-shortcuts-told.md`; `docs/plan/step-26.md`, "Briefs".
+
+### 2026-12-02 · Standing bad guys get walking beats, as placement data; callers, throwers and the toll pair stay put
+- **Decided by:** orchestrator `session_017WiGzEdFgh1Mmt9Mxxy4zx` (Step 24 slice 3, brief `enemies-walk-a-beat.md`)
+- **Instead of asking:** whether the bandits who stand still should patrol, and which.
+- **Why this way:** the owner wants enemies "to fight and sneak past" and a zero-alarm infiltration that satisfies; the library's confirmed outpost rule names "mixed patrols". 27 of 30 stood on one tile. Callers keep their timed run to the horn, a thrower "looks one way" by Step 24's own goal, the toll pair man a counter. `DRAFT:` every beat.
+- **To change it:** a guard's `routine` array in `content/placements/<room>.json` back to `face` and `wait`.
+- **Where:** `docs/plan/step-24.md`, "Slice 3: beats".
+
