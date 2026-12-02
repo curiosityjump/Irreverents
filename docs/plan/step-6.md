@@ -242,4 +242,4 @@ Nothing blocking. Taste, in the morning: the speech's words.
   the king's ribbon is seen in the undercroft (it should be: it follows
   his room), and what a second player sees.
 
-- **Lead `session_017WiGzJsaWkZb4z1N4C2zmp`, 2026-12-02 09:45 UTC.** Claimed (1794448), measured at that commit (the brief's "What was measured"), wrote slice B as one brief of two pushes for one builder. The 10:00 UTC cut-off in "Stopping condition" was night one's; it no longer applies. Next: on each push, re-run build, check and the step6 scenarios in a worktree, watch one control fail myself, look at the page at 844×390.
+- **Lead `session_017WiGzJsaWkZb4z1N4C2zmp`, 2026-12-02 09:45 UTC.** Builder `session_017WiGzG1uEzF1z76KkrLAc1` spawned 09:39 on the brief. Claimed (1794448), measured at that commit (the brief's "What was measured"), wrote slice B as one brief of two pushes for one builder. The 10:00 UTC cut-off in "Stopping condition" was night one's; it no longer applies. Next: on each push, re-run build, check and the step6 scenarios in a worktree, watch one control fail myself, look at the page at 844×390.
