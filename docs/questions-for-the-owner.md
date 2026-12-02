@@ -16,7 +16,7 @@ the record; `docs/answers-archive.md` holds receipts up to 2026-11-23).
   orchestrator; Vision Partner's doorbell goes only here.
 - **Questions per message the owner wants:** 3 (the default; record the
   owner's own number here, quoted, if they set one).
-- **Next id:** Q-020
+- **Next id:** Q-021
 
 ## How to feed this file
 
@@ -75,7 +75,16 @@ entries group them; they are not entries.
 
 ---
 
-## Open (5)
+## Open (6)
+
+### Q-020 · Should the menu's "Back to the cantina" work while guards are chasing you?
+- **Asked by:** orchestrator (Step 26, the cantina's shortcut doors), `session_017WiGzFK6Zg9aJY9eVefuFW`, 2026-12-02 12:25 UTC, parent `session_017WiGzGgiMLCwNj9zptZqBz`
+- **Question:** Your rule D-088 says "If the player is CURRENTLY BEING CHASED BY GOOD GUYS, ALL CANTINA ENTRANCES are LOCKED. The cantina cannot ordinarily be used as an escape, sanctuary or unwanted instant wanted-level reset." Every cantina door now refuses a chased player: the street's and the three new shortcuts. But the pause menu has a button, "Back to the cantina", and today it takes a chased player straight there, guards left behind. It was put in on purpose as the way out when a player is stuck somewhere. So right now the menu is an escape the doors are not. Three ways it could feel: (a) as now, the menu always works, and a chase can be dodged with two taps; (b) the button is greyed while you are chased ("not while chased") and comes back the moment the chase ends, so the only ways out of a chase are fighting, hiding or running; (c) the button works, but the guards chasing you follow you in, as your D-090 has them do for a player who has found everything.
+- **Unblocks:** nothing waits; it stays as it is (a) until you say.
+- **Recommendation:** (b), greyed while chased: it is what "ALL CANTINA ENTRANCES are LOCKED" says, and a chase is not being stuck. "yes" takes it.
+- **Answer goes to:** `docs/mechanisms/cantina.md` "The chase lock"; `docs/deliberate-designs.md` (the menu's entry)
+- **Source:** `docs/plan/step-26.md`, "Builder notes" (the probe: `menu-back-cantina` with `world.chased`); `src/sim/systems/menu-back.ts`
+- **Blocking:** no
 
 ### Q-019 · Guard alarm levels: how many, and what each one sends?
 - **Asked by:** orchestrator, `session_017WiGzHY5UZsWTLCH8cLm8M`, 2026-11-25 ~00:10 UTC
@@ -91,7 +100,7 @@ entries group them; they are not entries.
 - **Question:** You said: "My little guy died and then i got stuck in the quarry. There are platforms you can jump up through, but not back down through, which can close paths." A builder is fixing it now. Two details would help it find the exact spot: which hero you had when you got stuck (the little one, the flyer, or one of the others after he went down), and roughly where in the quarry you were (the road in, the tower, the depot yard, the strongroom, the cave). A few words is plenty, e.g. "flyer, by the tower".
 - **Unblocks:** the stuck-in-the-quarry fix (`handoff-prompts/owner-stuck-in-the-quarry.md`) finds the spot faster; it does not wait on this.
 - **Recommendation:** (Vision Partner's) answer in a few words if you remember; "drop" if not, and the builder checks every one-way platform in the quarry.
-- **Answer goes to:** `handoff-prompts/owner-stuck-in-the-quarry.md`
+- **Answer goes to:** `docs/decisions-log-archive-2026-11-24.md` "The menu's way back" (the brief `handoff-prompts/owner-stuck-in-the-quarry.md` is done and deleted; the menu now offers "Back to the entrance" / "Back to the cantina")
 - **Source:** `docs/current-directive.md`, "Owed next", item 0
 - **Blocking:** no
 
@@ -100,7 +109,7 @@ entries group them; they are not entries.
 - **Question:** You said: "The menu in the too left corner didn't seem to be working either". When you tapped it, did nothing happen at all, or did the menu open but its choices did nothing when tapped?
 - **Unblocks:** the same fix; it does not wait on this.
 - **Recommendation:** (Vision Partner's) answer "1" (nothing happened) or "2" (opened, choices dead); "drop" if you don't remember.
-- **Answer goes to:** `handoff-prompts/owner-stuck-in-the-quarry.md`
+- **Answer goes to:** `docs/decisions-log-archive-2026-11-24.md` "The menu's way back" (the brief `handoff-prompts/owner-stuck-in-the-quarry.md` is done and deleted; the menu now offers "Back to the entrance" / "Back to the cantina")
 - **Source:** `docs/current-directive.md`, "Owed next", item 0
 - **Blocking:** no
 
