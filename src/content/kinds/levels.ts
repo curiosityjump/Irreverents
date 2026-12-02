@@ -22,6 +22,14 @@ export interface Level {
   entries: { room: string; door: string }[];
   /** Which entrance art its entries wear: a look `level-entry-<look>` (content/looks/levels.json). */
   look: string;
+  /**
+   * Step 26 (additive, optional): true when its entrances' sign shows the
+   * name before anyone has been inside. Absent or false: today's rule, the
+   * name only once found (D-078's "discovered indicators"). DRAFT: only the
+   * cantina has it (D-087, shortcuts that "make roster resetting
+   * convenient": a player must know a shortcut is the tavern's to use it).
+   */
+  named?: boolean;
 }
 
 declare module '../types.ts' {
@@ -39,7 +47,7 @@ const kind: ContentKind = {
   parse(raw, read) {
     const o = read.object(raw, '');
     if (!o) return null;
-    read.only(o, ['id', 'name', 'rooms', 'entries', 'look'], '');
+    read.only(o, ['id', 'name', 'rooms', 'entries', 'look', 'named'], '');
     const out: Level = {
       id: read.string(o, 'id', ''),
       name: read.string(o, 'name', ''),
@@ -47,6 +55,10 @@ const kind: ContentKind = {
       entries: [],
       look: read.string(o, 'look', ''),
     };
+    if (o.named !== undefined) {
+      if (typeof o.named !== 'boolean') read.fail('named', `must be true or false or left out, but is ${describe(o.named)}`);
+      else if (o.named) out.named = true;
+    }
     if (out.look && !(LEVEL_LOOKS as readonly string[]).includes(out.look)) read.fail('look', `must be one of ${LEVEL_LOOKS.join(', ')}, but is ${describe(out.look)}`);
     if (out.rooms.length === 0) read.fail('rooms', 'lists no rooms');
     if (!Array.isArray(o.entries)) read.fail('entries', `must be a list of { "room", "door" } (it may be empty), but is ${describe(o.entries)}`);

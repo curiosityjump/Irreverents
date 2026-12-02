@@ -225,6 +225,14 @@ a room written before doors existed is still valid.
   a door can have is an *enter* doorway's drawn arch, so a hidden door
   must be a *walk* door (a bare gap). When doors gain other markers, add
   them to that rule (`rooms.ts`, the `hidden` check), not beside it.
+- **`label`** (optional, Step 26, `DRAFT:`): a short shown word for where
+  an enter doorway leads ("Street"), drawn on a small plate on its arch's
+  top (`drawDoorLabels`, `src/client/draw/room.ts`, after the room's back
+  decor so a shelf beside it never covers it). The check refuses it on a
+  walk door, on a hidden door (it is a marker), with a digit
+  (`t-no-numbers`), or longer than `DOOR_LABEL_MAX` (10). A shown word is
+  data, never part of an id. Only the cantina's four doorways have one;
+  the owner may prefer pictures, which would be one more optional field.
 
 ## The two kinds of door
 
@@ -486,7 +494,9 @@ watched once; the commit that added them lists which.
 
 `src/client/draw/room.ts` draws an *enter* doorway as a dark arch (or its
 look, `door-enter-<w>x<h>`) and a *walk* door as nothing (it is the gap in
-the wall). `INTENT:` no arrows, no glow, no text on any door. Every tile is
+the wall). `INTENT:` no arrows, no glow, no text on any door, except the
+words a door's own data asks for (`label`, which the check refuses on a
+hidden door). Every tile is
 drawn by whether it *looks* solid (`solidLook` in
 `src/client/draw/room-parts.ts`): the room file's solid tiles, false walls,
 unbroken wall-look breakables and hidden walk doors' tiles. So a false

@@ -21,7 +21,7 @@ import { drawWeapons } from './draw/weapons.ts';
 import { drawRanged } from './draw/ranged.ts';
 import { drawBeaten } from './draw/beaten.ts';
 import { drawSignalers } from './draw/outpost.ts';
-import { backdropOf, decorOf, drawDoors, drawRoom, roomOrigin } from './draw/room.ts';
+import { backdropOf, decorOf, drawDoorLabels, drawDoors, drawRoom, roomOrigin } from './draw/room.ts';
 import { drawRoomParts } from './draw/room-parts.ts';
 import { drawBanners } from './draw/banner.ts';
 import { drawHud, noteAimMarks } from './draw/hud.ts';
@@ -118,6 +118,7 @@ export function render(g: CanvasRenderingContext2D, world: World, content: Conte
   drawCantinaBell(g, world, content, roomId, ox, oy);
   const decor = decorOf(room, content);
   drawDecor(g, decor, 'back', room.tile, ox, oy, W, H);
+  drawDoorLabels(g, room, ox, oy); // Step 26: a doorway's `label` plate, over the back decor
   // Step 19: a taken prize's empty stand (draw/heist.ts, which also fills the plate's cargo slot).
   drawPrizeStands(g, world, content, roomId, ox, oy);
   // Step 19: every person's sight, faint, behind the bodies (draw/sight.ts).

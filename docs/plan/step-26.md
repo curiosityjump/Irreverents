@@ -174,3 +174,60 @@ Builder of `cantina-shortcuts`, 2026-12-02.
   forest's until found). An art need for Vision Partner: a tavern sign
   look for its doorways (a hanging tankard), which nothing has today.
 
+
+### Builder of `cantina-shortcuts-told`, 2026-12-02
+
+- **Item 1 (marked from the first minute).** `"named": true` on
+  `content/levels/cantina.json` (kind `src/content/kinds/levels.ts`,
+  optional): its entrances' sign shows "Cantina" before anyone has been
+  inside; every other level keeps D-078's rule (`draw/levels.ts`, the
+  `found` gate on pie, pieces and stars). The sign stands on a post
+  planted on its own arch's top, so in the courtyard it reads as the
+  tavern's, not the mine's beside it (the camp's empty ring is lifted
+  above it). The courtyard shot now has the hero east of the camp's gate
+  (`x + 90`), and the e2e walk also steps out of the cantina by
+  `to-forest-road` for the road pair (`forest-road-shortcut-*`), then back
+  in by the road's own shortcut.
+- **Item 2 (each doorway says where it leads).** Optional door `label`
+  (`src/content/kinds/rooms.ts`; refused on a walk door, a hidden door,
+  with a digit, or over 10 letters; controls
+  `controls/rooms/door-label-on-walk-door.json`,
+  `door-label-has-a-digit.json`): Street, Courtyard, Forest, Quarry on a
+  plate on each arch. Drawn by `drawDoorLabels` after the back decor
+  (the first try drew it with the arch and the bar's shelf covered
+  "Street"): **one line in `src/client/render.ts`**, outside the brief's
+  list of paths, needed for that. Walk stops moved off the doorway
+  columns: the hauler 10 → 12, the infiltrator 18 → 20 and 15 → 16. A
+  first try put the hauler at 8, which put her in
+  `step11-brawl-not-started`'s swing at empty air (a hit, a brawl): moved
+  to 12 rather than re-pin that scenario. The bell (13, reach 18 px) is
+  32 px from the nearest doorway's middle (15): not mistaken for it.
+- **Item 3 (a real chase).** The finding: the guard does not drop the
+  chase on a slow walk. `step12-guard-follows-into-camp`'s run (hero at
+  0.42 of a walk) has the street guard in `phase: chase` with the hero in
+  sight all the way across the courtyard (probe at ticks 3660-4020). What
+  drops a chase is losing sight, `src/sim/systems/alert-respond.ts:137`
+  (`canSee`; no sight → `search` at l.158/163), which a full-speed walk
+  does. And what kept the chased list empty in a scenario was not the
+  guard: `cantina-chase` writes `world.chased` only in a world with a
+  `~cantina` (`src/sim/systems/cantina-chase.ts`, the guard on the first
+  cantina), which a scenario starting in the street has only with
+  `"placedRooms": ["cantina"]`. `step26-guard-chases-to-shortcut`: that run,
+  the hero stopping at the courtyard's shortcut and pushing up at 4030:
+  chased by the sim, refused (`door-refused`, why chased), stays out.
+  Control watched failing: `chaseCrossCap` 0 (guard stays in the street,
+  the hero goes in). No sim change.
+- **Item 4 (the void and the posts), findings only.** The void: columns
+  0-1 of the cantina's floor row are the gutter Step 11 laid out on
+  purpose (`content/rooms/cantina.json`, its "//": a body past the edge is
+  rung out), drawn as the backdrop's `"outside": {"below": "deep"}`
+  (`content/backdrops/cantina.json`); both older than this clone's
+  history (b8390a3 is its root), not this step's, more than a line of
+  data to change: left as it is. The posts: the page's own player mark
+  lifted out of a pile on a tail (`tailTo`, `src/client/draw/entities.ts`,
+  e8fc69d "Found in a pile, item 1"): in the old shots a regular or the
+  other page's hero overlapped the hero. Not this step's: left. If the
+  owner finds it reads as an empty signpost, a dot or a shorter tail is
+  that brief's.
+- **Pushed as one code push** (items 1-3 together) rather than three, to
+  restart the live game once.

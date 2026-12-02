@@ -10,6 +10,7 @@ import { drawBackWall } from './backdrop.ts';
 import { drawDecor } from './decor.ts';
 import { image } from './images.ts';
 import { drawLookIn, solidLook } from './room-parts.ts';
+import { drawText, noteWords, textWidth } from './fx.ts';
 
 // DRAFT: graybox colours, used for any room with no file in content/atlases/.
 const SOLID = '#5c6378';
@@ -208,7 +209,9 @@ const DOORWAY_FRAME = '#3d4254';
  * plain arch. A *walk* door draws nothing: it is simply the gap in the wall.
  * INTENT: no arrows, no glow, no text, on any door: hidden routes depend on
  * the game never pointing (docs/plan/step-3.md, "Unadvertised"). The content
- * check refuses a hidden door that would get the arch.
+ * check refuses a hidden door that would get the arch. The one exception is
+ * written in the data: an unhidden enter doorway's `label` (Step 26), which
+ * the same check refuses on a hidden door.
  */
 export function drawDoors(g: CanvasRenderingContext2D, room: Room, ox: number, oy: number, content?: Content, tick = 0): void {
   const T = room.tile;
@@ -225,5 +228,52 @@ export function drawDoors(g: CanvasRenderingContext2D, room: Room, ox: number, o
     g.fillStyle = DOORWAY;
     g.fillRect(x + 2, y + 5, w - 4, h - 5);
     g.fillRect(x + 4, y + 3, w - 8, 2);
+  }
+}
+
+// DRAFT (Step 26): the doorway plate's colours, the level sign's own (draw/levels.ts), so a plate reads as a sign against the cantina's dark wood.
+const LABEL_INK = '#2b2140';
+const LABEL_EDGE = '#e09a1e';
+const LABEL_PLATE = '#221f44';
+const LABEL_TEXT = '#fff1a0';
+/** DRAFT: px the plate's foot comes down past the doorway's top tile edge. */
+const LABEL_SINK = 6;
+
+/**
+ * Step 26 (brief cantina-shortcuts-told): a door's `label`, the word for
+ * where it leads, on a small plate just above its arch, centred on it.
+ * The kind's check allows it only on an unhidden enter doorway and never
+ * with a digit, so this never points at a secret (the INTENT above stands
+ * for every door with no label). Drawn after the room's back decor (a
+ * shelf hung beside a doorway would cover it), behind the bodies.
+ * DRAFT: words only, no picture yet; the owner may prefer pictures, which
+ * would be one more optional field. DRAFT: the plate's foot overlaps the
+ * arch look's empty top rows (`door-enter-1x2` is 32 px with its stone
+ * starting lower), so it sits on the arch rather than floating over it.
+ */
+export function drawDoorLabels(g: CanvasRenderingContext2D, room: Room, ox: number, oy: number): void {
+  const T = room.tile;
+  for (const door of room.doors) if (door.use === 'enter' && door.label) doorLabel(g, door.label, ox + door.tx * T + (door.w * T) / 2, oy + door.ty * T);
+}
+
+function doorLabel(g: CanvasRenderingContext2D, label: string, mid: number, top: number): void {
+  const tw = textWidth(g, label, 'light');
+  const w = Math.ceil(tw) + 6;
+  const h = 14;
+  const x = Math.round(mid - w / 2);
+  const y = top - h + LABEL_SINK;
+  g.fillStyle = LABEL_INK;
+  g.fillRect(x - 1, y, w + 2, h);
+  g.fillRect(x, y - 1, w, h + 2);
+  g.fillStyle = LABEL_EDGE;
+  g.fillRect(x, y, w, h);
+  g.fillStyle = LABEL_PLATE;
+  g.fillRect(x + 1, y + 1, w - 2, h - 2);
+  if (!drawText(g, label, x + 3, y + 2, 'light')) {
+    noteWords(label);
+    g.font = 'bold 8px monospace';
+    g.textBaseline = 'top';
+    g.fillStyle = LABEL_TEXT;
+    g.fillText(label, x + 3, y + 3);
   }
 }

@@ -250,7 +250,9 @@ async function throughDoor(ph: Phone, roomId: string, doorId: string, goal: stri
  * courtyard's shortcut into the cantina, and back up through the cantina's
  * doorway to the courtyard, coming out standing in the doorway it went in by.
  * Kept shots (keptShots('step-26-shots')), at 844x390 and 390x664: the
- * courtyard's shortcut with the hero beside it, and the cantina's doorways.
+ * courtyard's shortcut with the hero beside it, the cantina's doorways, and
+ * (Step 26's second brief) the forest road's shortcut, reached out of the
+ * cantina by its doorway and back in by the road's own.
  */
 export async function cantinaShortcutFacts(kit: Kit & { shots: string }): Promise<void> {
   const { fact } = kit;
@@ -268,9 +270,9 @@ export async function cantinaShortcutFacts(kit: Kit & { shots: string }): Promis
     const run = async (ph: Phone, size: string): Promise<{ inside: boolean; out: boolean; at: string }> => {
       const yard = (await walkInto(ph, 1, 'castle-street')) && (await walkInto(ph, 1, 'courtyard'));
       if (!yard) return { inside: false, out: false, at: `${await room(ph)} (never reached the courtyard)` };
-      // The hero beside the doorway, a step short of it, then the shot.
+      // The hero beside the doorway, not on it: east of the camp's gate next door (column 22-23), so the arch, its sign and its post stand clear (Step 26, brief cantina-shortcuts-told), then the shot.
       const x = await doorX(ph, 'courtyard', 'to-cantina');
-      await standAt(ph, x - 24, 1);
+      await standAt(ph, x + 90, 1);
       await ph.page.screenshot({ path: path.join(kit.shots, `courtyard-shortcut-${size}.png`) });
       const inside = await throughDoor(ph, 'courtyard', 'to-cantina', 'cantina');
       if (!inside) return { inside, out: false, at: `${await room(ph)} x ${Math.round((await me(ph))?.x ?? -1)}` };
@@ -279,6 +281,16 @@ export async function cantinaShortcutFacts(kit: Kit & { shots: string }): Promis
       const street = await doorX(ph, 'cantina', 'to-street');
       await standAt(ph, street + 16 * 4, 1);
       await ph.page.screenshot({ path: path.join(kit.shots, `cantina-doorways-${size}.png`) });
+      // Step 26 (brief cantina-shortcuts-told): the same pair for a road. Out by the forest road's doorway (that is where it comes out:
+      // at the road's own shortcut), a step west of it for the shot, and back in, before going home to the courtyard.
+      const road = await throughDoor(ph, 'cantina', 'to-forest-road', 'forest-road');
+      if (!road) return { inside, out: false, at: `${await room(ph)} (never came out on the forest road)` };
+      await sleep(400);
+      const rx = await doorX(ph, 'forest-road', 'to-cantina');
+      await standAt(ph, rx - 40, 1);
+      await ph.page.screenshot({ path: path.join(kit.shots, `forest-road-shortcut-${size}.png`) });
+      if (!(await throughDoor(ph, 'forest-road', 'to-cantina', 'cantina'))) return { inside, out: false, at: `${await room(ph)} (the forest road's shortcut did not take it back in)` };
+      await sleep(400);
       const out = await throughDoor(ph, 'cantina', 'to-courtyard', 'courtyard');
       const m = await me(ph);
       // Within a tile (16 px) of the doorway's middle: the push up that took it through also steers it a little after it arrives.
@@ -286,7 +298,7 @@ export async function cantinaShortcutFacts(kit: Kit & { shots: string }): Promis
       return { inside, out: out && there, at: `${await room(ph)} x ${Math.round(m?.x ?? -1)} (the doorway's middle ${Math.round(x)})` };
     };
     const a = await run(A, '844x390');
-    fact('cantina-shortcut', a.inside && a.out, `by touch, a phone walked into the courtyard, up through its shortcut into the cantina (${a.inside}) and up through the cantina's doorway back out where it went in (${a.out}): ${a.at}`);
+    fact('cantina-shortcut', a.inside && a.out, `by touch, a phone walked into the courtyard, up through its shortcut into the cantina (${a.inside}), out to the forest road by its doorway and back in by the road's shortcut, and up through the cantina's doorway back out where it went in (${a.out}): ${a.at}`);
     const u = await run(U, '390x664');
     fact('cantina-shortcut-upright', u.inside && u.out, `the same upright (390x664): in ${u.inside}, out where it went in ${u.out}: ${u.at}`);
   } finally {

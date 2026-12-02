@@ -34,10 +34,18 @@ middle of the cantina player can use to stop fights."*
   stage**, never past the gutter: a body whose middle leaves the edge is
   put back on a pad at any time, brawl or not, so a doorway out there
   could never be reached. Each shortcut is an entry of
-  `content/levels/cantina.json`, so it wears the street's arch and, once
-  the cantina is found, its sign. Scenarios `step26-*`; e2e
-  `cantina-shortcut`, `cantina-shortcut-upright` (shots in
-  `docs/plan/step-26-shots/`).
+  `content/levels/cantina.json`, so it wears the street's arch and, from
+  the first minute (the level's `named`, Step 26's second brief), its
+  "Cantina" sign on a post on the arch. Inside, each doorway carries a
+  `label` plate saying where it leads: Street, Courtyard, Forest, Quarry
+  (`docs/mechanisms/rooms-and-doors.md`). `DRAFT:` no regular's `walk-to`
+  stop is a doorway's column (3, 10, 15, 18), so nobody stands parked in a
+  way out. Scenarios `step26-*` (`step26-guard-chases-to-shortcut`: a
+  real guard's chase, nothing seeded, locks the courtyard's shortcut;
+  control `chaseCrossCap` 0); e2e `cantina-shortcut`,
+  `cantina-shortcut-upright`, which also step out to the forest road and
+  back (shots in `docs/plan/step-26-shots/`: the courtyard, the stage,
+  the forest road).
 - **`content/roster.json`**: every character a player could be, in
   order. Must hold the party (`party.json`); the two roster-only
   characters `brawler` and `skirmisher` are not in the party (slice B

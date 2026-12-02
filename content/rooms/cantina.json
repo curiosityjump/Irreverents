@@ -1,5 +1,5 @@
 {
-  "//": "DRAFT (Step 11): the cantina, off the castle street (doc 31's cheap layout): one stage floor a little wider than a screen, a raised side platform, a gutter of open air one tile lower past each end of the floor, and the way back to the street in a doorway at the west end of the floor, away from the pads and the fighting. The ring-out edge, the pads and the regulars' loops are in content/cantina/cantina.json, not here. The id and the door ids are permanent; the layout is a first pass. DRAFT (Step 26, D-087, docs/plan/step-26.md): a doorway back to each shortcut between the levels stands on the stage floor between the pads, west to east as the shortcuts lie from the castle: the courtyard (column 10), the forest road (15), the quarry road (18); the tables that stood at 10 and 18 and the barrel at 15 moved off them (content/decor/cantina.json, tools/art/props/place.py). On the stage, inside the ring-out edge, because a body whose middle leaves the edge is put back on a pad at any time, brawl or not: a doorway past the gutter could never be reached from the stage.",
+  "//": "DRAFT (Step 11): the cantina, off the castle street (doc 31's cheap layout): one stage floor a little wider than a screen, a raised side platform, a gutter of open air one tile lower past each end of the floor, and the way back to the street in a doorway at the west end of the floor, away from the pads and the fighting. The ring-out edge, the pads and the regulars' loops are in content/cantina/cantina.json, not here. The id and the door ids are permanent; the layout is a first pass. DRAFT (Step 26, D-087, docs/plan/step-26.md): a doorway back to each shortcut between the levels stands on the stage floor between the pads, west to east as the shortcuts lie from the castle: the courtyard (column 10), the forest road (15), the quarry road (18); the tables that stood at 10 and 18 and the barrel at 15 moved off them (content/decor/cantina.json, tools/art/props/place.py). DRAFT (Step 26, brief cantina-shortcuts-told): each doorway's \"label\" is the word on the plate over its arch, where it leads (a shown word, never part of an id); take one out for a bare arch again. On the stage, inside the ring-out edge, because a body whose middle leaves the edge is put back on a pad at any time, brawl or not: a doorway past the gutter could never be reached from the stage.",
   "id": "cantina",
   "name": "The Cantina",
   "tile": 16,
@@ -41,6 +41,7 @@
   "doors": [
     {
       "id": "to-street",
+      "label": "Street",
       "//": "INTENT (Step 11 slice B): never \"refuse\" here. The way out of the cantina is always open (there is always a way out); only the street's doorway in is locked by a chase (D-088).",
       "use": "enter",
       "to": {
@@ -50,6 +51,7 @@
     },
     {
       "id": "to-courtyard",
+      "label": "Courtyard",
       "//": "DRAFT (Step 26, D-087): the way back out to the courtyard's shortcut (column 10, between the pads at 8 and 12). INTENT: never \"refuse\" here, as to-street (there is always a way out).",
       "use": "enter",
       "to": {
@@ -59,6 +61,7 @@
     },
     {
       "id": "to-forest-road",
+      "label": "Forest",
       "//": "DRAFT (Step 26, D-087): the way back out to the forest road's shortcut (column 15, between the bell (13) and the pad at 16). INTENT: never \"refuse\" here, as to-street (there is always a way out).",
       "use": "enter",
       "to": {
@@ -68,6 +71,7 @@
     },
     {
       "id": "to-quarry-road",
+      "label": "Quarry",
       "//": "DRAFT (Step 26, D-087): the way back out to the quarry road's shortcut (column 18, between the pads at 16 and 20). INTENT: never \"refuse\" here, as to-street (there is always a way out).",
       "use": "enter",
       "to": {

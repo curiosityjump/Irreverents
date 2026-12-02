@@ -247,6 +247,7 @@ document as a decision of theirs.
 - **Why this way:** D-087 says the shortcuts "make roster resetting convenient"; a blind look at the live doors could not tell any of them led to the tavern, nor the four ways out apart. A level's name stays hidden until found everywhere else (D-078, deliberate); the cantina alone gets a data flag that shows it from the first minute. Inside, a short shown word above each arch, as data. `DRAFT:` both; the library leaves how shortcuts are discovered OPEN.
 - **To change it:** remove the flag from `content/levels/cantina.json` (found-first again); remove or reword the doors' shown words in `content/rooms/cantina.json`.
 - **Where:** `handoff-prompts/cantina-shortcuts-told.md`; `docs/plan/step-26.md`, "Briefs".
+- **As built** (the builder, 2026-12-02): the flag is `"named": true`; the words are each door's `"label"`. Also: the sign stands on a post on its own arch (`draw/levels.ts`), and no regular's walk stop is a doorway's column (`content/cantina/cantina.json`). Undo: those fields, or revert the commit.
 
 ### 2026-12-02 · Standing bad guys get walking beats, as placement data; callers, throwers and the toll pair stay put
 - **Decided by:** orchestrator `session_017WiGzEdFgh1Mmt9Mxxy4zx` (Step 24 slice 3, brief `enemies-walk-a-beat.md`)

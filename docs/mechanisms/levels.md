@@ -34,6 +34,14 @@ and how much of it, as a pie, never as a list or a count of places left.
   inside. Empty for where everyone starts (`castle-town`).
 - `look`: the entrance art, a look `level-entry-<look>`: `arch`, `gem-door`,
   `mine`, `portal` (`LEVEL_LOOKS` in the kind file).
+- `named` (optional, Step 26, `DRAFT:`): `true` shows the name on its
+  entrances' sign before anyone has been inside, on a post planted on the
+  arch's top (so it reads as that doorway's when lifted over a
+  neighbour's). Only the cantina has it (D-087: a shortcut is only
+  convenient if you know it is the tavern's); every other level keeps
+  D-078's found-first rule. Its pie, pieces and stars still wait for it to
+  be found; `drawn.levels` then has `discovered: false` with the name set.
+  Take it out for found-first again (decisions-log 2026-12-02).
 - The check refuses a room or entry door that does not exist, an entry
   from inside the level or leading elsewhere, a hidden entry door (an
   entrance is a sign, and nothing may point at a hidden door) and a room in

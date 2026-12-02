@@ -66,7 +66,18 @@ export interface Door {
    * event; a walk door would refuse every tick).
    */
   refuse?: 'chased';
+  /**
+   * Step 26 (additive, optional): a short word shown on a small plate above
+   * an enter doorway, saying where it leads ("Street"). A shown name is
+   * data, never part of an id. Only a drawn, unhidden enter doorway may
+   * carry one, never a digit (t-no-numbers). DRAFT: only the cantina's
+   * doorways have one (brief cantina-shortcuts-told, decisions-log 2026-12-02).
+   */
+  label?: string;
 }
+
+/** DRAFT: the longest label a doorway plate takes (the pixel font is 6 px a letter: 10 letters is 60 px, under four tiles). */
+export const DOOR_LABEL_MAX = 10;
 
 /** A named rectangle of tiles. Nothing reads these yet (D-079: hidden areas count toward the explored percentage). */
 export interface Area {
@@ -197,7 +208,7 @@ const kind: ContentKind = {
     list(read, o, 'doors').forEach((d, i) => {
       const w = `doors[${i}]`;
       if (d['//'] === 'unusable') return;
-      read.only(d, ['id', 'use', 'side', 'to', 'hidden', 'refuse'], w);
+      read.only(d, ['id', 'use', 'side', 'to', 'hidden', 'refuse', 'label'], w);
       if (d.refuse !== undefined && d.refuse !== 'chased') read.fail(`${w}.refuse`, `must be "chased" or left out, but is ${describe(d.refuse)}`);
       else if (d.refuse !== undefined && d.use !== 'enter') read.fail(`${w}.refuse`, 'only an enter doorway may refuse (a walk door would refuse every tick)');
       const id = localId(read, d, w, doorIds, 'door');
@@ -222,7 +233,16 @@ const kind: ContentKind = {
         to: { room: to ? read.string(to, 'room', `${w}.to`) : '', door: to ? read.string(to, 'door', `${w}.to`) : '' },
         hidden: flag(read, d, 'hidden', w),
         ...(d.refuse === 'chased' ? { refuse: 'chased' as const } : {}),
+        ...(typeof d.label === 'string' && d.label !== '' ? { label: d.label } : {}),
       });
+      if (d.label !== undefined) {
+        if (typeof d.label !== 'string' || d.label.trim() === '') read.fail(`${w}.label`, `must be a short word or left out, but is ${describe(d.label)}`);
+        else if (d.label.length > DOOR_LABEL_MAX) read.fail(`${w}.label`, `"${d.label}" is longer than ${DOOR_LABEL_MAX} letters: the plate sits over one doorway`);
+        else if (/[0-9]/.test(d.label)) read.fail(`${w}.label`, `"${d.label}" holds a digit: no digit is drawn in the game picture (t-no-numbers)`);
+        else if (use !== 'enter') read.fail(`${w}.label`, 'only an enter doorway (drawn as an arch) may carry a label; a walk door is a bare gap');
+        // INTENT (with the hidden check below): a hidden connection may not carry a sign or marker, and a label is one.
+        else if (d.hidden === true) read.fail(`${w}.label`, `door "${id}" is hidden: a hidden connection may not carry a label`);
+      }
       // INTENT: "unadvertised" is checked, not trusted. Whatever comes to count as a sign on a door, a hidden one may not have it.
       if (d.hidden === true && use === 'enter') {
         read.fail(`${w}.hidden`, `door "${id}" is hidden but is an enter doorway, which is drawn as an arch: a hidden connection may not carry a sign or marker (make it a walk door, a bare gap, or not hidden)`);

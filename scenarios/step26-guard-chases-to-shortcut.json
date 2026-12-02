@@ -1,0 +1,140 @@
+{
+  "id": "step26-guard-chases-to-shortcut",
+  "gate": null,
+  "proves": "Step 26 (D-088, brief cantina-shortcuts-told): a real chase, nothing seeded, locks the courtyard's shortcut. step12-guard-follows-into-camp's run: in the castle street a hero takes goods, the call completes and the street's guard comes and hits them; the hero walks slowly east in his sight out to the courtyard, the guard follows through the door, and the hero stops at the cantina's shortcut and pushes up: the sim itself has the hero on the world's chased list (cantina-chase, from the guard's c.respond), so the doorway refuses them (door-refused, why chased: the sign) and they stay in the courtyard. Control (watched to fail): chaseCrossCap 0 in content/tuning.json, the guard stays in the street, nobody is chasing the hero in the courtyard, and the doorway takes them into the cantina.",
+  "room": "castle-street",
+  "placements": true,
+  "placedRooms": [
+    "cantina"
+  ],
+  "players": [
+    {
+      "id": "a",
+      "character": "hero",
+      "spawn": 0
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 60,
+      "to": 140,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 1450,
+      "to": 1475,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 1500,
+      "to": 1505,
+      "hold": [
+        "interact"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 2800,
+      "to": 4020,
+      "x": 0.42
+    },
+    {
+      "player": "a",
+      "from": 4030,
+      "to": 4035,
+      "y": -1
+    }
+  ],
+  "ticks": 4100,
+  "expect": [
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:a",
+        "fromDoor": "to-courtyard",
+        "toRoom": "courtyard"
+      },
+      "between": [
+        3543,
+        3543
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "street-guard",
+        "fromRoom": "castle-street",
+        "fromDoor": "to-courtyard",
+        "toRoom": "courtyard"
+      },
+      "between": [
+        3544,
+        3738
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "chased",
+      "between": [
+        4030,
+        4030
+      ],
+      "players": [
+        "a"
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "door-refused",
+      "where": {
+        "entity": "p:a",
+        "player": "a",
+        "room": "courtyard",
+        "door": "to-cantina",
+        "why": "chased"
+      },
+      "between": [
+        4030,
+        4035
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:a",
+        "toRoom": "cantina"
+      },
+      "between": [
+        0,
+        4100
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "in-room",
+      "player": "a",
+      "at": 4100,
+      "room": "courtyard"
+    }
+  ]
+}

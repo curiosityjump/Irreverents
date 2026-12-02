@@ -1,0 +1,53 @@
+{
+  "//": "Step 26: a label on a walk door (a bare gap carries no sign); only an enter doorway may carry one.",
+  "expect": [
+    "content/rooms/control-a.json",
+    "label",
+    "enter doorway"
+  ],
+  "rooms": {
+    "control-a": {
+      "id": "control-a",
+      "name": "Control",
+      "tile": 16,
+      "legend": {
+        "#": "solid",
+        "=": "oneway",
+        ".": "empty",
+        "1": "spawn",
+        "d": {
+          "door": "down"
+        },
+        "u": {
+          "door": "up"
+        }
+      },
+      "rows": [
+        "##########",
+        "#........#",
+        "#.1....u.#",
+        "####d#####"
+      ],
+      "doors": [
+        {
+          "id": "down",
+          "use": "walk",
+          "side": "south",
+          "label": "Below",
+          "to": {
+            "room": "control-a",
+            "door": "up"
+          }
+        },
+        {
+          "id": "up",
+          "use": "enter",
+          "to": {
+            "room": "control-a",
+            "door": "down"
+          }
+        }
+      ]
+    }
+  }
+}

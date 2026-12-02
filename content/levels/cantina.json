@@ -1,8 +1,9 @@
 {
-  "//": "DRAFT: Step 14 slice A. Step 11's cantina, behind the street's doorway at column 20; the glowing open arch from P05. DRAFT (Step 26, D-087): the shortcut doorways into it between the levels are entries too, so each wears the street's arch and, once the cantina is found, its name.",
+  "//": "DRAFT: Step 14 slice A. Step 11's cantina, behind the street's doorway at column 20; the glowing open arch from P05. DRAFT (Step 26, D-087): the shortcut doorways into it between the levels are entries too, so each wears the street's arch and, once the cantina is found, its name. DRAFT (Step 26, brief cantina-shortcuts-told, decisions-log 2026-12-02): \"named\" shows that name from the first minute, found or not, on a post planted on each arch; take it out for found-first again.",
   "id": "cantina",
   "name": "Cantina",
   "rooms": ["cantina"],
   "entries": [{ "room": "castle-street", "door": "to-cantina" }, { "room": "courtyard", "door": "to-cantina" }, { "room": "forest-road", "door": "to-cantina" }, { "room": "quarry-road", "door": "to-cantina" }],
-  "look": "arch"
+  "look": "arch",
+  "named": true
 }
