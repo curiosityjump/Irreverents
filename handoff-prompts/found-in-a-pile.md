@@ -10,6 +10,8 @@ Mechanism, read before touching: `docs/mechanisms/rendering-actors.md`
 scenarios): not your files. Stop at about 280k tokens, at a clean point,
 and say what is left.
 
+**Landed so far** (builder `session_017WiGzGFt7fZqy4mhWnyPqy`, live at f870496, 2026-12-02): item 1 at e8fc69d (the lift, rim and tail) and f870496 (a lifted mark stops below the plate and bars; a red the full e2e found); item 2 at 14a0e01 (`placeForCheck`, rows FRMC/FRMD, `level4-trike-*` shots). Item 3 not shot (reading and fix in the notes); item 4 not attempted. Notes: `docs/plan/step-4.md`, "Found in a pile: builder notes".
+
 ## The task, and what it moves
 
 It moves no row of the measure table. It is for the owner's confirmed
