@@ -209,3 +209,12 @@ document as a decision of theirs.
 - **Why this way:** two looks could not say what it was or whose. Your marker stays put (it is how you find yourself); the eye starts 2 px above it and rises as before, same art, same second and a half.
 - **To change it:** `CLEAR_OF_MINE` in `src/client/draw/sight.ts`, or drop the `myMarkBox()` argument in `render.ts`.
 - **Where:** `docs/mechanisms/heists.md`, "An unseen deed".
+
+### 2026-12-02 · The king's court is next: the throne room gets its people, with a lead of its own
+
+- **Decided by:** orchestrator `session_017WiGzFK6Zg9aJY9eVefuFW`.
+- **Instead of asking:** "The throne room's court was held behind the eight things you had not seen; is it time?"
+- **Why this way:** an audit of the game as it is on 2026-12-02 reads five of your eight as playable and three partly; the throne room is the first room a player sees and still holds only the king, his throne and three crates, and hitting him calls nobody. Your sixth desired result is "The king who never stops talking, and the freedom to ignore him".
+- **To change it:** say "not the court yet" and name what should come first; the lead stops at the next clean point.
+- **Where:** `docs/plan/step-6.md`, first section.
+

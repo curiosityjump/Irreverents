@@ -2,6 +2,10 @@
 
 **Reference.** Plan step; its status line is in docs/plan.md.
 
+## 2026-12-02 09:35 UTC: slice B (the court) is released to a fresh lead
+
+Orchestrator `session_017WiGzFK6Zg9aJY9eVefuFW`. The hold below was "behind the eight first playables". An audit of `main` at 6a5202f against the owner's eight (a subagent, from the repository only, nothing run; `docs/vision-gaps.md` once its status column is refreshed) reads: five a player can do today (heists and stealth, hidden places, escalating chases, stealing, risk), three partly (puzzles, characters to unlock, vehicle hijacking). The same audit ranks the throne room first of the gaps left (row 13): it still places only the king, the throne and three crates, and the king has no response logic, so hitting him calls nobody; row 1's "nobody bad in the throne room" waits on it too. So the hold is lifted, `DRAFT:` (`docs/decisions-log.md`, 2026-12-02): a fresh lead claims this step and writes slice B from what Steps 3 and 4 have landed since (the window, `breakable` with `"look": "window"`; the town's people, tiers and dispatch; `docs/mechanisms/npc-response.md`). What has changed on `main` since the handoff notes below were written is large: re-measure before leaning on any line of them. Workers: one at a time (`docs/current-directive.md`, "Sessions"); one other builder is running (`cantina-shortcuts.md`, Step 26).
+
 ## 2026-11-23 19:40 UTC, the owner's verdict after playing: nothing here is briefed
 
 **Owner, 2026-11-23 ~18:30 UTC, to Vision Partner, first-hand, after playing
