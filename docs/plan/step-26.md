@@ -140,7 +140,18 @@ Builder of `cantina-shortcuts`, 2026-12-02.
   hero is moved to the cantina, no refusal; `src/sim/systems/menu-back.ts`
   has no chase test. Unchanged (it is in `docs/deliberate-designs.md`);
   flagged to the orchestrator: D-088 says "ALL CANTINA ENTRANCES".
-- **The shots** (`docs/plan/step-26-shots/`, written at the last push).
+- **Push 3: the shots kept** (`docs/plan/step-26-shots/`, from the full
+  `npm run e2e` at 2b4cd0f, exit 0, 217 ok, none red; the e2e facts
+  themselves landed with push 1). `courtyard-shortcut-844x390`: the hero a
+  step west of the shortcut, its arch between the quarry's mine mouth and
+  the camp's gate art, empty rings over every entrance (this page's world
+  had not found the cantina yet). `courtyard-shortcut-390x664`: the same
+  doorway upright, the "Cantina" sign with a full pie over it (found by
+  then), the two heroes standing at it. `cantina-doorways-844x390`: the
+  stage with all four doorways in a row (3, 10, 15, 18) between the bar,
+  the stools and the kegs. `cantina-doorways-390x664`: three of them fit
+  upright (3, 10, 15), the hero by the bar.
+- **The shots, as first looked at** (local runs before push 1).
   Courtyard, sideways: the cantina's arch stands between the quarry's
   mine mouth and the camp's gate art, a tile clear of each, the hero just
   west of it; crowded but its own arch. Before the cantina is found its
