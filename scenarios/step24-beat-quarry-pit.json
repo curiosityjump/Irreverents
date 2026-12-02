@@ -1,0 +1,612 @@
+{
+ "id": "step24-beat-quarry-pit",
+ "proves": "Step 24 slice 3 (DRAFT, handoff-prompts/enemies-walk-a-beat.md): in the pit the fighter walks his beat as placement data, two full loops: he reaches both ends (columns 13 and 16) twice and stays on the pit's floor on every sampled tick, and nobody ever stands in the shadow (column 12), the cave door (0), the steps up to the ridge (30-31) or the cellar door (39). The heavy keeps his post (a beat west to the cave door met the hero coming out of the cave, step13-hauler-cave-put-back)",
+ "room": "quarry-pit",
+ "placements": true,
+ "players": [
+  {
+   "id": "a",
+   "character": "grappler",
+   "room": "quarry-road",
+   "spawn": 0
+  }
+ ],
+ "inputs": [],
+ "ticks": 759,
+ "expect": [
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 242,
+   "x": [
+    213,
+    219
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 755,
+   "x": [
+    213,
+    219
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 1,
+   "x": [
+    261,
+    267
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 453,
+   "x": [
+    261,
+    267
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 1,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 20,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 40,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 60,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 80,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 100,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 120,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 140,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 160,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 180,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 200,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 220,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 240,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 260,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 280,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 300,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 320,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 340,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 360,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 380,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 400,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 420,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 440,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 460,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 480,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 500,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 520,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 540,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 560,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 580,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 600,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 620,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 640,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 660,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 680,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 700,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 720,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "pit-fighter",
+   "at": 740,
+   "x": [
+    16,
+    624
+   ],
+   "y": [
+    303.5,
+    304.5
+   ]
+  },
+  {
+   "fact": "people",
+   "room": "quarry-pit",
+   "between": [
+    0,
+    759
+   ],
+   "x": [
+    0,
+    16
+   ],
+   "count": [
+    0,
+    0
+   ]
+  },
+  {
+   "fact": "people",
+   "room": "quarry-pit",
+   "between": [
+    0,
+    759
+   ],
+   "x": [
+    192,
+    208
+   ],
+   "count": [
+    0,
+    0
+   ]
+  },
+  {
+   "fact": "people",
+   "room": "quarry-pit",
+   "between": [
+    0,
+    759
+   ],
+   "x": [
+    480,
+    512
+   ],
+   "count": [
+    0,
+    0
+   ]
+  },
+  {
+   "fact": "people",
+   "room": "quarry-pit",
+   "between": [
+    0,
+    759
+   ],
+   "x": [
+    624,
+    640
+   ],
+   "count": [
+    0,
+    0
+   ]
+  }
+ ]
+}

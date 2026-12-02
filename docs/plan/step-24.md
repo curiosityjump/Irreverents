@@ -649,3 +649,20 @@ By a subagent reading all 15 shots in `docs/plan/step-24-shots/1b/` at phone siz
   14 west to 10 on his plank, the low fighter 5 east to 9. Four recorded
   runs re-recorded by their own `stage-bot.ts` commands: the brawler's,
   grappler's and infiltrator's fights and the grappler's sneak.
+- **Pit (push 4).** The fighter walks 16 west to 13 and back (the shadow
+  is at 12; east of 16 is the quiet way's). The heavy keeps his post: a
+  beat from 10 west to 5 met the hero walking out of the cave in
+  `step13-hauler-cave-put-back` and `-freed`, whose restart window would
+  have had to move; not worth it once the pit fighter made twelve.
+- **Not tried: forest-trail, courtyard, outpost (`camp-fighter-2`).**
+  The stopping line (12 walk) was met with the quarry's four rooms, and
+  each quarry room cost a full check and e2e plus re-recorded stage runs;
+  the brief's token stop (about 280k) left no room for three more.
+  Next: the forest trail is a stage too (`step15-*` clears, recorded by
+  `scripts/stage-quiet-forest.ts`), so expect the same re-recording;
+  `camp-fighter-2` is timed by `scripts/e2e/rescue.ts` (it waits up to
+  two rounds of his routine for him to come in reach).
+- **Tools:** the `step24-beat-*` scenarios were written by a small
+  generator (simulate, find each end's arrival ticks, sample row and span
+  every 20 ticks, a doorway `people` fact); it is not committed. Its facts
+  are what to copy for the next room.

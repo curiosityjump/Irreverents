@@ -1,5 +1,5 @@
 {
-  "//": "DRAFT (Step 16 slice 2): a heavy (column 10) and a fighter (column 26) on the pit's floor, clear of where a fall from the ridge lands (columns 20-21). Columns are first guesses; ids are permanent. DRAFT (Step 22 push 5, docs/decisions-log.md 'The quarry has a quiet way'): the fighter moved from column 26 to 16, facing the heavy: both stand west of where a fall from the chasm lands (20-21), so the pit's east half, from the landing to the cellar door, is the quiet way's.",
+  "//": "DRAFT (Step 16 slice 2): a heavy (column 10) and a fighter (column 26) on the pit's floor, clear of where a fall from the ridge lands (columns 20-21). Columns are first guesses; ids are permanent. DRAFT (Step 22 push 5, docs/decisions-log.md 'The quarry has a quiet way'): the fighter moved from column 26 to 16, facing the heavy: both stand west of where a fall from the chasm lands (20-21), so the pit's east half, from the landing to the cellar door, is the quiet way's. DRAFT (Step 24 slice 3, handoff-prompts/enemies-walk-a-beat.md; docs/decisions-log.md 2026-12-02 'Standing bad guys get walking beats'): the fighter walks a beat from 16 west to 13 and back, short of the shadow at 12 and never east of 16, the quiet way's half (scenario step24-beat-quarry-pit). The heavy keeps his post: a beat from 10 west towards the cave door met a hero coming out of the cave (step13-hauler-cave-put-back) and was not worth re-timing that scenario.",
   "id": "quarry-pit",
   "room": "quarry-pit",
   "place": [
@@ -33,7 +33,22 @@
           "face": "left"
         },
         {
-          "wait": 5
+          "wait": 3
+        },
+        {
+          "walk-to": 13
+        },
+        {
+          "wait": 2.5
+        },
+        {
+          "walk-to": 16
+        },
+        {
+          "face": "left"
+        },
+        {
+          "wait": 1
         }
       ]
     }
