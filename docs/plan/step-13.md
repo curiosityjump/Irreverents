@@ -89,7 +89,7 @@ the camp's three files.
 
 ## Briefs
 
-- `handoff-prompts/camp-cage-twin.md` (written 2026-12-01 by orchestrator `session_017WiGzFK6Zg9aJY9eVefuFW`): who knocks the hero off the camp's cage, the camp's twin of the banner and open-cage facts with `rescue-*` re-shot by a script, the hauler's way out at level 3. **Held, no builder yet:** it goes out when the builder on `alarm-read-on-a-phone.md` stops. It replaces the "Follow-up" of `recruit-shown-right.md`.
+- `handoff-prompts/camp-cage-twin.md` (written 2026-12-01 by orchestrator `session_017WiGzFK6Zg9aJY9eVefuFW`): who knocks the hero off the camp's cage, the camp's twin of the banner and open-cage facts with `rescue-*` re-shot by a script, the hauler's way out at level 3. Builder `session_017WiGzK2Q5z1nnr4fJJyDaJ`, spawned 2026-12-02 00:03 UTC at 472a6db (budget 280k), with the trike driver's self-strike added as item 4. It replaces the "Follow-up" of `recruit-shown-right.md`.
 
 - `handoff-prompts/recruit-shown-right.md` (written 2026-11-25 by orchestrator `session_017WiGzGgiMLCwNj9zptZqBz`): her HUD face, shown names without the stand-in word, an open cage never drawn over a living body, a fact for each. Builder `session_017WiGzGffLu42yKrbPuQphJ`, 13:27-15:25 UTC, archived: 7417324, cf388da, bdbced4. Reviewed by the orchestrator by a full re-run in a clean worktree at cf388da (build, check, gates 6 of 6 green; e2e 187 ok, 0 red; `hidden-recruit-banner`, `-face`, `-open-cage` among them); diff not read. One blind look by a subagent at 7417324 (the `hidden-*` shots clean; `rescue-swapped-844x390.png` is the old shot). The brief is kept for its "Follow-up" (the camp's twin fact and shots), unfinished, for whoever next works in the camp.
 
