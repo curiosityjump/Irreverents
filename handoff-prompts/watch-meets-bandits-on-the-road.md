@@ -70,8 +70,8 @@ he had not seen, and it puts enemies in a room that has none.
    state: the hero takes the shop's goods, is chased through the
    courtyard into the forest's doorway, the guard follows, the hero
    hides or runs on, and the guard and the bandits trade blows (two or
-   more each way), no call made by the fight (D-063), the hero away to
-   the trail or the tavern... not the tavern while chased (D-088).
+   more each way), no call made by the fight (D-063), the hero away up
+   the trail (the tavern's door refuses a chased hero, D-088).
    Finding first if it does not happen: which condition stops it.
 3. **On a phone.** The same by touch as an e2e fact, `clash-forest-road`,
    with kept shots at 844x390 and 390x664 on a landed blow between a
