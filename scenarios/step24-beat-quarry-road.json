@@ -1,0 +1,756 @@
+{
+ "id": "step24-beat-quarry-road",
+ "proves": "Step 24 slice 3 (DRAFT, handoff-prompts/enemies-walk-a-beat.md): on the road the heavy walks his beat as placement data, two full loops: he reaches both ends (columns 58 and 62) twice and stays on his own floor (feet on the row he was placed on, at least a tile inside its drops at 47 and 64) on every sampled tick",
+ "room": "quarry-road",
+ "placements": true,
+ "players": [
+  {
+   "id": "a",
+   "character": "grappler",
+   "room": "quarry-ridge",
+   "spawn": 0
+  }
+ ],
+ "inputs": [],
+ "ticks": 1077,
+ "expect": [
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 1,
+   "x": [
+    933,
+    939
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 634,
+   "x": [
+    933,
+    939
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 347,
+   "x": [
+    997,
+    1003
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 1073,
+   "x": [
+    997,
+    1003
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 1,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 20,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 40,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 60,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 80,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 100,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 120,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 140,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 160,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 180,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 200,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 220,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 240,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 260,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 280,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 300,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 320,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 340,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 360,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 380,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 400,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 420,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 440,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 460,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 480,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 500,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 520,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 540,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 560,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 580,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 600,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 620,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 640,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 660,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 680,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 700,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 720,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 740,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 760,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 780,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 800,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 820,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 840,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 860,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 880,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 900,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 920,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 940,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 960,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 980,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 1000,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 1020,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 1040,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  },
+  {
+   "fact": "position",
+   "entity": "road-heavy",
+   "at": 1060,
+   "x": [
+    784,
+    1008
+   ],
+   "y": [
+    175.5,
+    176.5
+   ]
+  }
+ ]
+}

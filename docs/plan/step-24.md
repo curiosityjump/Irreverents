@@ -636,3 +636,11 @@ By a subagent reading all 15 shots in `docs/plan/step-24-shots/1b/` at phone siz
   incidental slams; it still does. A beaten-and-recovered case was not
   run per room: every step is an absolute column inside the span, so a
   guard resuming mid-loop after walking home stays on his beat.
+- **Road (push 2).** The heavy walks 58-62 and back, looking west up
+  the road between; never west of 58, because the quiet way waits on the
+  scaffold at column 51 (a first try to 55 saw it there). The unseen clear
+  was re-recorded with `scripts/stage-quiet.ts` (its wait at column 51
+  searched again; it now clears at 27.2 s, was 32.4 s, and is the
+  fastest scripted clear, under the 28.9 s `docs/mechanisms/stages.md`
+  quotes as the star times' source: the star times were not moved), and
+  the flyer's fight run with its own command.

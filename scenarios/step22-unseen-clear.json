@@ -104,179 +104,173 @@
   {
    "player": "a",
    "from": 313,
-   "to": 408,
+   "to": 1205,
    "x": 1
   },
   {
    "player": "a",
-   "from": 720,
-   "to": 1518,
-   "x": 1
-  },
-  {
-   "player": "a",
-   "from": 761,
-   "to": 778,
+   "from": 449,
+   "to": 466,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 804,
-   "to": 821,
+   "from": 492,
+   "to": 509,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 888,
-   "to": 905,
+   "from": 575,
+   "to": 592,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1048,
-   "to": 1065,
+   "from": 735,
+   "to": 752,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1116,
-   "to": 1133,
+   "from": 803,
+   "to": 820,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1515,
-   "to": 1532,
+   "from": 1202,
+   "to": 1219,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1520,
-   "to": 1530,
+   "from": 1207,
+   "to": 1217,
    "x": -1
   },
   {
    "player": "a",
-   "from": 1532,
-   "to": 1541,
+   "from": 1219,
+   "to": 1228,
    "x": 1
   },
   {
    "player": "a",
-   "from": 1544,
-   "to": 1550,
+   "from": 1231,
+   "to": 1237,
    "x": -1
   },
   {
    "player": "a",
-   "from": 1551,
-   "to": 1568,
+   "from": 1238,
+   "to": 1255,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1569,
-   "to": 1576,
+   "from": 1256,
+   "to": 1263,
    "x": -1
   },
   {
    "player": "a",
-   "from": 1576,
-   "to": 1597,
+   "from": 1263,
+   "to": 1284,
    "x": 1
   },
   {
    "player": "a",
-   "from": 1576,
-   "to": 1593,
+   "from": 1263,
+   "to": 1280,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1599,
-   "to": 1601,
+   "from": 1286,
+   "to": 1288,
    "x": -1
   },
   {
    "player": "a",
-   "from": 1601,
-   "to": 1622,
+   "from": 1288,
+   "to": 1309,
    "x": 1
   },
   {
    "player": "a",
-   "from": 1601,
-   "to": 1618,
+   "from": 1288,
+   "to": 1305,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1624,
-   "to": 1633,
+   "from": 1311,
+   "to": 1320,
    "x": -1
   },
   {
    "player": "a",
-   "from": 1634,
-   "to": 1655,
+   "from": 1321,
+   "to": 1342,
    "x": 1
   },
   {
    "player": "a",
-   "from": 1634,
-   "to": 1651,
+   "from": 1321,
+   "to": 1338,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1657,
-   "to": 1667,
+   "from": 1344,
+   "to": 1354,
    "x": -1
   },
   {
    "player": "a",
-   "from": 1669,
-   "to": 1944,
+   "from": 1356,
+   "to": 1631,
    "x": 1
   },
   {
    "player": "a",
-   "from": 1753,
-   "to": 1770,
+   "from": 1440,
+   "to": 1457,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1903,
-   "to": 1920,
+   "from": 1590,
+   "to": 1607,
    "hold": [
     "jump"
    ]
   }
  ],
- "ticks": 2004,
+ "ticks": 1691,
  "expect": [
   {
    "fact": "event-where",
@@ -290,7 +284,7 @@
    },
    "between": [
     1,
-    2004
+    1691
    ],
    "count": [
     1,
@@ -303,7 +297,7 @@
    "where": {},
    "between": [
     0,
-    2004
+    1691
    ],
    "count": [
     0,
@@ -318,7 +312,7 @@
    },
    "between": [
     0,
-    2004
+    1691
    ],
    "count": [
     0,
@@ -331,7 +325,7 @@
    "where": {},
    "between": [
     0,
-    2004
+    1691
    ],
    "count": [
     0,
@@ -344,7 +338,7 @@
    "where": {},
    "between": [
     0,
-    2004
+    1691
    ],
    "count": [
     0,
@@ -352,5 +346,5 @@
    ]
   }
  ],
- "//": "DRAFT (Step 22 push 5): the inputs were recorded by `node scripts/stage-quiet.ts scripts/stage-routes/quiet-infiltrator.json` (segments of walking, hopping and steering, each preceded where needed by the shortest wait after which nobody sees the hero: none by the road's door, where its lookout was already looking east; 5.2 s at column 51 on the scaffold for the road heavy to turn, searched tick by tick; QSWEEP=8 prints the whole window). Re-record with the same command when the quarry changes; the claims are what must hold."
+ "//": "DRAFT (Step 22 push 5): the inputs were recorded by `node scripts/stage-quiet.ts scripts/stage-routes/quiet-infiltrator.json` (segments of walking, hopping and steering, each preceded where needed by the shortest wait after which nobody sees the hero: none by the road's door, where its lookout was already looking east; 5.2 s at column 51 on the scaffold for the road heavy to turn, searched tick by tick; QSWEEP=8 prints the whole window). Re-recorded with the same command by Step 24 slice 3 when the road heavy got his beat (he now walks east of column 58 and back, so the wait at column 51 was searched again; the clear is at tick 1630, 27.2 s, was 1943). Re-record with the same command when the quarry changes; the claims are what must hold."
 }

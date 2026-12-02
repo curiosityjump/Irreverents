@@ -125,16 +125,16 @@
   },
   {
    "player": "a",
-   "from": 605,
-   "to": 609,
+   "from": 623,
+   "to": 627,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 629,
-   "to": 633,
+   "from": 647,
+   "to": 651,
    "hold": [
     "attack"
    ]
@@ -213,16 +213,16 @@
   },
   {
    "player": "a",
-   "from": 1693,
-   "to": 1697,
+   "from": 1723,
+   "to": 1727,
    "hold": [
     "attack"
    ]
   },
   {
    "player": "a",
-   "from": 1717,
-   "to": 1721,
+   "from": 1747,
+   "to": 1751,
    "hold": [
     "attack"
    ]
@@ -591,5 +591,5 @@
    ]
   }
  ],
- "//": "DRAFT (Step 22 3b): the inputs were recorded by `FIGHT_ON_THE_MOVE=1 node scripts/stage-bot.ts flyer fights` (a simple scripted player deciding each tick from the world: walk east, jump at a wall, a hole or a deep drop, walk off a step or a one-way ledge, climb the tower by jumping under its floors, punch a bad guy in front). Re-record with the same command when the quarry changes; the claims are what must hold. 'Sneaks' means no punch and no alarm: nobody of the stage stays unaware (unseen is false in every run: the main way passes the toll-keeper and the road's fighters in their view). Control (watched to fail, all ten): content/stages/iron-quarry.json's end box moved up out of reach (rows 1-2), and no stage-cleared (docs/plan/step-22.md)."
+ "//": "DRAFT (Step 22 3b): the inputs were recorded by `FIGHT_ON_THE_MOVE=1 node scripts/stage-bot.ts flyer fights` (re-recorded by Step 24 slice 3 when the road heavy got his beat) (a simple scripted player deciding each tick from the world: walk east, jump at a wall, a hole or a deep drop, walk off a step or a one-way ledge, climb the tower by jumping under its floors, punch a bad guy in front). Re-record with the same command when the quarry changes; the claims are what must hold. 'Sneaks' means no punch and no alarm: nobody of the stage stays unaware (unseen is false in every run: the main way passes the toll-keeper and the road's fighters in their view). Control (watched to fail, all ten): content/stages/iron-quarry.json's end box moved up out of reach (rows 1-2), and no stage-cleared (docs/plan/step-22.md)."
 }

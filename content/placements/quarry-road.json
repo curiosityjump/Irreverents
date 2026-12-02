@@ -1,5 +1,5 @@
 {
-  "//": "DRAFT (Step 16 slices 1-2): loose rocks on the road to pick up and throw, clear of the doorway (columns 2-4) and the spawn (column 6); and the bad guys' toll post on the flat at columns 40-46: a counter (column 42) kept by a toll keeper who cannot swing (column 43, facing west, towards whoever comes up the road), with a second fighter (column 40, facing east) watching the counter. Paying the toll is the one deed that troubles a bad guy (content/rules/quarry.json). A heavy (column 58) further up. DRAFT (Step 22 push 5): the heavy now looks up the road for 2 s after every 5 s looking down it, the window in which a hero on the scaffold over him gets past unseen (docs/decisions-log.md 'The quarry has a quiet way'). Every column is a first guess; the ids are permanent. DRAFT (Step 22 push 5 part 2, docs/decisions-log.md 'The road and the ridge have callers'): the road's caller, a lookout on the first ledge (column 18, looking east 3 s then west 4 s) with its horn post beside it (column 19): the first screen shows a bad guy and a signal post, and from the doorway he is too far to see you. Wait by the door while he looks west, then climb onto the high walk over him while he looks east.",
+  "//": "DRAFT (Step 16 slices 1-2): loose rocks on the road to pick up and throw, clear of the doorway (columns 2-4) and the spawn (column 6); and the bad guys' toll post on the flat at columns 40-46: a counter (column 42) kept by a toll keeper who cannot swing (column 43, facing west, towards whoever comes up the road), with a second fighter (column 40, facing east) watching the counter. Paying the toll is the one deed that troubles a bad guy (content/rules/quarry.json). A heavy (column 58) further up. DRAFT (Step 22 push 5): the heavy now looks up the road for 2 s after every 5 s looking down it, the window in which a hero on the scaffold over him gets past unseen (docs/decisions-log.md 'The quarry has a quiet way'). Every column is a first guess; the ids are permanent. DRAFT (Step 22 push 5 part 2, docs/decisions-log.md 'The road and the ridge have callers'): the road's caller, a lookout on the first ledge (column 18, looking east 3 s then west 4 s) with its horn post beside it (column 19): the first screen shows a bad guy and a signal post, and from the doorway he is too far to see you. Wait by the door while he looks west, then climb onto the high walk over him while he looks east. DRAFT (Step 24 slice 3, handoff-prompts/enemies-walk-a-beat.md; docs/decisions-log.md 2026-12-02 'Standing bad guys get walking beats'): the road heavy walks a beat from column 58 east to 62 and back, looking up the road (west) between; never west of 58, where the quiet way waits on the scaffold at column 51 (scenario step24-beat-quarry-road). The toll pair and the lookout keep their posts.",
   "id": "quarry-road",
   "room": "quarry-road",
   "place": [
@@ -66,13 +66,28 @@
           "face": "left"
         },
         {
-          "wait": 5
+          "wait": 4
+        },
+        {
+          "walk-to": 62
+        },
+        {
+          "wait": 2
+        },
+        {
+          "face": "left"
+        },
+        {
+          "wait": 1
+        },
+        {
+          "walk-to": 58
         },
         {
           "face": "right"
         },
         {
-          "wait": 2
+          "wait": 1.5
         }
       ]
     },
