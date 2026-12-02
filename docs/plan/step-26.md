@@ -264,3 +264,8 @@ Builder of `cantina-shortcuts`, 2026-12-02.
 - Not mine, untouched: the empty rings, the triangles, the gutter. The
   found forest sign upright (wide, cut by the edge) is the levels' sign as
   it was.
+- **Verified:** build, check (exit 0), full `E2E_SHOTS=1 npm run e2e`:
+  216 ok, 1 red, `outpost-break` (the camp's horn post drawn working and
+  sounding, never broken), the intermittent in `docs/plan/step-5.md`'s
+  table ("Not reproduced"); this push draws only signs and the cantina's
+  e2e. Re-run alone three times: 3 of 3 ok. Shots kept from that full run.
