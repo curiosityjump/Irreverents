@@ -1,0 +1,13 @@
+{
+  "//": "DRAFT (Step 6, slice B, the court): the king's champion, a guard of the court in the town's armour (body content/characters/armoured-guard.json); the same fixed moods as the armoured guard (D-055: scripted, never AI). His own sight is a little longer than everyone's (144 px, 9 tiles, against 112) so that from his post on the low east balcony (content/placements/throne-room.json) he sees a hero who hits or lifts the king on the dais. The barks are placeholders (D-057).",
+  "id": "champion",
+  "role": "guard",
+  "side": "good",
+  "moods": { "1": "routine", "2": "plead", "3": "charge" },
+  "sight": { "range": 144, "height": 40 },
+  "barks": {
+    "distress": "The king?!",
+    "rage": "FOR THE CROWN!!",
+    "reassured": "As you were."
+  }
+}

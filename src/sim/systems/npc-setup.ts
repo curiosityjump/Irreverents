@@ -1,6 +1,7 @@
 import { addEntity, findEntity } from '../world.ts';
 import type { System } from '../types.ts';
 import { THING_KIND } from '../npc/state.ts';
+import { weaponWorld } from '../weapons.ts';
 
 /**
  * Makes a placed body a person, and puts a room's bodiless things in the
@@ -25,6 +26,12 @@ const system: System = {
       const things = placed.things ?? [];
       const room = content.rooms[roomId];
       if (things.length === 0 || !room) continue;
+      // INTENT (Step 6 slice B, 2026-12-02): things are the server's and a scenario's, never a page's own
+      // world, which holds only its character (src/net/client.ts). Told apart as the weapon rules tell it
+      // (weaponWorld, src/sim/weapons.ts): before this, the throne room (the start room) getting things put
+      // them in every page's world at its first step, and that world then looked like the server's and
+      // grew the weapons and every other room's things (scripts/checks/step11-cantina.ts).
+      if (!weaponWorld(world)) continue;
       if (!world.entities.some((e) => e.room === roomId && e.kind !== THING_KIND)) continue;
       for (const t of things) {
         if (findEntity(world, t.id)) continue;

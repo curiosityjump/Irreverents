@@ -1,0 +1,100 @@
+{
+  "id": "step6-court-pills-unseen",
+  "proves": "Step 6 slice B, the court: the control of step6-court-pills-seen. The same hero takes the advisor's pills from the same place while the advisor glances east, away from them (his routine, content/placements/throne-room.json): the take happens, nobody witnesses it, nobody's mood changes and the throne room's alert stays 0 (doc 03: a theft unnoticed has no consequence yet). Watched to fail: the take moved into the time he faces them (tick 160) changes the advisor's mood.",
+  "room": "throne-room",
+  "placements": true,
+  "players": [
+    {
+      "id": "a",
+      "character": "hero",
+      "spawn": 0
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 10,
+      "to": 60,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 40,
+      "to": 55,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 100,
+      "to": 115,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 100,
+      "to": 118,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 130,
+      "to": 140,
+      "x": -1
+    },
+    {
+      "player": "a",
+      "from": 340,
+      "to": 345,
+      "hold": [
+        "interact"
+      ]
+    }
+  ],
+  "ticks": 1200,
+  "expect": [
+    {
+      "fact": "event-where",
+      "event": "deed",
+      "where": {
+        "deed": "take",
+        "by": "p:a",
+        "thing": "advisor-pills",
+        "witnesses": []
+      },
+      "between": [
+        340,
+        345
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "mood-changed",
+      "where": {},
+      "between": [
+        0,
+        1200
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "fact": "alert",
+      "area": "throne-room",
+      "between": [
+        0,
+        1200
+      ],
+      "is": 0
+    }
+  ]
+}

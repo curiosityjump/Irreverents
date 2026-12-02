@@ -62,7 +62,7 @@ in a `World` field or a module variable.
 
 | Order | System | Does |
 |---|---|---|
-| 10 | `npc-setup` | Gives `c.npc` to any entity whose placement entry names an `npc`; adds a room's `things` as entities once anybody is in that room. |
+| 10 | `npc-setup` | Gives `c.npc` to any entity whose placement entry names an `npc`; adds a room's `things` as entities once anybody is in that room, in the server's or a scenario's world only, never a page's own (`weaponWorld`; `INTENT:` at the site: the start room's things once made a page's world look like the server's). |
 | 50 | `npc-act` | Runs the behaviour the person's kind names for their mood and writes `c.input`. A routine's `do` step emits `did`. |
 | 55 | `npc-call` | An upset good person pleads, walks to a bell and rings it; overlays the input `npc-act` wrote. A completed call is the only thing that raises the alert. |
 | 56 | `alert-respond` | Guards answer a completed call: go to the reported place, search, chase a hero they see, go back at alert 0. Overlays input too. |
@@ -580,9 +580,10 @@ a plain guard of another room's earlier row who followed a hero in counts
 against this room's cap, so he may be stood down for this room's row too
 (he walks out by a door of the room he is in; measured: without it the
 courtyard's level-5 row waited about 15 s behind the street's followers).
-Who reports in the throne room when you hit
-the king: nobody of the room (the king has no NPC kind); only the watch,
-once it has followed you in. Checks: `step4-tier-town-throne-room` (0 to 4, the street at 3),
+Who reports in the throne room: its court (Step 6 slice B, 2026-12-02:
+the king, the champion and the advisor are people; the advisor and the
+champion ring its gong, "Where the people are" below), and the watch once
+it has followed you in. Checks: `step4-tier-town-throne-room` (0 to 4, the street at 3),
 `-courtyard` (0 to 5, the street at 4, a follower relieved, the timer row),
 `-hall-gallery` (0 to 3 with the street at 2, then 4 and 5 by whistles
 there); each: a follower's whistle there names that room, it goes to one
@@ -676,6 +677,15 @@ row is counted in the 1.5 s from its banner). The `people` fact counts people in
   columns 31 and 34, Step 14 slice B) lie between the doorway at 28 and the
   guard's beat. A player reaches them by walking east out
   of the throne room, where the game starts.
+- **`throne-room`** (Step 6 slice B, `content/placements/throne-room.json`,
+  `DRAFT:` every column and timing; `docs/mechanisms/royal-audience.md`,
+  "The court"): the `king` (NPC kind `king`: never charges, moods 2 and 3
+  plead, a plain wait; he cannot walk, so he never reaches the gong), the
+  `champion` (NPC kind `champion`, an armoured guard who sees 9 tiles) on the low east balcony facing the dais (he walks off it to fight and cannot climb back),
+  the `advisor` (kind `advisor`) on the high east balcony with
+  `advisor-pills` (no keeper, so a take can go unseen) and `throne-gong`
+  (a bell) at its east end. `npcCallReach` is across only, so a good
+  person on the floor under the gong rings it too.
 - **`test-shop`** is still the check scene and no player can reach it.
   The street has its own routines; test-shop's are pinned by its
   scenarios.

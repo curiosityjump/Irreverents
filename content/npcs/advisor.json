@@ -1,0 +1,13 @@
+{
+  "//": "DRAFT (Step 6, slice B, the court): the king's advisor. A good person of the court: taking his pills in his sight upsets him, and he rings the throne room's gong (content/placements/throne-room.json). He glances away now and then, like the street's shopkeeper, so taking the pills unseen is a timing game. The barks are placeholders (D-057: at most three words).",
+  "id": "advisor",
+  "role": "advisor",
+  "side": "good",
+  "moods": { "1": "routine", "2": "plead", "3": "charge" },
+  "barks": {
+    "distress": "My pills?!",
+    "rage": "GUARDS! GUARDS!",
+    "reassured": "Ahem. Carry on."
+  },
+  "knockedOut": 10
+}

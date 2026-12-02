@@ -1,0 +1,12 @@
+{
+  "//": "DRAFT (Step 6, slice B, the court): the king as a person of the court, so hitting, lifting or throwing him is a deed his court sees (content/rules/expectations.json: a hero's hit, grab or throw of a good person is odd). INTENT: he never charges or walks: he is talking (his speech is content/audience/royal-audience.json, on his body, untouched by his mood), so moods 2 and 3 both plead; with no move verb he cannot walk to the gong and gives up (src/sim/systems/npc-call.ts). The barks are placeholders, earnest (D-057: at most three words).",
+  "id": "king",
+  "role": "king",
+  "side": "good",
+  "moods": { "1": "routine", "2": "plead", "3": "plead" },
+  "barks": {
+    "distress": "Ahem. As I—",
+    "rage": "Most irregular!",
+    "reassured": "Quite, quite."
+  }
+}

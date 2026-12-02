@@ -1,0 +1,146 @@
+{
+  "id": "step6-court-king-hit",
+  "proves": "Step 6 slice B, the court (signal 2, the outrageous interruption): a brawler hops onto the dais and punches the king twice in the champion's sight. The king, who is a person now, goes to mood 2 then 3; the champion (an armoured guard of the court, on the low east balcony facing the dais) goes to mood 2 then 3 (two odd hits: 2 + 2 >= npcRageAt) and walks off his balcony to the foot of the dais; the brawler steps down to him and he fights; and the king's speech goes on to its next line through it all. Watched to fail: the king given no NPC kind (the file is refused: expect[3] names no person) and the champion removed (expect[2] and expect[4] fail).",
+  "room": "throne-room",
+  "placements": true,
+  "players": [
+    {
+      "id": "a",
+      "character": "brawler",
+      "spawn": 0
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 10,
+      "to": 40,
+      "x": -1
+    },
+    {
+      "player": "a",
+      "from": 10,
+      "to": 25,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 100,
+      "to": 104,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 160,
+      "to": 164,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 300,
+      "to": 320,
+      "x": 1
+    }
+  ],
+  "ticks": 900,
+  "expect": [
+    {
+      "fact": "event-where",
+      "event": "hit",
+      "where": {
+        "by": "p:a",
+        "target": "king"
+      },
+      "between": [
+        100,
+        170
+      ],
+      "count": [
+        2,
+        2
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "mood-changed",
+      "where": {
+        "entity": "king",
+        "to": 3,
+        "cause": "odd:hit"
+      },
+      "between": [
+        100,
+        170
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "mood-changed",
+      "where": {
+        "entity": "champion",
+        "from": 2,
+        "to": 3,
+        "cause": "odd:hit"
+      },
+      "between": [
+        100,
+        170
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "mood",
+      "npc": "king",
+      "at": 300,
+      "is": 3
+    },
+    {
+      "fact": "event-where",
+      "event": "hit",
+      "where": {
+        "by": "champion",
+        "target": "p:a"
+      },
+      "between": [
+        300,
+        900
+      ],
+      "count": [
+        1,
+        99
+      ]
+    },
+    {
+      "fact": "speech",
+      "entity": "king",
+      "at": 100,
+      "line": [
+        4,
+        4
+      ]
+    },
+    {
+      "fact": "speech",
+      "entity": "king",
+      "at": 400,
+      "line": [
+        5,
+        5
+      ],
+      "differs-from-at": 100
+    }
+  ]
+}

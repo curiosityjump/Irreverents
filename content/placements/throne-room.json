@@ -1,12 +1,118 @@
 {
-  "//": "DRAFT (Step 6): the king on the dais beside his throne, and a few things to throw, clear of the four spawn tiles (row 14, columns 9, 11, 13, 15) and of the east opening. No people (npc) yet: the court is Step 6's next slice. The king's speech is content/audience/royal-audience.json.",
+  "//": "DRAFT (Step 6): the king on the dais beside his throne, and a few things to throw, clear of the four spawn tiles (row 14, columns 9, 11, 13, 15) and of the east opening. The king's speech is content/audience/royal-audience.json. DRAFT (Step 6, slice B, the court; docs/decisions-log.md 2026-12-02): the king is a person (content/npcs/king.json; a plain wait, he cannot walk or turn). The champion (NPC kind champion: a guard in the town's armour who sees 9 tiles, not 7) stands on the low east balcony (row 12, standing at column 14 of row 11) facing west: he sees a hero hit or lift the king on the dais, and in mood 3 walks off the balcony to the dais' foot; he has no jump, so he fights a hero who comes down to him, and he cannot get back up (he gives the walk up). INTENT (measured 2026-12-02): not on, beside or above the dais, and not on the floor. West of the king he stopped the king's, the throne's and the town's set's flights into the false wall and the window (step5-king-not-left-in-the-false-wall, step14-set-thrown-through-window); east of him, or dropping onto the dais from the west balcony, he was the nearest person to a grab or a suplex meant for the king (person first, nearest first: src/sim/verbs/grab.ts; step6-king-through-the-window, the e2e's king-wall and suplex facts); on the floor (columns 8 and 12) a grab for the set took him and a friend thrown west stopped on him (scripts/checks/thrown-friend.ts). The advisor stands on the east balcony (row 9, standing in row 8), out of sight of the floor and the dais, with his pills beside him (column 15, west of him) and the gong at the balcony's east end (column 18): taking the pills while he faces west is seen, while he glances east it is not. Every column and timing here is a first guess; the ids are permanent. Nobody stands in columns 1-2 (the false wall and the window: content/rooms/throne-room.json) or in the floor's spawn tiles or the door's tiles.",
   "id": "throne-room",
   "room": "throne-room",
   "place": [
-    { "id": "king", "character": "king", "tile": [5, 13] },
-    { "id": "throne", "character": "throne", "tile": [4, 13] },
-    { "id": "throne-crate-1", "character": "crate", "tile": [12, 14] },
-    { "id": "throne-crate-2", "character": "crate-heavy", "tile": [10, 14] },
-    { "id": "throne-crate-3", "character": "crate", "tile": [15, 11] }
+    {
+      "id": "king",
+      "character": "king",
+      "tile": [
+        5,
+        13
+      ],
+      "npc": "king",
+      "routine": [
+        {
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "id": "throne",
+      "character": "throne",
+      "tile": [
+        4,
+        13
+      ]
+    },
+    {
+      "id": "champion",
+      "character": "armoured-guard",
+      "tile": [
+        14,
+        11
+      ],
+      "npc": "champion",
+      "routine": [
+        {
+          "face": "left"
+        },
+        {
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "id": "advisor",
+      "character": "advisor",
+      "tile": [
+        16,
+        8
+      ],
+      "npc": "advisor",
+      "routine": [
+        {
+          "face": "left"
+        },
+        {
+          "wait": 5
+        },
+        {
+          "face": "right"
+        },
+        {
+          "wait": 1.5
+        }
+      ]
+    },
+    {
+      "id": "throne-crate-1",
+      "character": "crate",
+      "tile": [
+        12,
+        14
+      ]
+    },
+    {
+      "id": "throne-crate-2",
+      "character": "crate-heavy",
+      "tile": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "throne-crate-3",
+      "character": "crate",
+      "tile": [
+        15,
+        11
+      ]
+    }
+  ],
+  "things": [
+    {
+      "//": "DRAFT (Step 6, slice B): the advisor's pills. Taking them in his sight is the court's nonviolent interruption; unseen, nothing happens (doc 03). They do nothing else yet. INTENT (measured 2026-12-02): no keeper, as the street's goods have none: a keeper is the take's target, and the one a deed is done to always perceives it (src/sim/npc/sight.ts), so with one the take could never go unseen.",
+      "id": "advisor-pills",
+      "tile": [
+        15,
+        8
+      ],
+      "deed": "take",
+      "once": true,
+      "look": "goods"
+    },
+    {
+      "//": "DRAFT (Step 6, slice B): the throne room's call point, at the east balcony's end, where the advisor walks to ring it; more than npcInteractReach from the pills.",
+      "id": "throne-gong",
+      "tile": [
+        18,
+        8
+      ],
+      "deed": "break",
+      "once": true,
+      "look": "bell",
+      "side": "good"
+    }
   ]
 }

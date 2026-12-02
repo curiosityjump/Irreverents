@@ -1,0 +1,172 @@
+{
+  "id": "step6-court-pills-seen",
+  "proves": "Step 6 slice B, the court (signal 2, the nonviolent interruption): a hero climbs to the throne room's east balcony and takes the advisor's pills while he faces them; he is upset (mood 2), walks to the gong at the balcony's end and rings it; the throne room's alert goes to 1 and the town's watch walks in by the street door; the hero drops to the floor and walks out into the street: play goes on. Its control is step6-court-pills-unseen (the same take while he glances away changes nobody's mood), and the advisor given no NPC kind (content/placements/throne-room.json) fails expect[1] here.",
+  "room": "throne-room",
+  "placements": true,
+  "players": [
+    {
+      "id": "a",
+      "character": "hero",
+      "spawn": 0
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 10,
+      "to": 60,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 40,
+      "to": 55,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 100,
+      "to": 115,
+      "hold": [
+        "jump"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 100,
+      "to": 118,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 130,
+      "to": 140,
+      "x": -1
+    },
+    {
+      "player": "a",
+      "from": 160,
+      "to": 165,
+      "hold": [
+        "interact"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 900,
+      "to": 1000,
+      "x": -1
+    },
+    {
+      "player": "a",
+      "from": 1100,
+      "to": 1300,
+      "x": 1
+    }
+  ],
+  "ticks": 1500,
+  "expect": [
+    {
+      "fact": "event-where",
+      "event": "did",
+      "where": {
+        "deed": "take",
+        "by": "p:a",
+        "thing": "advisor-pills"
+      },
+      "between": [
+        160,
+        165
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "mood-changed",
+      "where": {
+        "entity": "advisor",
+        "from": 1,
+        "to": 2,
+        "cause": "odd:take"
+      },
+      "between": [
+        160,
+        160
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "call-completed",
+      "where": {
+        "by": "advisor",
+        "area": "throne-room"
+      },
+      "between": [
+        400,
+        700
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "alert",
+      "area": "throne-room",
+      "between": [
+        0,
+        400
+      ],
+      "is": 0
+    },
+    {
+      "fact": "alert",
+      "area": "throne-room",
+      "at": 800,
+      "is": 1
+    },
+    {
+      "fact": "event-where",
+      "event": "dispatch-arrived",
+      "where": {
+        "area": "throne-room",
+        "row": 0
+      },
+      "between": [
+        526,
+        1100
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "changed-room",
+      "where": {
+        "entity": "p:a",
+        "fromRoom": "throne-room",
+        "fromDoor": "to-street",
+        "toRoom": "castle-street"
+      },
+      "between": [
+        1100,
+        1500
+      ],
+      "count": [
+        1,
+        1
+      ]
+    }
+  ]
+}

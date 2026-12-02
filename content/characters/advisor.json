@@ -1,0 +1,15 @@
+{
+  "//": "DRAFT (Step 6, slice B): the graybox body of the king's advisor: the shopkeeper's box and walk, its own colour. Who the person is lives in content/npcs/advisor.json.",
+  "id": "advisor",
+  "name": "Graybox Advisor",
+  "box": {
+    "w": 12,
+    "h": 24
+  },
+  "color": "#2a9d8f",
+  "verbs": [
+    "move",
+    "attack"
+  ],
+  "tuning": "shopkeeper"
+}
