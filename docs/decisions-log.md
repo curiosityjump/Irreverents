@@ -822,3 +822,10 @@ document as a decision of theirs.
 - **To change it:** (1) back to one at a time at `allowed_warning`, or on "stop" from the owner. (2) each of the three is one small block in `drawMyMark` (`src/client/draw/entities.ts`); the art is untouched.
 - **Where:** `docs/current-directive.md`, "Sessions"; `handoff-prompts/found-in-a-pile.md`, "Decided".
 
+### 2026-12-02 · The home screen icon is the owner's title screen, wordmark whole
+
+- **What:** the owner, 2026-12-02 ~01:10 UTC, first-hand to the orchestrator: "Update the web app home screen icon". No icon existed (an iPhone used a screenshot). `assets/ui/app-icon-180.png` (58f2084, live 01:59 UTC) is the title screen as the game already shows it, cropped to the whole wordmark and the scene under it, fitted to 180x180 on the page's night colour; `src/client/index.html` links it as `apple-touch-icon` and `icon`, with the shortcut's name "Irreverents".
+- **Why this way:** `DRAFT:` he did not say which picture; the title screen is his own art and the only picture carrying the name. No web manifest: iPhone first, and Safari reads the link tag.
+- **To change it:** another picture or crop is `tools/art/title/icon.py` (`SRC`, the crop box), run it, commit the png. An iPhone keeps the old icon until the shortcut is removed and added again.
+- **Where:** the comment in `src/client/index.html`.
+
