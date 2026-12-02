@@ -32,7 +32,7 @@ import { generateRegistries, root } from '../lib/registries.ts';
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /** The two levels shown: the scenario, the tick a little after its row walks in, the game code it is saved under. */
-const LEVELS: { level: number; scenario: string; tick: number; code: string; town?: boolean; calm?: boolean; size?: { w: number; h: number } }[] = [
+const LEVELS: { level: number; scenario: string; tick: number; code: string; town?: boolean; calm?: boolean; size?: { w: number; h: number }; spawn?: { room: string; x: number; feet: number } }[] = [
   { level: 4, scenario: 'step4-tier-level4-elite-row', tick: 4440, code: 'FRKW' },
   { level: 5, scenario: 'step4-tier-level5-keeps-coming', tick: 5140, code: 'FRKX' },
   // The escalating guard response, push 2 ("the pips crossing doors"): the courtyard at 5 (a report there), the street
@@ -48,6 +48,13 @@ const LEVELS: { level: number; scenario: string; tick: number; code: string; tow
   // banner ("The watch gives up the search", calm[0]) is drawn. Fact `escalation-ending-<w>x<h>`.
   { level: 1, scenario: 'step4-tier-level4-elite-row', tick: 0, code: 'FRMA', calm: true, size: { w: 844, h: 390 } },
   { level: 1, scenario: 'step4-tier-level4-elite-row', tick: 0, code: 'FRMB', calm: true, size: { w: 390, h: 664 } },
+  // Brief found-in-a-pile, item 2: level 4 with its trike whole and its driver on it, once per phone size. A walking page
+  // reached the street after the row had rammed and the town had climbed to 5, so the save is taken at 4300 (level 4
+  // reached at 4101, the trike's row arriving at 4433) and the page's hero starts in the street where the scenario's
+  // brawler stood (world.checkSpawn, honoured by the server under IRREVERENTS_CHECK_HOOKS only: placeForCheck in
+  // src/server/game.ts). DRAFT: the tick and the spot. Fact `escalation-level4-trike-<w>x<h>`, shot `level4-trike-*`.
+  { level: 4, scenario: 'step4-tier-level4-elite-row', tick: 4300, code: 'FRMC', size: { w: 844, h: 390 }, spawn: { room: 'castle-street', x: 90, feet: 176 } },
+  { level: 4, scenario: 'step4-tier-level4-elite-row', tick: 4300, code: 'FRMD', size: { w: 390, h: 664 }, spawn: { room: 'castle-street', x: 90, feet: 176 } },
 ];
 
 /** Push 3: the words the Hall gallery's table shows as the town drops from each saved calm level (read from content when saving), by game code. */
@@ -81,6 +88,7 @@ async function saveLevels(rows?: number): Promise<string> {
       // The ending's saves (push 4 of alert-starts-at-a-level) give ten seconds: the resize to a phone size comes first.
       seedAlert(world, content, 'hall-gallery', l.level, { x: 0, y: 0 }, need - (l.size ? 600 : 360));
     }
+    if (l.spawn) world.checkSpawn = l.spawn;
     saves.save(l.code, world);
   }
   return dir;
@@ -216,6 +224,64 @@ async function walkClear(ph: any, gap = 40, ms = 3000): Promise<void> {
   await sleep(250);
 }
 
+/**
+ * Brief found-in-a-pile, item 2: the page starts in the street (world.checkSpawn) at a phone size and waits up to 20 s
+ * for a frame that draws level 4 with a `guard-trike` whole on the canvas and its driver (the trike's id without
+ * `:ride`) drawn with its middle inside the trike's picture, 16 px clear of both edges, and no other body over it; that frame is shot (`level4-trike-<w>x<h>.png`). Fact `escalation-level4-trike-*`.
+ */
+async function trikeShot(kit: EscalationKit, ph: any, size: { w: number; h: number }): Promise<void> {
+  await ph.page.setViewportSize({ width: size.w, height: size.h });
+  const seen = await ph.page
+    .waitForFunction(
+      () => {
+        const d = (window as any).irreverents?.drawn;
+        if (!d || d.room !== 'castle-street' || d.alert?.level !== 4) return false;
+        const canvas = [...document.querySelectorAll('canvas')].find((c) => c.width > 100) as HTMLCanvasElement | undefined;
+        if (!canvas) return false;
+        return d.entities.some((t: any) => {
+          if (t.kind !== 'guard-trike' || !t.pic || !t.id.endsWith(':ride')) return false;
+          const p = t.pic;
+          if (p.x < 16 || p.y < 0 || p.x + p.w > canvas.width - 16 || p.y + p.h > canvas.height) return false;
+          const driver = d.entities.find((e: any) => e.id === t.id.slice(0, -':ride'.length));
+          const mid = driver?.pic ? driver.pic.x + driver.pic.w / 2 : -1e9;
+          if (mid < p.x || mid > p.x + p.w) return false;
+          // In the clear: no body but its driver drawn over the trike's picture (upright, it was first met buried in the pile).
+          return d.entities.every((o: any) => o === t || o === driver || !o.pic || o.pic.x >= p.x + p.w || o.pic.x + o.pic.w <= p.x || o.pic.y >= p.y + p.h || o.pic.y + o.pic.h <= p.y);
+        });
+      },
+      null,
+      { polling: 'raf', timeout: 20000 },
+    )
+    .then(
+      () => true,
+      () => false,
+    );
+  if (seen && kit.shots) await ph.page.screenshot({ path: path.join(kit.out, `level4-trike-${size.w}x${size.h}.png`) });
+  const d = await ph.page.evaluate(() => {
+    const r = (window as any).irreverents.drawn;
+    return { room: r.room, level: r.alert?.level ?? 0, trikes: r.entities.filter((e: any) => e.kind === 'guard-trike').length };
+  });
+  kit.fact(`escalation-level4-trike-${size.w}x${size.h}`, seen, `started in the street, the page ${seen ? 'drew' : 'did NOT draw, in 20 s,'} level 4 with a guard-trike whole on the canvas and its driver on it (last read: ${d.room}, level ${d.level}, ${d.trikes} trike(s))`);
+}
+
+/**
+ * Brief found-in-a-pile, item 2: the start position is the check's alone. placeForCheck moves a joiner to a world's
+ * checkSpawn only when the server runs with check hooks; without them the same world and body are left as spawned.
+ */
+async function checkSpawnGated(kit: EscalationKit): Promise<void> {
+  const { loadContent } = await import('../lib/content-files.ts');
+  const { placeForCheck } = await import('../../src/server/game.ts');
+  const content = loadContent().content as any;
+  const world: any = { checkSpawn: { room: 'castle-street', x: 90, feet: 176 } };
+  const body = (): any => ({ id: 'p:check', kind: 'hero', room: content.game.startRoom, x: 10, y: 20, vx: 0, vy: 0 });
+  const off = body();
+  const movedOff = placeForCheck(world, content, off, false);
+  const on = body();
+  const movedOn = placeForCheck(world, content, on, true);
+  const ok = !movedOff && off.room === content.game.startRoom && off.x === 10 && movedOn && on.room === 'castle-street' && on.x === 90;
+  kit.fact('escalation-check-spawn-gated', ok, `without check hooks the joiner stays where spawned (${off.room} at ${off.x}); with them it starts at the saved spot (${on.room} at ${on.x})`);
+}
+
 export interface EscalationKit {
   browser: any;
   devices: any;
@@ -234,7 +300,7 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
   const rows = Number(process.env.E2E_ESCALATION_ROWS) || undefined;
   const dir = await saveLevels(rows);
   const port = await freePort();
-  const child = spawn(process.execPath, [path.join(root, 'dist/server.cjs')], { env: { ...process.env, PORT: String(port), RAILWAY_VOLUME_MOUNT_PATH: dir, RAILWAY_VOLUME_NAME: 'escalation-local' }, stdio: ['ignore', 'ignore', 'inherit'] });
+  const child = spawn(process.execPath, [path.join(root, 'dist/server.cjs')], { env: { ...process.env, PORT: String(port), RAILWAY_VOLUME_MOUNT_PATH: dir, RAILWAY_VOLUME_NAME: 'escalation-local', IRREVERENTS_CHECK_HOOKS: '1' }, stdio: ['ignore', 'ignore', 'inherit'] });
   const base = `http://127.0.0.1:${port}`;
   try {
     for (let i = 0; i < 50; i++) {
@@ -244,8 +310,14 @@ export async function escalationFacts(kit: EscalationKit): Promise<void> {
     const health = await fetch(`${base}/healthz`).then((r) => r.json(), () => null);
     if (!health?.store?.lasting) kit.fact('escalation-store', false, `the local server's store does not last (${JSON.stringify(health?.store)}): the saved levels cannot load`);
     const k: Kit = { browser: kit.browser, devices: kit.devices, base, out: kit.out, fact: kit.fact, errors: kit.errors };
+    await checkSpawnGated(kit);
     for (const l of LEVELS) {
       const ph = await phone(k, `${base}/?room=game-${l.code}`, `escalation-${l.level}`);
+      if (l.spawn) {
+        await trikeShot(kit, ph, l.size!);
+        await ph.ctx.close();
+        continue;
+      }
       const inStreet = await intoStreet(ph);
       // The ending's phone size, set once in the street (walking in at an upright size did not reach it in time).
       if (l.size) await ph.page.setViewportSize({ width: l.size.w, height: l.size.h });

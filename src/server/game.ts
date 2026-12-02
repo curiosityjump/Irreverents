@@ -84,6 +84,32 @@ export interface GameOptions {
 /** A world named so by a check starts with the whole party down to its last heart (`checkHooks` only). */
 export const HEARTS_LOW_PREFIX = 'e2e-hearts-low-';
 
+/**
+ * Brief found-in-a-pile: where a check's saved world asks a fresh joiner to start (`World` carries it only in a world
+ * written by scripts/e2e/escalation.ts): a room, an x, and the y of the feet. INTENT: never reachable by a real player:
+ * honoured only under `checkHooks` (as HEARTS_LOW_PREFIX is), so on the live address the field, if any world ever had
+ * it, does nothing; and no player body is saved (saves.ts), so the field places a body, never stores one.
+ */
+export interface CheckSpawn {
+  room: string;
+  x: number;
+  feet: number;
+}
+
+/** Moves a freshly spawned player body to the world's `checkSpawn`, under `checkHooks` only; returns whether it moved. */
+export function placeForCheck(world: World, content: Content, e: Entity, checkHooks: boolean | undefined): boolean {
+  const at = (world as World & { checkSpawn?: CheckSpawn }).checkSpawn;
+  if (!checkHooks || !at || !content.rooms[at.room] || !Number.isFinite(at.x) || !Number.isFinite(at.feet)) return false;
+  const box = content.characters[e.kind]?.box;
+  if (!box) return false;
+  e.room = at.room;
+  e.x = at.x;
+  e.y = at.feet - box.h;
+  e.vx = 0;
+  e.vy = 0;
+  return true;
+}
+
 function cleanInput(raw: unknown): Input {
   const i = (raw ?? {}) as Partial<Input>;
   const axis = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) ? Math.max(-1, Math.min(1, v)) : 0);
@@ -351,6 +377,8 @@ export function attachGame(server: http.Server, opts: GameOptions) {
       // removeEntity; coming back while the character exists calls nothing.
       const e = spawnPlayer(gw.world, content, { player: p.id, room: content.game.startRoom, spawn: p.slot });
       e.c.net = { slot: p.slot };
+      // Brief found-in-a-pile: a local check's saved world may start the joiner elsewhere (placeForCheck; checkHooks only).
+      placeForCheck(gw.world, content, e, opts.checkHooks);
     }
     send(sock, { t: 'welcome', commit: opts.commit, startedAt: opts.startedAt, player: p.id, e: findEntity(gw.world, id)!, tick: gw.world.tick });
     // Someone joining a world that was tuned plays by its numbers, not the shipped ones.

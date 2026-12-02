@@ -171,7 +171,7 @@ const server = http.createServer((req, res) => {
 
 // The network layer (docs/mechanisms/network.md). /healthz adds its counts
 // (worlds, players) beside the fields above; additive.
-// Step 22 (additive): IRREVERENTS_CHECK_HOOKS is set only by scripts/e2e.ts's own server, never on Railway (GameOptions.checkHooks).
+// Step 22 (additive): IRREVERENTS_CHECK_HOOKS is set only by the local servers of scripts/e2e.ts and scripts/e2e/escalation.ts, never on Railway (GameOptions.checkHooks).
 game = attachGame(server, { content: __CONTENT__, commit, startedAt, store, problem: (m) => errorLog.note(m), checkHooks: process.env.IRREVERENTS_CHECK_HOOKS === '1' });
 
 // Step 17: a deploy stops this process (SIGTERM) before the new one starts:
