@@ -92,7 +92,7 @@ the shots says a player would know the door is a way into the tavern.
 
 ## Briefs
 
-- `handoff-prompts/cantina-shortcuts.md` (written 2026-12-02). Builder:
-  `docs/current-directive.md`, "Sessions".
+- `handoff-prompts/cantina-shortcuts.md` (written 2026-12-02). Builder
+  `session_017WiGzH9GXjUcQsHsKrET8B`, spawned 2026-12-02 08:06 UTC at c765391 (budget 280k).
 
 ## Builder notes
