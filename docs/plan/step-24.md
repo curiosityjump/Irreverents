@@ -617,7 +617,7 @@ By a subagent reading all 15 shots in `docs/plan/step-24-shots/1b/` at phone siz
 
 **Decided (`DRAFT:`, decisions-log 2026-12-02):** no beat for the six callers, the three throwers, the toll pair, the villain; no `src/` change. **Open (the owner's, by playing):** whether patrols make a sneak too hard; how long a beat is.
 
-**Briefs.** `enemies-walk-a-beat.md`: a fresh builder, by spawn; its id is in `docs/current-directive.md`, "Sessions".
+**Briefs.** `enemies-walk-a-beat.md`: b95605c, 2b93fb1, 75f3d88, 164820f (builder `session_017WiGzGjrN3nx7bE2xZmtX8`, 13:28-17:58 UTC, stopped at 270k). Reviewed by orchestrator `session_017WiGzEdFgh1Mmt9Mxxy4zx`, 2026-12-02 19:00 UTC: 12 of the 30 walk, counted from `content/placements` (ridge 3, road 1, tower 4, pit 1, the depot's 3); in six re-recorded stage scenarios the expectations are the same facts and counts, only their tick windows moved (compared key by key against b74cae7); a full re-run at 164820f in a clean worktree: build, check, gates 6 of 6 green, e2e 215 ok, **2 red: `quarry-depot-in`** (a phone no longer climbs the tower; suspected the tower's beats) and a level-4 street intermittent. The diff was not read; no beat was watched in the running game by anyone. Brief deleted. Not tried: forest-trail, courtyard, `camp-fighter-2`. **The stopping condition (12 walk, live) is met; the slice stays open on the red.** `tower-climb-red.md` (written 19:00 UTC): find the cause and make the climb pass honestly; a fresh builder, id in the directive's "Sessions".
 
 ## Builder notes: beats
 
