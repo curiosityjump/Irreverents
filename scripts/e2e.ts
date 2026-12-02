@@ -426,6 +426,8 @@ async function main(): Promise<void> {
       await (await import('./e2e/knocked-out.ts')).knockedOutFacts({ browser, devices, base, out, fact, errors });
       // Step 5, part 3 (king-wall): by touch, the king punched west from the dais comes to rest outside the false wall behind the throne (docs/mechanisms/rooms-and-doors.md).
       await (await import('./e2e/king-wall.ts')).kingWallFacts({ browser, devices, base, out, fact, errors });
+      // Step 6, the court on a phone (court-pills-seen, court-champion): by touch, the pills taken in the advisor's sight bring the watch in; the king hit twice brings the champion down (docs/mechanisms/royal-audience.md).
+      await (await import('./e2e/court.ts')).courtFacts({ browser, devices, base, out, fact, errors });
       // Step 5, the owner's report (beaten-*): by touch, a bad guy fought in the camp is defeated, goes in a poof and is gone (docs/mechanisms/combat-and-impact.md, "Beaten for good").
       await (await import('./e2e/beaten.ts')).beatenFacts({ browser, devices, base, out, fact, errors });
       // Step 4, guards meet bandits (clash-street): by touch, the guard the shop's call brings clips the villain and the two brawl while the hero walks off (docs/mechanisms/npc-response.md, "Who fights").

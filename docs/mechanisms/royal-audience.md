@@ -118,6 +118,19 @@ Checks: `step6-court-pills-seen` (and its control `-unseen`),
 `step6-court-king-hit`; every earlier throne-room scenario and the
 e2e's king-wall and suplex facts pass unchanged with the court in.
 
+**On a phone** (`scripts/e2e/court.ts`, in `npm run e2e`): by touch only,
+read from what the page drew. `court-pills-seen`: the grappler climbs to
+the advisor's balcony and taps Use as the page draws the advisor turning
+to his pills; the advisor is drawn at mood 2 and a body of the watch
+(`throne-room:help…`) drawn in the throne room (measured: about 6 s
+after the tap). `court-champion`: the grappler hops onto the dais and taps
+attack until the king is drawn at mood 3 (two blows); the champion is
+drawn at mood 3 on the floor, west of his balcony. Controls, run by hand:
+`E2E_COURT_CONTROL=unseen` (the take as he glances away: no mood, no
+watch) and `E2E_COURT_CONTROL=no-hits` (no blow: he stays up); each fails
+its fact. Shots `court-pills-*` and `court-champion-*` at 844×390 and
+390×664 in the run's out folder.
+
 ## The three-hour ending (Step 6 slice B, push 2)
 
 The owner's D-033: *"Approximately three hours of uninterrupted listening
