@@ -50,4 +50,11 @@ wording when it rewrites an entry.
 
 ## Entries
 
-*(empty)*
+### Q-? · Should the menu's "Back to the cantina" work while guards are chasing you?
+- **Asked by:** orchestrator (Step 26, the cantina's shortcut doors), `session_017WiGzFK6Zg9aJY9eVefuFW`, 2026-12-02 12:25 UTC, parent `session_017WiGzGgiMLCwNj9zptZqBz`
+- **Question:** Your rule D-088 says "If the player is CURRENTLY BEING CHASED BY GOOD GUYS, ALL CANTINA ENTRANCES are LOCKED. The cantina cannot ordinarily be used as an escape, sanctuary or unwanted instant wanted-level reset." Every cantina door now refuses a chased player: the street's and the three new shortcuts. But the pause menu has a button, "Back to the cantina", and today it takes a chased player straight there, guards left behind. It was put in on purpose as the way out when a player is stuck somewhere. So right now the menu is an escape the doors are not. Three ways it could feel: (a) as now, the menu always works, and a chase can be dodged with two taps; (b) the button is greyed while you are chased ("not while chased") and comes back the moment the chase ends, so the only ways out of a chase are fighting, hiding or running; (c) the button works, but the guards chasing you follow you in, as your D-090 has them do for a player who has found everything.
+- **Unblocks:** nothing waits; it stays as it is (a) until you say.
+- **Recommendation:** (b), greyed while chased: it is what "ALL CANTINA ENTRANCES are LOCKED" says, and a chase is not being stuck. "yes" takes it.
+- **Answer goes to:** `docs/mechanisms/cantina.md` "The chase lock"; `docs/deliberate-designs.md` (the menu's entry)
+- **Source:** `docs/plan/step-26.md`, "Builder notes" (the probe: `menu-back-cantina` with `world.chased`); `src/sim/systems/menu-back.ts`
+- **Blocking:** no
