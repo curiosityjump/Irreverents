@@ -290,7 +290,7 @@ Full text: `docs/plan/step-3.md`
 
 ## Step 4 — People who react
 
-**Status: open, claimed by orchestrator session_017WiGzFK6Zg9aJY9eVefuFW (builders: session_017WiGzGFt7fZqy4mhWnyPqy on `found-in-a-pile.md`; session_017WiGzK2Q5z1nnr4fJJyDaJ, item 4 of `camp-cage-twin.md`), 2026-11-23.** (Reopened 2026-11-23 19:40 UTC by the core-loops re-plan: its next slice is the town's tiers, brief `handoff-prompts/loop-town-tiers.md`, `docs/plan/core-loops.md` section 5. A fresh lead starts from the step file's handoff notes.)
+**Status: open, claimed by orchestrator session_017WiGzFK6Zg9aJY9eVefuFW (builders: session_017WiGzGFt7fZqy4mhWnyPqy on `found-in-a-pile.md`; session_017WiGzEVPQVzMR1E5iAgAzh, item 1 of `trike-rams-camp-seen.md`), 2026-11-23.** (Reopened 2026-11-23 19:40 UTC by the core-loops re-plan: its next slice is the town's tiers, brief `handoff-prompts/loop-town-tiers.md`, `docs/plan/core-loops.md` section 5. A fresh lead starts from the step file's handoff notes.)
 
 Full text: `docs/plan/step-4.md`
 
@@ -342,7 +342,7 @@ Full text: `docs/plan-archive.md`, "Step 11". Durable record: `docs/mechanisms/c
 
 ## Step 13 — Heroes you find and keep
 
-**Status: open, claimed by orchestrator session_017WiGzFK6Zg9aJY9eVefuFW (builders: session_017WiGzK2Q5z1nnr4fJJyDaJ), 2026-11-25.** (Was queued behind Step 7; claimed for `handoff-prompts/recruit-shown-right.md`.) (The first playable is live and reviewed, 2026-11-23 22:08 UTC at a01c44c: the skirmisher caged in the Bandit Camp, freed by holding Use, kept on the roster; brief deleted, builder archived. One signal is not built, `step13-free-while-caught`: freeing mid-alarm needs the waves slice's fighting first; then close.)
+**Status: open, claimed by orchestrator session_017WiGzFK6Zg9aJY9eVefuFW (builders: session_017WiGzEVPQVzMR1E5iAgAzh, items 2 and 3 of `trike-rams-camp-seen.md`), 2026-11-25.** (Was queued behind Step 7; claimed for `handoff-prompts/recruit-shown-right.md`.) (The first playable is live and reviewed, 2026-11-23 22:08 UTC at a01c44c: the skirmisher caged in the Bandit Camp, freed by holding Use, kept on the roster; brief deleted, builder archived. One signal is not built, `step13-free-while-caught`: freeing mid-alarm needs the waves slice's fighting first; then close.)
 
 Full text: `docs/plan/step-13.md`
 
