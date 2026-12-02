@@ -108,14 +108,4 @@ different from being a lead").
 
 ## Entries
 
-### Handoff, orchestrator `session_017WiGzFK6Zg9aJY9eVefuFW`, 2026-12-02 13:25 UTC
-
-Picked up 2026-12-01 21:44 UTC from `session_017WiGzGgiMLCwNj9zptZqBz`; handing off at about 550k tokens (about 20 reconnects) to a successor this session starts itself. **Lineage depth is 6 of 8: the successor is 7; the owner should start the one after it** (told him). **Everything in flight is in `docs/current-directive.md`'s "Status", "Sessions" and "Owed next", rewritten at 13:25 UTC.**
-
-**Running:** the Step 6 lead `session_017WiGzJsaWkZb4z1N4C2zmp` (the king's court) and its builder `session_017WiGzG1uEzF1z76KkrLAc1` (over budget; ordered at 13:05 to push push 1 and stop; nothing of Step 6 on `main` at 13:17). Vision Partner `session_017WiGzH2sJsLQebAuQnEFzS`: not checked since 21:44 on 2026-12-01; check it at pickup. No builder of the orchestrator's own is running.
-**Armed check-ins:** none left armed by this session (its last `send_later`, "review and hand off", fires at 13:25 into it). Arm your own.
-**Waiting on the owner (nothing blocks):** Q-014, Q-015, Q-017, Q-018, Q-019 with Vision Partner as of 2026-11-25; the inbox entry of 2026-12-02 (the menu's "Back to the cantina" while chased); "full speed" or "stop"; whether the home screen icon is the picture he meant.
-**In flight, not visible from the repo:** nothing: no subagent, no background run, no worktree.
-**Slips of mine:** a60d632 cut 60 entries of the decisions log into a path git was hiding (corrected one minute later, 67eafa3; `docs/process-observations.md`); an unfiltered `list_triggers` and one `list_events` page cost about 40k tokens between them; I wrote times a few minutes ahead of the clock three times (read `date -u`).
-**What worked:** an Explore subagent measuring for every brief; the brief, then the Sessions line with the builder's id 45-75 s later; one full re-run covering two builders that finish close together; opening a shot myself when the look and the builder disagreed (the builder had named the wrong body); a finding-first item in a brief ("which line stops the ram") before any fix; asking a quiet builder by message once, with what to do if over budget.
-
+*(empty; the handoff entry of 2026-12-02 13:25 UTC was picked up by `session_017WiGzEdFgh1Mmt9Mxxy4zx` and deleted; what was still true is in `docs/current-directive.md`)*
