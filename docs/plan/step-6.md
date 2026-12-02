@@ -166,7 +166,8 @@ Lead `session_017WiGzH9B4usC2uz4woP8Sa`, 04:53–05:00 UTC, `main` at 1ab71d9:
 - **Slice A, shipped 1b9a2bc, reviewed 08:45 UTC** (durable record: `docs/mechanisms/royal-audience.md`): the king,
   a throne and a few crates placed by data; the speech as data; the
   speech clock; the ribbon. Signals 1 (its scripted half) and 4.
-- **Slice B (not written):** the window (asked of the Step 3 lead,
+- **Slice B, briefed 2026-12-02 09:45 UTC** (`handoff-prompts/step-6-court.md`, lead `session_017WiGzJsaWkZb4z1N4C2zmp`): push 1 the court (the king a `good` person; an armoured-guard champion; an advisor with pills to steal and a gong to ring; the town's watch walks in on a completed call, by rules already on `main`); push 2 the listening count, the credits and a headless three-hour check (measured: ~15,500 ticks/s, so ~42 s per three-hour run). Decisions in `docs/decisions-log.md`, 2026-12-02.
+- **Slice B as first sketched (superseded by the line above):** the window (asked of the Step 3 lead,
   04:55 UTC, when `breakable` lands), the court as Step 4's people
   (asked of the Step 4 lead; needs their alarm slice on `main`), the
   listening count and the credits, and a fast headless runner for
@@ -240,3 +241,5 @@ Nothing blocking. Taste, in the morning: the speech's words.
   Step 3 lead to lower the window's `breakSpeed`. Not checked: whether
   the king's ribbon is seen in the undercroft (it should be: it follows
   his room), and what a second player sees.
+
+- **Lead `session_017WiGzJsaWkZb4z1N4C2zmp`, 2026-12-02 09:45 UTC.** Claimed (1794448), measured at that commit (the brief's "What was measured"), wrote slice B as one brief of two pushes for one builder. The 10:00 UTC cut-off in "Stopping condition" was night one's; it no longer applies. Next: on each push, re-run build, check and the step6 scenarios in a worktree, watch one control fail myself, look at the page at 844×390.

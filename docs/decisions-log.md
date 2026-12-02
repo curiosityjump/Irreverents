@@ -218,3 +218,11 @@ document as a decision of theirs.
 - **To change it:** say "not the court yet" and name what should come first; the lead stops at the next clean point.
 - **Where:** `docs/plan/step-6.md`, first section.
 
+
+### 2026-12-02 · The king's court: who is in it, and how three hours of listening is counted
+
+- **Decided by:** Step 6's lead `session_017WiGzJsaWkZb4z1N4C2zmp`.
+- **Instead of asking:** "Which of doc 03's court should the throne room get first, and what counts as listening for the three-hour ending?"
+- **Why this way:** doc 03's cast is EXAMPLE; the cheapest three that give "three distractions in 30 seconds" with rules already on `main` are the king himself made a `good` person (hitting him is already odd by the existing rule rows), an armoured-guard champion, and an advisor whose pills can be taken behind his back or, in his sight, start the call (the nonviolent interruption) at a gong. The watch's table for the throne room already exists, so a rung gong brings guards in by the street door. The listening count is the simplest reading of D-033 and the step's "What's decided": it runs while the king is in his own room and any player is there, and any change of mood in that room starts it again; no stillness required, no hint shown; a server restart starts a new world and so a new count.
+- **To change it:** the cast is data in `content/placements/throne-room.json` and `content/npcs/`; the length is `listenFor` and the credits' lines are `credits` in `content/audience/royal-audience.json`; what counts as a disturbance is the `audience-listen` system.
+- **Where:** `docs/plan/step-6.md`, Briefs; `handoff-prompts/step-6-court.md`.
