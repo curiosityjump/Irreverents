@@ -177,7 +177,13 @@ with a hero in sight, for `npcAnswerMemory`: Step 4's "guards meet
 bandits", `docs/mechanisms/npc-response.md`, "Who fights". In a real room:
 the castle street (the villain, `step4-clash-street-guard-and-villain`) and
 the courtyard east of its opened gate (`step4-clash-courtyard-gate`). Nothing here asks
-for a door, so the camp stays in its room. Since Step 18 a guard's body lists `attack`; `step12-guards-and-camp-clash`
+for a door, so the camp stays in its room. A guard who follows a hero through a
+level's doorway stops where a step is taller than a tile: no person jumps,
+so on the quarry road he is held under the two-tile step at column 12 and
+never meets its bad guys (`docs/plan/step-4.md`, "Builder notes:
+three-sided-seen"), as in the camp's doorway pocket. Seen on a phone: the
+street only (`clash-street`, its shots taken on a landed blow); the
+courtyard's meeting starts only once the hero has left the room. Since Step 18 a guard's body lists `attack`; `step12-guards-and-camp-clash`
 (control: no pairs) asserts only the fighter's blows on the guard.
 
 **Hitting in a guard's view keeps a hero wanted** with no code of this

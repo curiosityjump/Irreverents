@@ -95,6 +95,42 @@ async function bothInView(ph: Phone, ms: number): Promise<boolean> {
   }
 }
 
+/** Brief three-sided-seen: a blow between two bodies is a fresh impact on one while the other is drawn this near (px, left edges), the page's hero far. */
+const BESIDE = 40;
+/**
+ * Brief three-sided-seen, items 1 and 2: waits until a blow lands between `a` and `b` (either way) while the page
+ * draws both inside its view, and returns it, so a shot is taken on that frame. Read from what the page drew: the
+ * struck body's impact (dust and star, `drawn.impacts`) no more than `fresh` ticks old (on the page's clock: a
+ * server's impact is first drawn 12-14 ticks old, measured) and newer than `after`, the
+ * other drawn within BESIDE px of it, and the page's own hero AWAY px or more from it (so the blow is not the
+ * hero's). The page's own world holds only its own character (docs/mechanisms/network.md), so who struck is not
+ * read; DRAFT: "the one beside it, the hero far" stands in for it. Picked from the impact, never from a timer, so a
+ * walking beat or a slower page does not move the frame off the blow.
+ */
+async function blowBetween(ph: Phone, a: string, b: string, after: number, ms: number, fresh = 30): Promise<{ on: string; tick: number } | null> {
+  try {
+    const h = await ph.page.waitForFunction(
+      ([ids, pad, since, young, beside, away]: [string[], number, number, number, number, number]) => {
+        const irr = (window as any).irreverents;
+        const d = irr.drawn;
+        const xs = ids.map((id) => d.entities.find((e: any) => e.id === id)?.x);
+        if (!xs.every((x) => typeof x === 'number' && x >= d.camera.x + pad && x <= d.camera.x + irr.view.w - pad)) return false;
+        if (Math.abs(xs[0] - xs[1]) > beside) return false;
+        for (let k = 0; k < 2; k++) {
+          const hit = d.impacts.find((i: any) => i.id === ids[k] && i.tick > since && i.age <= young);
+          if (hit && d.me && Math.abs(d.me.x - xs[k]) >= away) return { on: ids[k], tick: hit.tick };
+        }
+        return false;
+      },
+      [[a, b], IN_VIEW_PAD, after, fresh, BESIDE, AWAY] as [string[], number, number, number, number, number],
+      { polling: 'raf', timeout: ms },
+    );
+    return (await h.jsonValue()) as { on: string; tick: number };
+  } catch {
+    return null;
+  }
+}
+
 export async function clashFacts(kit: Kit & { shots: string }): Promise<void> {
   const { fact } = kit;
   const url = `${kit.base}/?room=e2e-clash-${Math.random().toString(36).slice(2, 10)}`;
@@ -196,15 +232,26 @@ export async function clashFacts(kit: Kit & { shots: string }): Promise<void> {
         await ph.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       }
       // The shots, while the brawl goes on and the hero has walked off (the e2e phone is 750x340).
-      // Each shot waits (up to 4 s) until the page draws both the guard and the villain inside its view, and the
-      // fact says whether each shot got them (shotsInFrame).
+      // Brief three-sided-seen, item 2: each shot is taken on the frame a blow lands between the guard and the
+      // villain with both drawn inside the view (blowBetween: up to 8 s sideways, 4 s upright); if none lands in that
+      // time, at once. The fact says which (shotsInFrame); the shot is kept either way.
       fs.mkdirSync(kit.shots, { recursive: true });
       await sleep(500);
-      for (const [w, h] of [[844, 390], [390, 664]] as const) {
+      let lastBlow = 0;
+      for (const [w, h] of [[390, 664], [844, 390]] as const) {
         await ph.page.setViewportSize({ width: w, height: h });
         await sleep(300);
-        shotsInFrame.push(`${w}x${h} ${await bothInView(ph, 4000)}`);
+        // INTENT: the upright view is about 106 px wide, and a knock drawn outside the view does not count for
+        // the fact (IN_VIEW_PAD), so the upright shot comes first and waits no longer than the 4 s it had before
+        // (measured: an upright wait while the brawl went on, 4.6-6.9 s after the clip, left the villain one knock
+        // away); the sideways view shows as much of the street as the e2e phone's, so it may wait 8 s after.
+        const wait = w > h ? 8000 : 4000;
+        const t0 = Date.now();
+        const blow = await blowBetween(ph, GUARD, VILLAIN, lastBlow, wait);
+        if (blow) lastBlow = blow.tick;
+        const inView = blow ? true : await bothInView(ph, Math.max(1, wait / 2 - (Date.now() - t0)));
         await ph.page.screenshot({ path: path.join(kit.shots, `clash-street-${w}x${h}.png`) });
+        shotsInFrame.push(blow ? `${w}x${h} on a blow landing on the ${blow.on === GUARD ? 'guard' : 'villain'} (tick ${blow.tick})` : `${w}x${h} no blow seen, both in view ${inView}`);
       }
       await ph.page.setViewportSize({ width: 750, height: 340 });
     }
