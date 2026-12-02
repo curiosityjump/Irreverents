@@ -829,3 +829,10 @@ document as a decision of theirs.
 - **To change it:** another picture or crop is `tools/art/title/icon.py` (`SRC`, the crop box), run it, commit the png. An iPhone keeps the old icon until the shortcut is removed and added again.
 - **Where:** the comment in `src/client/index.html`.
 
+
+### 2026-12-02 · The watch's trike really rams you: its driver waits for you to get up, then charges
+- **Decided by:** builder, brief `handoff-prompts/trike-rams-camp-seen.md` item 1 (Step 4), `session_017WiGzEVPQVzMR1E5iAgAzh`
+- **Instead of asking:** "When a guard drives the trike at you and you are already knocked down, should it run over you, stop on you, or wait?"
+- **Why this way:** the owner's "OHHHHH of spectacular physical impact" and "Impact over numbers" (D-020); the rule that a machine never moves a body lying flattened was kept (someone chose it). Before, the trike stopped on top of a downed hero and stood still when he rose: no hit ever. `DRAFT:` the driver stops a short run-up away from a downed hero and drives at him when he is up, so the trike hits at speed and shoves him by its weight. You can still jump, run (the trike is slower than every hero) or pull the driver out.
+- **To change it:** the run-up is one number (`RUNUP`, 24 px) in `src/sim/systems/machine-driven.ts`; taking out its `down` branch, or reverting the commit, gives back the old aim.
+- **Where:** `docs/plan/step-4.md`, "The trike rams: builder notes"; `docs/mechanisms/machines.md`.

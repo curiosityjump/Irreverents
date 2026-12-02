@@ -1,0 +1,509 @@
+{
+  "id": "step4-trike-rams-the-hero",
+  "gate": "D",
+  "proves": "Brief trike-rams-camp-seen item 1: the courtyard's level-4 driver, sent by the escalation (the same run as step4-tier-courtyard-level4-trike), drives the watch's trike at the hero and rams him: a machine-crash names the hero, from the trike. Before, the hero lay flattened (knocked down by the street's guard) while the trike drove onto him, the ram spares a body lying flattened (machine-ram.ts), and the trike stopped on top of him and stood still when he got up: never a ram on the hero. Now the driver waits a run-up short of a downed hero (machine-driven.ts, RUNUP) and drives at him once he is up, meeting him at speed.driver 70, over driverRamSpeed 50. Control (watched to fail): the `down` branch in machine-driven.ts taken out (the driver aims at a downed hero's middle as before): no machine-crash on the hero.",
+  "room": "courtyard",
+  "placements": false,
+  "alerts": [
+    {
+      "area": "castle-street",
+      "level": 3,
+      "at": [
+        40,
+        10
+      ]
+    }
+  ],
+  "players": [
+    {
+      "id": "a",
+      "character": "skirmisher",
+      "tile": [
+        3,
+        7
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "street-guard",
+      "character": "guard",
+      "tile": [
+        4,
+        7
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "player": "a",
+      "from": 1,
+      "to": 5,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 6,
+      "to": 13,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 37,
+      "to": 41,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 42,
+      "to": 49,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 73,
+      "to": 77,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 78,
+      "to": 85,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 109,
+      "to": 113,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 114,
+      "to": 121,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 145,
+      "to": 149,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 150,
+      "to": 157,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 181,
+      "to": 185,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 186,
+      "to": 193,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 217,
+      "to": 221,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 222,
+      "to": 229,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 253,
+      "to": 257,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 258,
+      "to": 265,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 289,
+      "to": 293,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 294,
+      "to": 301,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 325,
+      "to": 329,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 330,
+      "to": 337,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 361,
+      "to": 365,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 366,
+      "to": 373,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 397,
+      "to": 401,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 402,
+      "to": 409,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 433,
+      "to": 437,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 438,
+      "to": 445,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 469,
+      "to": 473,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 474,
+      "to": 481,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 505,
+      "to": 509,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 510,
+      "to": 517,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 541,
+      "to": 545,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 546,
+      "to": 553,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 577,
+      "to": 581,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 582,
+      "to": 589,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 613,
+      "to": 617,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 618,
+      "to": 625,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 649,
+      "to": 653,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 654,
+      "to": 661,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 685,
+      "to": 689,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 690,
+      "to": 697,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 721,
+      "to": 725,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 726,
+      "to": 733,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 757,
+      "to": 761,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 762,
+      "to": 769,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 793,
+      "to": 797,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 798,
+      "to": 805,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 829,
+      "to": 833,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 834,
+      "to": 841,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 865,
+      "to": 869,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 870,
+      "to": 877,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 901,
+      "to": 905,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 906,
+      "to": 913,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 937,
+      "to": 941,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 942,
+      "to": 949,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 973,
+      "to": 977,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 978,
+      "to": 985,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 1009,
+      "to": 1013,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 1014,
+      "to": 1021,
+      "x": 1
+    },
+    {
+      "player": "a",
+      "from": 1045,
+      "to": 1049,
+      "hold": [
+        "attack"
+      ]
+    },
+    {
+      "player": "a",
+      "from": 1050,
+      "to": 1057,
+      "x": 1
+    }
+  ],
+  "ticks": 1300,
+  "expect": [
+    {
+      "fact": "event-where",
+      "event": "dispatch-arrived",
+      "where": {
+        "area": "courtyard",
+        "row": 3
+      },
+      "between": [
+        910,
+        920
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "machine-crash",
+      "where": {
+        "target": "p:a",
+        "machine": "courtyard:help0:0:ride"
+      },
+      "between": [
+        1170,
+        1200
+      ],
+      "count": [
+        1,
+        9
+      ]
+    },
+    {
+      "fact": "event-where",
+      "event": "machine-crash",
+      "where": {
+        "target": "p:a"
+      },
+      "between": [
+        0,
+        1169
+      ],
+      "count": [
+        0,
+        0
+      ]
+    }
+  ]
+}

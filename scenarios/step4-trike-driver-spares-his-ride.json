@@ -1,7 +1,7 @@
 {
   "id": "step4-trike-driver-spares-his-ride",
   "gate": "D",
-  "proves": "Brief camp-cage-twin item 4 (the alarm-read-on-a-phone builder's finding, docs/plan/step-4.md, 'The alarm read on a phone: builder notes', item 4): a guard seated at the reins of the watch's trike never strikes his own ride. The run of step4-tier-courtyard-level4-trike (the street's alarm seeded at 3, the skirmisher punching the street's guard in the courtyard until he whistles; level 4's row walks in with a guard at the trike's reins): the seated driver swings at the hero from the seat and lands at least one blow on him, and none on his trike, while seated (911, when the row walks in seated, to 1198; from 1199 the seat is empty and he fights on foot, where his blows on the empty trike are anyone's blows on a machine: left as they are). Control (watched to fail): before the fix in src/sim/verbs/attack.ts (strikeTick skipped only the attacker), the same run counted 3 hits by courtyard:help0:0 on courtyard:help0:0:ride while seated (ticks 1086, 1134, 1182; 6 in the whole run), each a real hit: launched, marked, worn.",
+  "proves": "Brief camp-cage-twin item 4 (the alarm-read-on-a-phone builder's finding, docs/plan/step-4.md, 'The alarm read on a phone: builder notes', item 4): a guard seated at the reins of the watch's trike never strikes his own ride. The run of step4-tier-courtyard-level4-trike (the street's alarm seeded at 3, the skirmisher punching the street's guard in the courtyard until he whistles; level 4's row walks in with a guard at the trike's reins): the seated driver swings at the hero from the seat and lands at least one blow on him, and none on his trike, while seated (911, when the row walks in seated, to 1266; from 1267 the seat is empty and he fights on foot, where his blows on the empty trike are anyone's blows on a machine: left as they are). Control (watched to fail): before the fix in src/sim/verbs/attack.ts (strikeTick skipped only the attacker), the same run counted 3 hits by courtyard:help0:0 on courtyard:help0:0:ride while seated (ticks 1086, 1134, 1182; 6 in the whole run), each a real hit: launched, marked, worn. Re-pinned by brief trike-rams-camp-seen item 1 (2026-12-02): the driver now waits a run-up short of the downed hero and rams him when he gets up (1186), so his seated blow on the hero lands at 1250, not 1182, and the seat empties at 1267, not 1199; the window was 911-1198. The control was watched at the old ticks and not re-watched at the new ones.",
   "room": "courtyard",
   "placements": false,
   "alerts": [
@@ -467,7 +467,7 @@
       },
       "between": [
         911,
-        1198
+        1266
       ],
       "count": [
         0,
@@ -483,7 +483,7 @@
       },
       "between": [
         911,
-        1198
+        1266
       ],
       "count": [
         1,

@@ -7,6 +7,14 @@ import { NO_INPUT } from '../world.ts';
 const SINK = 16;
 /** DRAFT: how near (pixels, machine middle to the place he last saw a hero) a driver stops and waits. */
 const ARRIVED = 8;
+/**
+ * DRAFT (brief trike-rams-camp-seen, item 1): how far short of a hero lying
+ * flattened a driver waits, pixels, box edge to box edge: a run-up, so when
+ * the hero gets up the machine meets him at its speed and the ram rule
+ * (machine-ram.ts) shoves him. Undo: drop the `down` branch below, and the
+ * driver parks on top of a downed hero again.
+ */
+const RUNUP = 24;
 
 /**
  * Step 20 push 2: a person at the reins of a standing machine
@@ -59,18 +67,26 @@ const system: System = {
       d.facing = m.facing;
       if (machineState(world, machineIdOf(world, m)).wrecked) continue;
 
+      const mid = m.x + mb.w / 2;
+      // DRAFT (brief trike-rams-camp-seen, item 1): a hero standing comes before one lying flattened.
+      // INTENT: the ram never moves a body lying flattened (machine-ram.ts), so a driver who drove
+      // onto a downed hero sat on him and was stopped, never at speed, when he got up (the courtyard's
+      // level-4 trike, docs/plan/step-4.md "The trike rams: builder notes"). Instead he waits a
+      // run-up short of him, on the side he comes from, and drives at him once he is up.
       let seen: { x: number } | undefined;
       let best = Infinity;
       for (const h of world.entities) {
         if (h.player === null || h.room !== m.room || !canSee(content, d, h)) continue;
-        const hb = content.characters[h.kind]?.box;
-        const x = h.x + (hb?.w ?? 0) / 2;
-        const gap = Math.abs(x - (m.x + mb.w / 2));
-        if (gap < best) [seen, best] = [{ x }, gap];
+        const hw = content.characters[h.kind]?.box.w ?? 0;
+        const x = h.x + hw / 2;
+        const down = !!h.c.flattened;
+        const gap = Math.abs(x - mid) + (down ? 1e6 : 0);
+        if (gap >= best) continue;
+        best = gap;
+        seen = !down ? { x } : { x: mid <= x ? h.x - RUNUP - mb.w / 2 : h.x + hw + RUNUP + mb.w / 2 };
       }
       if (seen) m.c.chase = seen;
       const goal = m.c.chase ?? null;
-      const mid = m.x + mb.w / 2;
       if (goal === null || Math.abs(goal.x - mid) <= ARRIVED) {
         if (goal !== null && !seen) m.c.chase = null;
         m.c.input = NO_INPUT;
