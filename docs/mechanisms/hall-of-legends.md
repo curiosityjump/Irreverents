@@ -54,9 +54,13 @@ the card's panel and words are still `DRAFT:` stand-ins.
   camp never sees the gallery's pedestal. It takes no input and stops
   nothing. **Since push 3 the event carries the record's picture**
   (`frame`, optional, additive): `drawLegendPicture` stands it at twice
-  its size centred just under the banner while that banner is up, placed
-  by banner.ts's own rule (`DRAFT:` it mirrors that geometry; move it if
-  banner.ts moves). The page's record has `drawn.hall.announced` (titles)
+  its size centred just under the banner while that banner is up, at the
+  banner's own drawn `y` (`drawnBanner()`; brief `yours-in-front` item 3:
+  the banner now clears the plate and the alarm's bars, and recomputing
+  from the plate alone put the picture over the lowered banner). Across,
+  it is still centred on the view, as banner.ts centred it before it could
+  stand beside the plate (`DRAFT:`; a banner beside the plate has the
+  picture centred, not under it). The page's record has `drawn.hall.announced` (titles)
   and `drawn.hall.picture` (whether the last frame drew a legend's
   picture). The card stands under the party plate when they would
   overlap (the plate's place is remembered from the last frame).

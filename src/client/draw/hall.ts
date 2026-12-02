@@ -417,6 +417,9 @@ export function drawLegendPicture(g: CanvasRenderingContext2D, content: Content,
   const bx = Math.round((viewW - bw) / 2);
   let by = 6 + safeView.top;
   if (clearOf && bx < clearOf.x + clearOf.w && bx + bw > clearOf.x && by < clearOf.y + clearOf.h) by = clearOf.y + clearOf.h + 3;
+  // Brief yours-in-front, item 3: the banner now clears the plate AND the alarm's bars (render.ts), so the picture goes
+  // under the banner where it was drawn (its record, 1 px of ink edge round it), not where the plate alone would put it.
+  if (up.y !== undefined) by = up.y + 1;
   const scale = 2;
   drawPicture(g, bodies, content, Math.round((viewW - PIC_W * scale) / 2), by + 16 + 3, scale);
   pictureShown = true;
