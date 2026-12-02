@@ -341,9 +341,17 @@ let myRec: Drawn | null = null;
  * shakes the finished picture"): drawn after the shake, it holds still for the few frames the world shakes, which is
  * where a player looks for himself in a pile; before the shake, it would sit under the stars again.
  */
-export function drawMyMark(g: CanvasRenderingContext2D): void {
+export function drawMyMark(g: CanvasRenderingContext2D, under?: { x: number; y: number; w: number; h: number }): void {
   const mark = look('player-mark');
   if (!mark || !myMark) return;
+  // DRAFT (brief found-in-a-pile): a lifted mark is never lifted into the plate and the bars' strip (`under`, drawn after
+  // it as screen furniture, which would cover it): it stops 2 px below them, the highest place it can still be seen.
+  if (under && myMark.lift > 0 && myMark.x - 1 < under.x + under.w && myMark.x + mark.w + 1 > under.x && myMark.y - 1 < under.y + under.h + 2) {
+    const down = Math.min(myMark.lift, under.y + under.h + 2 - (myMark.y - 1));
+    myMark.y += down;
+    myMark.lift -= down;
+    if (myMark.lift <= 0) myMark.tailTo = null;
+  }
   if (myMark.alpha < 1) g.globalAlpha = myMark.alpha;
   const f = frameOf(mark, myMark.tick, true);
   // DRAFT (brief found-in-a-pile): lifted off his head, a 1 px tail in his colour, rimmed in ink, runs down to his top,

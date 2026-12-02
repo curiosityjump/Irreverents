@@ -148,7 +148,8 @@ export function render(g: CanvasRenderingContext2D, world: World, content: Conte
   drawRecruitCalls(g, world, content, roomId, ox, oy);
   // DRAFT (brief alarm-read-on-a-phone): the page's own mark, last over the bodies and all drawn on them, after the
   // impact pass, so it holds still while the world shakes (draw/entities.ts, drawMyMark). Screen furniture comes after.
-  if (pv) drawMyMark(g);
+  // Brief found-in-a-pile: a lifted mark stops short of the plate and the bars (last frame's boxes): they are drawn over it.
+  if (pv) drawMyMark(g, around(plateBox, alertStrip()));
   drawAlert(g, world, content, roomId, ox, oy);
   // DRAFT (brief phone-hud-legibility, second pass): the audience's caption box poked out clipped beside STAGE CLEARED; it rests while the card is up.
   if (!stageScreenUp()) drawAudience(g, world, content, roomId, ox, oy);
