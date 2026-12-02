@@ -256,3 +256,10 @@ document as a decision of theirs.
 - **To change it:** a guard's `routine` array in `content/placements/<room>.json` back to `face` and `wait`.
 - **Where:** `docs/plan/step-24.md`, "Slice 3: beats".
 
+
+### 2026-12-02 · During the three-hour credits the king's speech bubble rests; the credits roll once, in a dark band across the middle of the screen
+- **Decided by:** Step 6 lead `session_017WiGzJsaWkZb4z1N4C2zmp`, on a blind look at a6485e1; built by builder `session_017WiGzGKNTjkP2weeVxmEVM`
+- **Instead of asking:** whether the credits should show in the king's speech bubble, in a roll up the screen, or both.
+- **Why this way:** with both, every line showed twice at once, and a roll over the whole view ran across the heroes, the court and the party panel and was cut at the screen's edges: not legible on a phone, which the owner confirmed must hold ("legible pixels"). Changes the lead's earlier choice (2026-12-02, the ribbon shows the credits).
+- **To change it:** the band's place, rows and backing are numbers at the top of `drawCredits` in `src/client/draw/audience.ts`; to have the bubble say the credits again, one line in `drawAudience` there.
+- **Where:** `docs/mechanisms/royal-audience.md`, "The three-hour ending"; `docs/plan/step-6.md`, Handoff notes.

@@ -84,8 +84,8 @@ the items below to their homes.
 - **`away.ts`**: a sprite body is dimmed by `entities.ts` and gets
   `away-dots`; a rectangle body keeps the veil.
 - **`audience.ts`**: the king's line in the `ribbon` nine-slice; while
-  his three-hour credits run, the credits line there and the credits'
-  roll up the middle of the view (`drawCredits`, Step 6).
+  his three-hour credits run, the ribbon rests and the credits roll
+  through a fixed band across the middle of the view (`drawCredits`, Step 6).
 - **`fx.ts`**: a thin layer over the foundation lane's `draw/looks.ts`
   that remembers the frame's content (`useContent`), so `look(id)` works
   in files whose entry points get no content; plus `drawFrame` and

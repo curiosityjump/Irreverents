@@ -137,8 +137,9 @@ lead's `DRAFT:` choices are in `docs/decisions-log.md`, 2026-12-02.
   world, so a new count.
 - **At `listenFor`** (`listenFor × 60` ticks, to the tick) the event
   `credits-started { speaker, room }`; `credits` counts ticks into the
-  credits, and his ribbon shows credits line `floor(credits / ticks per
-  line)` in place of the speech, at the speech's pace. `c.audience.ticks`
+  credits, which last one speech line's time per credits line. Meanwhile
+  his ribbon rests (each line is shown once, in the roll: lead's review,
+  `docs/decisions-log.md` 2026-12-02). `c.audience.ticks`
   counts on beneath, so when the last credits line has been said
   (`credits-ended`) he resumes wherever his speech has got to, with no
   repeated line, and `ticks` starts again from 0. Once begun, the credits
@@ -146,11 +147,14 @@ lead's `DRAFT:` choices are in `docs/decisions-log.md`, 2026-12-02.
   nobody).
 - **The roll** (`drawCredits` in `src/client/draw/audience.ts`, called from
   `src/client/render.ts` just before the ribbon): while the credits run,
-  players whose view is his home room see every credits line roll slowly up
-  the middle of the view, from the bottom edge to above the top, taking as
-  long as he takes to say them; pale letters on a faint dark band, under
-  his ribbon. It takes no input. `DRAFT:` look. Seen at 844×390 by touch,
-  with `listenFor` lowered locally (never pushed).
+  players whose view is his home room see the credits lines roll slowly up
+  through one fixed band across the middle of the view, between the party
+  plate and the touch controls (fractions of the view's height), on a dark
+  translucent backing: at most four rows at once, spaced more than a line
+  apart, fading in at the band's bottom and out at its top; the whole roll
+  takes as long as the credits last. It takes no input. `DRAFT:` look.
+  Seen at 844×390 and 390×664 by touch, with `listenFor` lowered locally
+  (never pushed), and given a blind look.
 - **Its check**, `scripts/checks/step6-three-hours.ts` (a script check,
   run by `npm run check`; about 70 s, most of it the one full-length run):
   one idle brawler in the throne room with the court placed, three hours

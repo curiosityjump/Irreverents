@@ -1,5 +1,5 @@
 import type { Content } from '../../content/types.ts';
-import { speechLine, speechLineNumber, wrapSpeech } from '../../content/speech.ts';
+import { SPEECH_MAX, SPEECH_WRAP, speechLine, speechLineNumber, wrapSpeech } from '../../content/speech.ts';
 import { speechTicksPerLine } from '../../sim/systems/audience-speech.ts';
 import { creditsLineNumber, speakerHome } from '../../sim/systems/audience-listen.ts';
 import type { World } from '../../sim/types.ts';
@@ -25,9 +25,10 @@ export function drawAudience(g: CanvasRenderingContext2D, world: World, content:
     const e = world.entities.find((x) => x.id === a.speaker);
     const box = e ? content.characters[e.kind]?.box : undefined;
     if (!e || !box || e.room !== roomId) continue;
-    // Step 6 slice B (D-033): while his credits run, his words are the credits line instead of the speech's.
-    const credit = a.credits ? creditsLineNumber(content, e.c.listen?.credits) : null;
-    const rows = wrapSpeech(credit !== null ? (a.credits![Math.min(credit, a.credits!.length - 1)] ?? '') : speechLine(a, speechLineNumber(a, e.c.audience?.ticks, per)));
+    // Step 6 slice B (D-033; lead's review 2026-12-02): while his credits run, his ribbon rests and the
+    // credits are shown once, in the roll (drawCredits).
+    if (a.credits?.length && creditsLineNumber(content, e.c.listen?.credits) !== null) continue;
+    const rows = wrapSpeech(speechLine(a, speechLineNumber(a, e.c.audience?.ticks, per)));
     if (rows.length === 0) continue;
     g.font = 'bold 8px monospace';
     g.textBaseline = 'top';
@@ -92,18 +93,27 @@ export function drawAudience(g: CanvasRenderingContext2D, world: World, content:
   }
 }
 
-/** DRAFT: the roll's row height when there is no pixel font, and the gap between credits lines (in rows). */
+/** DRAFT: the roll's row height when there is no pixel font; the blank rows between two credits lines. */
 const ROLL_ROW = 10;
-const ROLL_GAP = 2;
-const ROLL_BAND = 'rgba(20, 12, 30, 0.55)';
+const ROLL_GAP = 1;
+/** DRAFT: rows of text the band shows at most, and the band's place as fractions of the view's height. */
+const ROLL_ROWS = 5; // the outer rows are the fades: about three read fully at once
+const ROLL_CENTRE = 0.42;
+const ROLL_TOP_MIN = 0.22; // below the party plate (top left)
+const ROLL_BOTTOM_MAX = 0.8; // above the touch controls (bottom corners, sideways)
+const ROLL_BACK = 'rgba(20, 12, 30, 0.72)';
 
 /**
  * Step 6 slice B (D-033, "a secret, seamless actual end-credits alternate
  * ending"): while a speaker's credits run, his credits lines roll slowly up
- * the middle of the view, over the play, for players in his home room only.
+ * through one fixed band across the middle of the view, between the party
+ * plate and the touch controls, on a dark translucent backing: at most about
+ * four rows show at once, a row's height apart, fading in at the band's
+ * bottom and out at its top. His ribbon rests meanwhile (drawAudience), so
+ * each line is shown once. For players in his home room only.
  * INTENT: it takes no input and holds nobody: it is drawn, nothing more, and a
- * player may walk out mid-roll. DRAFT: the look (pace = the whole roll takes
- * as long as he takes to say the lines; pale letters on a faint dark band; drawn under the speaker's ribbon).
+ * player may walk out mid-roll. DRAFT: the look (lead's review, 2026-12-02);
+ * pace: the whole roll takes as long as the credits last.
  */
 export function drawCredits(g: CanvasRenderingContext2D, world: World, content: Content, roomId: string): void {
   for (const a of Object.values(content.audience ?? {})) {
@@ -115,27 +125,43 @@ export function drawCredits(g: CanvasRenderingContext2D, world: World, content: 
     const total = a.credits.length * per;
     g.font = 'bold 8px monospace';
     g.textBaseline = 'top';
-    const row = font('light') !== null ? lineHeight('light', ROLL_ROW) + 2 : ROLL_ROW;
-    const lines: string[] = [];
-    a.credits.forEach((text, i) => {
-      if (i > 0) for (let k = 0; k < ROLL_GAP; k++) lines.push('');
-      lines.push(...wrapSpeech(text));
-    });
+    const text = font('light') !== null ? lineHeight('light', ROLL_ROW) : ROLL_ROW;
+    const row = text + Math.max(2, Math.round(text / 3)); // at least a line height apart: no two rows touch
     const W = g.canvas.width;
     const H = g.canvas.height;
-    // From just below the view's bottom edge to just above its top: the last line leaves as he finishes.
-    const travel = H + lines.length * row;
-    const top = H - (Math.min(at, total) / total) * travel;
+    // Rows as wide as the view allows (a credits line on one row when sideways), never narrower than the ribbon's.
+    const letter = textWidth(g, 'MMMMMMMMMM', 'light') / 10 + 0.1;
+    const wrap = Math.max(SPEECH_WRAP, Math.min(SPEECH_MAX, Math.floor((W - 20) / letter)));
+    const lines: string[] = [];
+    a.credits.forEach((t, i) => {
+      if (i > 0) for (let k = 0; k < ROLL_GAP; k++) lines.push('');
+      lines.push(...wrapSpeech(t, wrap));
+    });
+    const width = Math.ceil(Math.max(...lines.map((r) => textWidth(g, r, 'light')))) + 12;
+    const bandW = Math.min(W - 6, width);
+    const bandH = Math.min(ROLL_ROWS * row, Math.floor((ROLL_BOTTOM_MAX - ROLL_TOP_MIN) * H));
+    const bandTop = Math.round(Math.max(ROLL_TOP_MIN * H, Math.min(ROLL_BOTTOM_MAX * H - bandH, ROLL_CENTRE * H - bandH / 2)));
+    const bandX = Math.round((W - bandW) / 2);
+    const fade = row; // a row's height of fade at each edge
+    g.save();
+    g.fillStyle = ROLL_BACK;
+    g.fillRect(bandX, bandTop - 2, bandW, bandH + 4);
+    g.beginPath();
+    g.rect(bandX, bandTop, bandW, bandH);
+    g.clip();
+    // From below the band's bottom to above its top: the last row leaves as the credits end.
+    const travel = bandH + lines.length * row;
+    const top = bandTop + bandH - (Math.min(at, total) / total) * travel;
     lines.forEach((r, i) => {
       const y = Math.round(top + i * row);
-      if (r === '' || y < -row || y > H) return;
-      const w = Math.ceil(textWidth(g, r, 'light'));
-      const x = Math.round((W - w) / 2);
-      // A faint dark band under each row, so pale letters read over a lit window or a torch.
-      g.fillStyle = ROLL_BAND;
-      g.fillRect(x - 3, y - 1, w + 6, row);
+      if (r === '' || y < bandTop || y + text > bandTop + bandH) return;
+      // Faded to nothing by the time any part of the row would cross the band's edge: nothing is ever cut.
+      const edge = Math.min(y - bandTop, bandTop + bandH - (y + text));
+      g.globalAlpha = Math.max(0, Math.min(1, edge / fade));
+      const x = Math.round((W - textWidth(g, r, 'light')) / 2);
       if (!drawText(g, r, x, y, 'light')) edgedText(g, r, x, y, WORDS, RIBBON);
     });
+    g.restore();
   }
 }
 
