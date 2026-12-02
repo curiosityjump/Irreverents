@@ -187,3 +187,25 @@ document as a decision of theirs.
 - **To change it:** a shortcut is one doorway in a room file and its twin in the cantina's; say which to add, move or hide.
 - **Where:** `docs/plan/step-26.md`, "DRAFT: choices".
 
+
+
+### 2026-12-02 · On your own screen your hero is drawn in front of everyone else
+- **Decided by:** builder, brief `handoff-prompts/yours-in-front.md` item 1 (Step 4), `session_017WiGzEgRSFydLcpZNrry3P`
+- **Instead of asking:** "In a pile of guards, whose body goes on top?"
+- **Why this way:** legible pixels: two blind looks at a level-4 pile found the pin but not the hero's body. Each phone draws its own player's hero last of the bodies (with whatever he carries); a friend's phone draws him in the usual order, so everyone sees their own hero on top. Marks and hit stars still go over him.
+- **To change it:** one line, the draw loop's order in `src/client/draw/entities.ts` (`DRAFT:` there); or revert the commit.
+- **Where:** `docs/mechanisms/rendering-actors.md`, "Draw order".
+
+### 2026-12-02 · The prisoner steps aside while you free him, and stands beside the cage once free
+- **Decided by:** builder, brief `handoff-prompts/yours-in-front.md` item 2 (Step 13), `session_017WiGzEgRSFydLcpZNrry3P`
+- **Instead of asking:** "Your hero stands in front of the cage and hides who's in it: how is the prisoner seen?"
+- **Why this way:** a blind look never saw the prisoner, before or after the rescue. During the hold he slides to the side of the cage your hero is not covering, inside the bars; once free he stands just outside the open cage, facing whoever freed him, until he's swapped in or the offer runs out (a picture only: nothing to bump into). Chosen by the builder: flush with the cage's edge, 1 px a frame, 2 px outside the cage, west unless the freer stands west of the middle (the camp's strongbox is east), standing still.
+- **To change it:** `SLIDE_PX`, `FREED_GAP` and the side rule in `src/client/draw/recruits.ts`; or revert the commit.
+- **Where:** `docs/mechanisms/recruits.md`, "On screen".
+
+### 2026-12-02 · The "nobody saw that" mark never sits on your own marker
+- **Decided by:** builder, brief `handoff-prompts/yours-in-front.md` item 4 (Step 4), `session_017WiGzEgRSFydLcpZNrry3P`
+- **Instead of asking:** "The closed-eye mark lands right on your own marker: move which?"
+- **Why this way:** two looks could not say what it was or whose. Your marker stays put (it is how you find yourself); the eye starts 2 px above it and rises as before, same art, same second and a half.
+- **To change it:** `CLEAR_OF_MINE` in `src/client/draw/sight.ts`, or drop the `myMarkBox()` argument in `render.ts`.
+- **Where:** `docs/mechanisms/heists.md`, "An unseen deed".
