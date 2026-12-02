@@ -29,7 +29,7 @@
 import path from 'node:path';
 import { me, phone, pointOn, standAt, tap } from '../lib/e2e-touch.ts';
 import type { Kit, Phone } from '../lib/e2e-touch.ts';
-import { CAPTIVE_SEEN, captiveVerdict, FLASH_FAULT, shots } from './hidden-recruit.ts';
+import { FLASH_FAULT, shots } from './hidden-recruit.ts';
 import { pushUp, walkInto } from './outpost.ts';
 
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
@@ -112,10 +112,6 @@ export async function rescueFacts(kit: Kit & { shots?: string }): Promise<void> 
       !!fl && fl.frames > 0 && fl.bad === 0,
       fl ? `the freed hero's face was drawn on ${fl.frames} frames; ${fl.bad === 0 ? 'on every one inside the "joins!" banner and over no part of the party plate' : `on ${fl.bad} of them not: ${fl.why}`}` : 'never freed',
     );
-    // Brief yours-in-front, item 2: the captive is seen mid-hold (stepped aside in his cage) and once freed (beside it).
-    const cs = freed?.captive;
-    const cv = captiveVerdict(cs, 'his picture');
-    fact('rescue-captive-seen', cv.ok, cv.why);
     const c = freed?.inCage;
     fact(
       'rescue-open-cage',
@@ -143,8 +139,6 @@ interface Freed {
   /** Brief trike-rams-camp-seen item 2: mid-hold, the shut cage's drawn record and whether the hero's box overlaps its tiles. */
   held?: { cage: any; overlaps: boolean } | null;
   inCage: { cage: any; overlaps: boolean; x: number; x0: number; x1: number } | null;
-  /** Brief yours-in-front, item 2: the captive's drawn picture against the hero's, mid-hold and once freed (CAPTIVE_SEEN). */
-  captive?: { hold: { frames: number; most: number; apart: number }; freed: { frames: number; most: number } };
 }
 
 /** Mid-hold: the shut camp cage as the page drew it this frame, and whether the page's own hero's box overlaps its tiles. */
@@ -197,13 +191,11 @@ const fighter = (ph: Phone): Promise<{ gap: number } | null> =>
 async function freeByPlay(ph: Phone, dir: string): Promise<Freed> {
   const out: Freed = { thrown: false, why: '', state: null, gauge: 0, open: false, banner: null, banners: [], swapped: false, inCage: null };
   await ph.page.addScriptTag({ content: FLASH_FAULT });
-  await ph.page.addScriptTag({ content: CAPTIVE_SEEN });
   await ph.page.evaluate(() => {
     const w = window as any;
     w.__rescue = { gauge: 0, banners: [], banner: null, flashFace: undefined, flashFrames: 0, flashBad: 0, flashWhy: '' };
     const look = (): void => {
       const d = w.irreverents.drawn;
-      w.__captiveSee(d, 'camp-captive');
       const c = (d.recruits?.cages ?? []).find((x: any) => x.id === 'camp-captive');
       if (c?.gauge) w.__rescue.gauge = Math.max(w.__rescue.gauge, c.gauge);
       const b = d.banner;
@@ -338,7 +330,6 @@ async function freeByPlay(ph: Phone, dir: string): Promise<Freed> {
   out.flashFace = seen.flashFace;
   if (!out.open) return out;
   await shots(ph, dir, 'rescue-freed');
-  out.captive = await ph.page.evaluate(() => (window as any).__captive);
   // A tap of Use at the open cage (within its offer) swaps him in on this phone's slot.
   await tap(ph, 'interact');
   try {

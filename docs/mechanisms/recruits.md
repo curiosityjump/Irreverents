@@ -80,23 +80,7 @@ ids never change.
   them; every `callEvery` seconds for `callFor`, their call in a bubble
   over the cage, or at the screen's edge (`edgeBark`, the `bark-edge` chip
   with their head) when the cage is off screen. `drawn.recruits = { cages,
-  calls }`. **Seen while freed** (brief `yours-in-front` item 2,
-  2026-12-02, `DRAFT:`): during a hold, with the page's own hero's box
-  over the captive, the captive slides (1 px a frame, `SLIDE_PX`) to the
-  side of the cage the hero is not covering, flush with its edge, inside
-  its bars still; alone, back to the middle. Once freed, while the swap's
-  offer lasts (`c.recruit.offer`, until swapped in or lapsed), the recruit
-  is drawn standing `FREED_GAP` (2 px) outside the open cage, west unless
-  the freer stands west of its middle, facing the freer: a drawing only,
-  no body in the world (before, nothing was drawn of him once the cage
-  opened). Each cage's record gains `captive` (his picture as drawn: opaque
-  columns, top to feet) and `outside`. e2e facts `rescue-captive-seen` and
-  `hidden-recruit-captive-seen` (`captiveVerdict`,
-  `scripts/e2e/hidden-recruit.ts`): past a quarter of the hold, his
-  picture's middle at least 8 px from the hero's (`HOLD_APART`; inside a
-  32 px cage a 22 px captive and a 29 px grappler still share about
-  12 px, so he is only partly seen); while freed, the two share at most
-  3 px across (`CAPTIVE_OVERLAP`). The cage is `cage-shut` / `cage-open` (P04's barred gate, cut
+  calls }`. The cage is `cage-shut` / `cage-open` (P04's barred gate, cut
   by the core-loop art builder, `content/looks/outpost.json`); a recruit
   file without looks gets plain drawn bars (`drawBars`).
 - **Which layer a cage is drawn in** (brief `recruit-shown-right`,

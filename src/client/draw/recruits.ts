@@ -30,20 +30,7 @@ export interface DrawnRecruits {
    * was drawn in: `behind` the bodies, open or shut, since brief trike-rams-camp-seen item 2 (before, `front` while
    * shut). The field stays so a check can say which.
    */
-  cages: {
-    id: string;
-    character: string;
-    open: boolean;
-    gauge: number | null;
-    layer: 'behind' | 'front';
-    /**
-     * Added (brief yours-in-front, item 2): the captive's picture as drawn this frame (game px: its opaque columns,
-     * from its top to its feet), in the cage while shut or standing outside it once freed (`outside`); absent when he
-     * is not drawn (open, and swapped in or the offer gone).
-     */
-    captive?: { x: number; y: number; w: number; h: number };
-    outside?: boolean;
-  }[];
+  cages: { id: string; character: string; open: boolean; gauge: number | null; layer: 'behind' | 'front' }[];
   /** The captives' calls this frame drew: over the cage, or at the screen's edge. */
   calls: { id: string; at: 'cage' | 'edge' }[];
   /** Step 13 push 3: the face flashing after a rescue, if any (since brief trike-rams-camp-seen item 3, at the left end of its "joins!" banner). */
@@ -96,53 +83,17 @@ export function drawRecruits(g: CanvasRenderingContext2D, world: World, content:
       if (gauge !== null) drawGauge(g, x - 2, y - (l?.h ?? T + 8) - 8, cageW + 4, gauge);
       continue;
     }
-    const rec: DrawnRecruits['cages'][number] = { id: r.id, character: r.character, open: state.open, gauge, layer };
-    out.cages.push(rec);
-    const me = world.entities.find((b) => b.id === view.me);
-    // DRAFT (brief yours-in-front, item 2): once freed, until he is swapped in or the offer lapses, the recruit stands
-    // just outside the open cage on the side away from whoever freed him, facing him. A drawing only: no body in the
-    // world, nothing to collide with.
-    const offered = state.open && state.offer && world.tick < state.offer.until;
-    const hero = !state.open || offered ? captiveBody(content, e, r.character, cageW) : null;
+    out.cages.push({ id: r.id, character: r.character, open: state.open, gauge, layer });
+    const hero = state.open ? null : captiveBody(content, e, r.character, cageW);
     if (hero) {
+      // Facing whoever is looking, so the captive reads as calling to them.
+      const me = world.entities.find((b) => b.id === view.me);
+      if (me) hero.facing = me.x < hero.x ? -1 : 1;
       const box = content.characters[r.character]!.box;
-      const by = offered ? (world.entities.find((b) => b.id === state.offer!.to) ?? me) : me;
-      const byMid = by ? by.x + (content.characters[by.kind]?.box.w ?? 0) / 2 : e.x + cageW / 2;
-      if (offered) {
-        // West of the cage unless his freer stands west of its middle (the camp's strongbox is east of its cage).
-        const west = byMid >= e.x + cageW / 2;
-        hero.x = west ? e.x - box.w - FREED_GAP : e.x + cageW + FREED_GAP;
-        slide.delete(r.id);
-      } else {
-        // DRAFT (brief yours-in-front, item 2): during the hold, with the page's own hero over him, he steps to the
-        // side of the cage the hero is not covering, inside its bars still, a pixel a frame; alone, the middle.
-        let want = 0;
-        const mine = me && me.room === roomId ? me : null;
-        const mw = mine ? (content.characters[mine.kind]?.box.w ?? 0) : 0;
-        if (state.hold && mine && mine.x < hero.x + box.w && mine.x + mw > hero.x) {
-          const room = (cageW - box.w) / 2;
-          want = mine.x + mw / 2 >= e.x + cageW / 2 ? -room : room;
-        }
-        const now = slide.get(r.id) ?? 0;
-        const next = now + Math.sign(want - now) * Math.min(SLIDE_PX, Math.abs(want - now));
-        if (next === 0) slide.delete(r.id);
-        else slide.set(r.id, next);
-        hero.x += next;
-      }
-      // Facing whoever is looking (once freed, whoever freed him), so the captive reads as calling to them.
-      if (by) hero.facing = byMid < hero.x + box.w / 2 ? -1 : 1;
-      const hx = ox + Math.round(hero.x);
-      const hy = oy + Math.round(hero.y);
-      const drew = drawSprite(g, world, content, hero, hx, hy, { alpha: 1, tint: null });
-      if (!drew) {
+      if (!drawSprite(g, world, content, hero, ox + Math.round(hero.x), oy + Math.round(hero.y), { alpha: 1, tint: null })) {
         g.fillStyle = content.characters[r.character]!.color;
-        g.fillRect(hx, hy, box.w, box.h);
+        g.fillRect(ox + Math.round(hero.x), oy + Math.round(hero.y), box.w, box.h);
       }
-      const x0 = drew?.left ?? hx;
-      const x1 = drew?.right ?? hx + box.w;
-      const top = drew?.head ?? hy;
-      rec.captive = { x: x0, y: top, w: Math.max(1, x1 - x0), h: Math.max(1, hy + box.h - top) };
-      if (offered) rec.outside = true;
     }
     if (l && id) {
       // The cage's art, standing on the floor, spread over the cage's tiles.
@@ -150,13 +101,6 @@ export function drawRecruits(g: CanvasRenderingContext2D, world: World, content:
     } else drawBars(g, x, y, cageW, T + 8, state.open);
   }
 }
-
-/** DRAFT (brief yours-in-front, item 2): px between the open cage's edge and the freed recruit standing beside it. */
-const FREED_GAP = 2;
-/** DRAFT: px a frame the captive steps aside in his cage during a hold (and back). */
-const SLIDE_PX = 1;
-/** How far each captive is drawn from his cage's middle this frame (px; by recruit id), so he slides rather than jumps. */
-const slide = new Map<string, number>();
 
 function drawGauge(g: CanvasRenderingContext2D, gx: number, gy: number, gw: number, gauge: number): void {
   g.fillStyle = GAUGE_EDGE;
