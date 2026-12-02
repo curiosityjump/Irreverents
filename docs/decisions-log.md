@@ -836,3 +836,17 @@ document as a decision of theirs.
 - **Why this way:** the owner's "OHHHHH of spectacular physical impact" and "Impact over numbers" (D-020); the rule that a machine never moves a body lying flattened was kept (someone chose it). Before, the trike stopped on top of a downed hero and stood still when he rose: no hit ever. `DRAFT:` the driver stops a short run-up away from a downed hero and drives at him when he is up, so the trike hits at speed and shoves him by its weight. You can still jump, run (the trike is slower than every hero) or pull the driver out.
 - **To change it:** the run-up is one number (`RUNUP`, 24 px) in `src/sim/systems/machine-driven.ts`; taking out its `down` branch, or reverting the commit, gives back the old aim.
 - **Where:** `docs/plan/step-4.md`, "The trike rams: builder notes"; `docs/mechanisms/machines.md`.
+
+### 2026-12-02 · You stay in sight while you open a cage: the bars are drawn behind you
+- **Decided by:** builder, brief `handoff-prompts/trike-rams-camp-seen.md` item 2 (Step 13), `session_017WiGzEVPQVzMR1E5iAgAzh`
+- **Instead of asking:** "While you hold Use at a shut cage, should its bars be drawn over you?"
+- **Why this way:** the owner's confirmed rule for phones (legible pixels); a look found the hero invisible during the hold. `DRAFT:` a shut cage is drawn behind everyone standing at it, as an open one already was; its bars still cover the captive inside. The captive is now mostly hidden behind you while you hold.
+- **To change it:** one condition at the top of the cage loop in `src/client/draw/recruits.ts`; or revert the commit.
+- **Where:** `docs/mechanisms/recruits.md`, "Which layer a cage is drawn in".
+
+### 2026-12-02 · A freed hero's face flashes in the "joins!" banner, not over your friends' hearts
+- **Decided by:** builder, brief `handoff-prompts/trike-rams-camp-seen.md` item 3 (Step 13), `session_017WiGzEVPQVzMR1E5iAgAzh`
+- **Instead of asking:** "Where should the new hero's face flash when they join?"
+- **Why this way:** legible pixels: the flash covered the last friend's face and hearts on the party plate. `DRAFT:` the same face and blink, at the left end of the banner, for as long as the banner is up.
+- **To change it:** the face's size is one number (`FACE`) in `src/client/draw/recruits.ts`; the banner's `picture` is optional, so dropping it from the "joins!" banner removes the face; or revert the commit.
+- **Where:** `docs/mechanisms/recruits.md`, "On a phone"; `docs/mechanisms/rendering-world.md`, "Banners".

@@ -31,7 +31,15 @@ export interface Banner {
   frames?: number;
   /** The words' colour. Default a warm light. */
   color?: string;
+  /**
+   * DRAFT (brief trike-rams-camp-seen item 3): a small picture at the banner's left end, before the words (a freed
+   * hero's face). The banner is made wider by its `w` and a gap, and tall enough for its `h`; `draw` paints it with
+   * its top-left at x, y, on the frame given. Added, never required: a banner without one is drawn as before.
+   */
+  picture?: { w: number; h: number; draw: (g: CanvasRenderingContext2D, x: number, y: number, frame: number) => void };
 }
+/** DRAFT: the gap between a banner's picture and its words, and from the banner's edge to the picture, game px. */
+const PICTURE_GAP = 4;
 
 let waiting: Banner[] = [];
 let current: (Banner & { until: number }) | null = null;
@@ -65,8 +73,11 @@ export function drawBanners(g: CanvasRenderingContext2D, viewW: number, frame: n
   }
   const text = current.text;
   const tw = textWidth(g, text, 'light');
-  const w = tw + 16;
-  const h = 16;
+  const pic = current.picture;
+  // With a picture: edge, gap, picture, gap, words, then the usual 8 after them.
+  const lead = pic ? 1 + PICTURE_GAP + pic.w + PICTURE_GAP : 8;
+  const w = lead + tw + 8;
+  const h = pic ? Math.max(16, pic.h + 4) : 16;
   let y = 6 + safeView.top;
   let x = Math.round((viewW - w) / 2);
   if (clearOf && x < clearOf.x + clearOf.w && x + w > clearOf.x && y < clearOf.y + clearOf.h) {
@@ -84,11 +95,13 @@ export function drawBanners(g: CanvasRenderingContext2D, viewW: number, frame: n
   g.fillRect(x, y, w, h);
   g.fillStyle = PLATE;
   g.fillRect(x + 1, y + 1, w - 2, h - 2);
-  if (!drawText(g, text, x + 8, y + 3, 'light', current.color)) {
+  const ty = y + Math.floor((h - 16) / 2);
+  if (pic) pic.draw(g, x + 1 + PICTURE_GAP, y + Math.floor((h - pic.h) / 2), frame);
+  if (!drawText(g, text, x + lead, ty + 3, 'light', current.color)) {
     g.font = 'bold 8px monospace';
     g.textBaseline = 'top';
     g.fillStyle = current.color ?? LIGHT;
-    g.fillText(text, x + 8, y + 4);
+    g.fillText(text, x + lead, ty + 4);
   }
   shown = { key: current.key, text, x: x - 1, y: y - 1, w: w + 2, h: h + 2 };
 }

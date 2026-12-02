@@ -140,6 +140,34 @@ spot), push 4 (the second jump). Writeup: `docs/mechanisms/recruits.md`.
   quarry tower's shaft at column 4.
 - **A second recruit** needs a sixth hero from the approved P04 cantina
   sheet (out of scope).
+- **2026-12-02, brief `trike-rams-camp-seen` items 2 and 3** (builder
+  `session_017WiGzEVPQVzMR1E5iAgAzh`). **Item 2:** every cage is drawn in
+  the behind pass, a shut one with its captive and then its bars; the front
+  pass draws only the hold's gauge (`DRAFT:`, `INTENT:` extended in
+  `src/client/draw/recruits.ts`). Fact `rescue-hold-seen` (mid-hold: cage
+  shut, gauge about 42%, layer `behind`, the hero's box over its tiles);
+  control watched on the commit before: "in the front layer, its bars OVER
+  the hero". Shots `rescue-gauge-*`: at both sizes the hero (the grappler,
+  goggles) stands whole in front of the bars, the gauge over the cage, his
+  mark over him. The captive is almost all behind him (a red edge of the
+  skirmisher's cape shows at his back): not one lump, since only the hero
+  reads, but the captive is not seen during the hold. Nothing nudged, as
+  the brief says. **Item 3:** the "joins!" face rides at the banner's
+  left end (`picture` on the banner record, the data-first way: `{ w, h,
+  draw }`, drawn by `banner.ts`; face 16 px at one art pixel to one, in an
+  18 px blinking edge; the banner 22 px tall with a face, 16 without), up
+  as long as the banner (120 frames); the dark square over the plate is
+  gone (`drawRecruitFlash` removed). `drawn.recruits.flashBox` added. Facts
+  `rescue-face-in-banner`, `hidden-recruit-face-in-banner` (every frame
+  drawn: inside the banner, clear of the plate); control watched on the
+  commit before: both red, but only for "no box recorded for the face", so
+  the control proves the fact needs the box, not that it catches a face
+  over the plate. Shots `rescue-freed-*` and `hidden-freed-*`: the banner
+  "Skirmisher joins!" / "Hauler joins!" with the face at its left, under
+  the plate upright and beside it sideways; the plate's three faces and
+  every heart (5, 3, 3) are clear. The purple hooded mark over the hero in
+  `rescue-freed-*` is still there (read as the "unseen" mark; not mine).
+
 
 ## A hidden recruit, and a secret only they open (opened 2026-11-24 by orchestrator session_017WiGzHY5UZsWTLCH8cLm8M)
 

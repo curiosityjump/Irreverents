@@ -16,7 +16,9 @@
 // is the same play in the sim; left alone he knocks the hero off,
 // step13-camp-cage-knocked-off). Then Use held by touch frees the skirmisher:
 // the banner is his shown name and "joins!" with his own face flashed
-// (rescue-banner); a tap of Use swaps him in, standing in the open cage, which
+// (rescue-banner), at the banner's left end, never over the party plate
+// (rescue-face-in-banner; brief trike-rams-camp-seen item 3); a tap of Use
+// swaps him in, standing in the open cage, which
 // is drawn behind the bodies (rescue-open-cage). Mid-hold, the shut cage is
 // drawn behind the bodies too, the hero in front of its bars (rescue-hold-seen;
 // brief trike-rams-camp-seen item 2). Shots rescue-gauge,
@@ -27,7 +29,7 @@
 import path from 'node:path';
 import { me, phone, pointOn, standAt, tap } from '../lib/e2e-touch.ts';
 import type { Kit, Phone } from '../lib/e2e-touch.ts';
-import { shots } from './hidden-recruit.ts';
+import { FLASH_FAULT, shots } from './hidden-recruit.ts';
 import { pushUp, walkInto } from './outpost.ts';
 
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
@@ -104,6 +106,12 @@ export async function rescueFacts(kit: Kit & { shots?: string }): Promise<void> 
         ? `mid-hold the hero's box ${h.overlaps ? 'overlaps' : 'does NOT overlap'} the cage's tiles; the page drew the cage ${h.cage ? `${h.cage.open ? 'OPEN' : 'shut'}, gauge ${Math.round((h.cage.gauge ?? 0) * 100)}%, ${h.cage.layer === 'behind' ? 'behind the bodies (the hero in front of its bars)' : `in the ${h.cage.layer} layer, its bars OVER the hero`}` : 'NOT AT ALL'}`
         : 'never held Use at the shut cage',
     );
+    const fl = freed?.flash;
+    fact(
+      'rescue-face-in-banner',
+      !!fl && fl.frames > 0 && fl.bad === 0,
+      fl ? `the freed hero's face was drawn on ${fl.frames} frames; ${fl.bad === 0 ? 'on every one inside the "joins!" banner and over no part of the party plate' : `on ${fl.bad} of them not: ${fl.why}`}` : 'never freed',
+    );
     const c = freed?.inCage;
     fact(
       'rescue-open-cage',
@@ -126,6 +134,7 @@ interface Freed {
   banner: string | null;
   banners: string[];
   flashFace?: string | null;
+  flash?: { frames: number; bad: number; why: string };
   swapped: boolean;
   /** Brief trike-rams-camp-seen item 2: mid-hold, the shut cage's drawn record and whether the hero's box overlaps its tiles. */
   held?: { cage: any; overlaps: boolean } | null;
@@ -181,9 +190,10 @@ const fighter = (ph: Phone): Promise<{ gap: number } | null> =>
  */
 async function freeByPlay(ph: Phone, dir: string): Promise<Freed> {
   const out: Freed = { thrown: false, why: '', state: null, gauge: 0, open: false, banner: null, banners: [], swapped: false, inCage: null };
+  await ph.page.addScriptTag({ content: FLASH_FAULT });
   await ph.page.evaluate(() => {
     const w = window as any;
-    w.__rescue = { gauge: 0, banners: [], banner: null, flashFace: undefined };
+    w.__rescue = { gauge: 0, banners: [], banner: null, flashFace: undefined, flashFrames: 0, flashBad: 0, flashWhy: '' };
     const look = (): void => {
       const d = w.irreverents.drawn;
       const c = (d.recruits?.cages ?? []).find((x: any) => x.id === 'camp-captive');
@@ -192,6 +202,15 @@ async function freeByPlay(ph: Phone, dir: string): Promise<Freed> {
       if (b && !w.__rescue.banners.includes(b.text)) w.__rescue.banners.push(b.text);
       if (b?.key === 'rescue:camp-captive' && w.__rescue.banner === null) w.__rescue.banner = b.text;
       if (d.recruits?.flash && w.__rescue.flashFace === undefined) w.__rescue.flashFace = d.recruits.flashFace ?? null;
+      // Brief trike-rams-camp-seen item 3: every frame the face is drawn, its box inside the banner's, clear of the plate's.
+      if (d.recruits?.flash) {
+        w.__rescue.flashFrames++;
+        const why = w.__flashFault(d.recruits.flashBox, b, d.hud?.box);
+        if (why) {
+          w.__rescue.flashBad++;
+          w.__rescue.flashWhy ||= why;
+        }
+      }
       requestAnimationFrame(look);
     };
     requestAnimationFrame(look);
@@ -303,7 +322,8 @@ async function freeByPlay(ph: Phone, dir: string): Promise<Freed> {
     out.open = await hold(null);
   }
   await sleep(250);
-  const seen = (await ph.page.evaluate(() => (window as any).__rescue)) as { gauge: number; banners: string[]; banner: string | null; flashFace?: string | null };
+  const seen = (await ph.page.evaluate(() => (window as any).__rescue)) as { gauge: number; banners: string[]; banner: string | null; flashFace?: string | null; flashFrames: number; flashBad: number; flashWhy: string };
+  out.flash = { frames: seen.flashFrames, bad: seen.flashBad, why: seen.flashWhy };
   out.gauge = seen.gauge;
   out.banners = seen.banners;
   out.banner = seen.banner;

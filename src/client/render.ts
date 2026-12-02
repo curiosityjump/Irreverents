@@ -1,4 +1,4 @@
-import { drawRecruitCalls, drawRecruitFlash, drawRecruits } from './draw/recruits.ts';
+import { drawRecruitCalls, drawRecruits } from './draw/recruits.ts';
 import type { Content } from '../content/types.ts';
 import type { World } from '../sim/types.ts';
 import { alertStrip, drawAlert, drawBells } from './draw/alert.ts';
@@ -167,8 +167,7 @@ export function render(g: CanvasRenderingContext2D, world: World, content: Conte
   // it on the top row where that fits, else below it). The legend's picture keeps to the plate alone, as before.
   if (pv) drawBanners(g, W, pv.frame, around(plate, alertStrip()));
   if (pv) drawLegendPicture(g, content, W, plate); // Step 7 push 3: a new legend's picture under its banner (draw/hall.ts)
-  // Step 13: a freed hero's face flashing beside the plate (draw/recruits.ts).
-  if (pv) drawRecruitFlash(g, content, pv.frame);
+  // Step 13: a freed hero's face flashes at the left end of the "joins!" banner, drawn with it (draw/recruits.ts).
   // Step 21, hearts: the GAME OVER card over everything; it takes no input (draw/game-over.ts).
   if (pv) drawGameOver(g, W, H, pv.frame);
   // Step 22 push 4: STAGE CLEARED over everything; Continue is a DOM button (draw/stage.ts).

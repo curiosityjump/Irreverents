@@ -146,7 +146,7 @@ into the shared documents.
   vault wall, pressed plate, open gate and cracked wall (36 cases).
 
 - **Banners: one queue** (Step 19, `src/client/draw/banner.ts`).
-  `queueBanner({ key, text, frames?, color? })` from any draw file (a
+  `queueBanner({ key, text, frames?, color?, picture? })` from any draw file (`picture`, added for a freed hero's face: `{ w, h, draw }`, drawn at the banner's left end, which widens it by `w` and a gap and makes it tall enough for `h`; brief trike-rams-camp-seen item 3) (a
   level discovered, `level:<id>`; a clean getaway, `heist:`; an alarm's horn, wave or row, `alarm:` from `draw/alarm-banner.ts`, 2026-11-24; later a piece
   found, a hero freed); `render()` draws the queue last. One at a time, in
   the order queued, two seconds each by default (`BANNER_FRAMES`); a key

@@ -114,6 +114,18 @@ async function pushUp(ph: Phone): Promise<void> {
 }
 
 /** The page held sideways (as it is) and then upright (390x664), for looking at. Exported (brief camp-cage-twin): scripts/e2e/rescue.ts takes the camp's shots the same way. */
+/**
+ * Brief trike-rams-camp-seen item 3, for this file and rescue.ts: in the page, `__flashFault(face, banner,
+ * plate)` says what is wrong with one frame's flashed face (no box, outside the banner, over the party plate), or ''.
+ */
+export const FLASH_FAULT = `window.__flashFault = (f, b, p) => {
+  if (!f) return 'no box recorded for the face';
+  if (!b || b.x === undefined) return 'no banner drawn with it';
+  if (f.x < b.x || f.y < b.y || f.x + f.w > b.x + b.w || f.y + f.h > b.y + b.h) return 'the face ' + JSON.stringify(f) + ' outside the banner ' + JSON.stringify({ x: b.x, y: b.y, w: b.w, h: b.h });
+  if (p && f.x < p.x + p.w && f.x + f.w > p.x && f.y < p.y + p.h && f.y + f.h > p.y) return 'the face ' + JSON.stringify(f) + ' over the plate ' + JSON.stringify(p);
+  return '';
+};`;
+
 export async function shots(ph: Phone, dir: string, name: string): Promise<void> {
   if (!dir) return;
   await ph.page.screenshot({ path: path.join(dir, `${name}-844x390.png`) });
@@ -312,21 +324,32 @@ export async function hiddenRecruitFacts(kit: Kit & { shots?: string }): Promise
     let banner: string | null = null;
     let gauge = 0;
     let flashFace: string | null | undefined;
+    let flash: { frames: number; bad: number; why: string } | null = null;
     if (inCave) {
       const w = await ph.page.evaluate(() => (window as any).irreverents.content.characters[(window as any).irreverents.drawn.me.kind].box.w);
       await standAt(ph, 8 * 16 - w / 2, -1);
       await sleep(300);
       if (process.env.E2E_TOUCH_BREAK === 'interact') await ph.page.addStyleTag({ content: '[data-action="interact"] { display: none !important; }' });
       state = await ph.page.evaluate(() => (document.querySelector('#actions [data-action="interact"]') as HTMLElement | null)?.dataset.state ?? null);
+      await ph.page.addScriptTag({ content: FLASH_FAULT });
       await ph.page.evaluate(() => {
         const w = window as any;
-        w.__free = { gauge: 0, banner: null, flashFace: undefined };
+        w.__free = { gauge: 0, banner: null, flashFace: undefined, flashFrames: 0, flashBad: 0, flashWhy: '' };
         const look = (): void => {
           const d = w.irreverents.drawn;
           const c = (d.recruits?.cages ?? []).find((x: any) => x.id === 'cave-captive');
           if (c?.gauge) w.__free.gauge = Math.max(w.__free.gauge, c.gauge);
           if (d.banner && !w.__free.banner) w.__free.banner = d.banner.text;
           if (d.recruits?.flash && w.__free.flashFace === undefined) w.__free.flashFace = d.recruits.flashFace ?? null;
+          // Brief trike-rams-camp-seen item 3: every frame the face is drawn, inside the banner, clear of the plate.
+          if (d.recruits?.flash) {
+            w.__free.flashFrames++;
+            const why = w.__flashFault(d.recruits.flashBox, d.banner, d.hud?.box);
+            if (why) {
+              w.__free.flashBad++;
+              w.__free.flashWhy ||= why;
+            }
+          }
           requestAnimationFrame(look);
         };
         requestAnimationFrame(look);
@@ -343,7 +366,8 @@ export async function hiddenRecruitFacts(kit: Kit & { shots?: string }): Promise
         await ph.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       }
       await sleep(250);
-      const f = (await ph.page.evaluate(() => (window as any).__free)) as { gauge: number; banner: string | null; flashFace?: string | null };
+      const f = (await ph.page.evaluate(() => (window as any).__free)) as { gauge: number; banner: string | null; flashFace?: string | null; flashFrames: number; flashBad: number; flashWhy: string };
+      flash = { frames: f.flashFrames, bad: f.flashBad, why: f.flashWhy };
       gauge = f.gauge;
       flashFace = f.flashFace;
       banner = f.banner ?? ((await ph.page.evaluate(() => (window as any).irreverents.drawn.banner?.text ?? null)) as string | null);
@@ -362,6 +386,12 @@ export async function hiddenRecruitFacts(kit: Kit & { shots?: string }): Promise
       'hidden-recruit-banner',
       freed && !!shownName && banner === `${shownName} joins!` && !/graybox/i.test(banner ?? '') && flashFace === 'hud-face-hauler',
       `freed, the banner read ${JSON.stringify(banner)} (expected ${JSON.stringify(`${shownName} joins!`)}, no "Graybox") and the flash beside the plate drew ${flashFace === undefined ? 'NOTHING seen' : flashFace === null ? 'a COLOUR SQUARE (no cut face)' : flashFace}`,
+    );
+
+    fact(
+      'hidden-recruit-face-in-banner',
+      !!flash && flash.frames > 0 && flash.bad === 0,
+      flash ? `her face was drawn on ${flash.frames} frames; ${flash.bad === 0 ? 'on every one inside the "joins!" banner and over no part of the party plate' : `on ${flash.bad} of them not: ${flash.why}`}` : 'never freed',
     );
 
     // The friend's cantina now draws her wandering (nobody plays her yet).

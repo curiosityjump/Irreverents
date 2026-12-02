@@ -3,7 +3,6 @@ import { recruitsOf } from '../../sim/recruits.ts';
 import type { Entity, SimEvent, World } from '../../sim/types.ts';
 import type { PlayerView } from './entities.ts';
 import { BANNER_FRAMES, drawnBanner, queueBanner } from './banner.ts';
-import { drawnHud } from './hud.ts';
 import { drawLook, look } from './looks.ts';
 import { bubble, edgeBark, label } from './npcs.ts';
 import { drawSprite } from './sprites.ts';
@@ -34,10 +33,12 @@ export interface DrawnRecruits {
   cages: { id: string; character: string; open: boolean; gauge: number | null; layer: 'behind' | 'front' }[];
   /** The captives' calls this frame drew: over the cage, or at the screen's edge. */
   calls: { id: string; at: 'cage' | 'edge' }[];
-  /** Step 13 push 3: the face flashing beside the party plate after a rescue, if any. */
+  /** Step 13 push 3: the face flashing after a rescue, if any (since brief trike-rams-camp-seen item 3, at the left end of its "joins!" banner). */
   flash: string | null;
   /** The look the flash drew for that face (`hud-face-<kind>`), or null when it fell back to a colour square. */
   flashFace?: string | null;
+  /** Added (brief trike-rams-camp-seen item 3): the flashed face's drawn box, its blinking edge included, in game px. */
+  flashBox?: { x: number; y: number; w: number; h: number };
 }
 
 let last: DrawnRecruits = { cages: [], calls: [], flash: null };
@@ -160,58 +161,55 @@ export function drawRecruitCalls(g: CanvasRenderingContext2D, world: World, cont
 
 /** Rescues this page has announced (event tick and recruit), so a snapshot's events count once. */
 const announced = new Set<string>();
-let flash: { kind: string; until: number } | null = null;
 
 /**
  * Step 13 push 3: a world event `recruited` (it reaches every page, in any
- * room) queues a banner saying who joined, and flashes their face beside
- * the party plate. Called by main.ts with each frame's latest snapshot events.
+ * room) queues a banner saying who joined, with their face flashing at its
+ * left end. Called by main.ts with each frame's latest snapshot events.
  */
-export function noteRecruits(content: Content, events: SimEvent[], frame: number): void {
+export function noteRecruits(content: Content, events: SimEvent[], _frame: number): void {
   for (const ev of events) {
     if (ev.type !== 'recruited') continue;
     const key = `${ev.tick}:${ev.recruit}`;
     if (announced.has(key)) continue;
     announced.add(key);
     const name = content.characters[ev.character]?.name ?? ev.character;
-    queueBanner({ key: `rescue:${ev.recruit}`, text: `${name} joins!`, frames: BANNER_FRAMES });
-    flash = { kind: ev.character, until: frame + FLASH_FRAMES };
+    const kind = ev.character;
+    queueBanner({
+      key: `rescue:${ev.recruit}`,
+      text: `${name} joins!`,
+      frames: BANNER_FRAMES,
+      picture: { w: FACE + 2, h: FACE + 2, draw: (g, x, y, frame) => drawFlash(g, content, kind, x, y, frame) },
+    });
   }
 }
 
-/** DRAFT: two seconds of this page's frames; the face blinks every 8. */
-const FLASH_FRAMES = 120;
+/** DRAFT: the face's size in the banner, game px: the cut faces are 16 px, drawn at one art pixel to one. */
+const FACE = 16;
 
 /**
- * The new hero's face flashing onto the party plate (draw/hud.ts), over its
- * right end, while it lasts: inside the plate, which the banners keep clear
- * of. Screen furniture.
+ * DRAFT (brief trike-rams-camp-seen item 3): the new hero's face, blinking, at the left end of the "joins!" banner
+ * (draw/banner.ts places it), for as long as the banner is up (BANNER_FRAMES). Before, a dark square over the party
+ * plate's right end: it hid the last friend's face and hearts (the look at `rescue-freed-*` read "2 hearts of 3").
+ * The face blinks every 8 frames: its edge gold, then ink.
  */
-export function drawRecruitFlash(g: CanvasRenderingContext2D, content: Content, frame: number): void {
-  if (!flash || frame >= flash.until) {
-    flash = null;
-    return;
-  }
-  last.flash = flash.kind;
-  const box = drawnHud()?.box;
-  const size = box ? box.h - 4 : 18;
-  const x = box ? box.x + box.w - size - 2 : 4;
-  const y = box ? box.y + 2 : 4;
+function drawFlash(g: CanvasRenderingContext2D, content: Content, kind: string, x: number, y: number, frame: number): void {
+  last.flash = kind;
+  last.flashBox = { x, y, w: FACE + 2, h: FACE + 2 };
   const on = Math.floor(frame / 8) % 2 === 0;
   g.fillStyle = on ? FLASH_EDGE : INK;
-  g.fillRect(x - 1, y - 1, size + 2, size + 2);
-  const l = look(content, `hud-face-${flash.kind}`);
+  g.fillRect(x, y, FACE + 2, FACE + 2);
+  const l = look(content, `hud-face-${kind}`);
   if (l) {
-    // DRAFT (brief recruit-shown-right): the face at a whole multiple of its own pixels, centred on the plate's
-    // dark, so a 16 px face in an 18 px square stays crisp rather than stretched by one uneven row.
-    const k = Math.max(1, Math.floor(size / Math.max(l.w, l.h)));
+    // A whole multiple of the face's own pixels, centred in its well, so it stays crisp.
+    const k = Math.max(1, Math.floor(FACE / Math.max(l.w, l.h)));
     g.fillStyle = FACE_WELL;
-    g.fillRect(x, y, size, size);
-    drawLook(g, content, l.id, x + Math.floor((size - l.w * k) / 2), y + Math.floor((size - l.h * k) / 2), { w: l.w * k, h: l.h * k });
+    g.fillRect(x + 1, y + 1, FACE, FACE);
+    drawLook(g, content, l.id, x + 1 + Math.floor((FACE - l.w * k) / 2), y + 1 + Math.floor((FACE - l.h * k) / 2), { w: l.w * k, h: l.h * k });
     last.flashFace = l.id;
   } else {
-    g.fillStyle = content.characters[flash.kind]?.color ?? PAPER;
-    g.fillRect(x, y, size, size);
+    g.fillStyle = content.characters[kind]?.color ?? PAPER;
+    g.fillRect(x + 1, y + 1, FACE, FACE);
     last.flashFace = null;
   }
 }

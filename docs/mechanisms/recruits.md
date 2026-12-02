@@ -88,11 +88,17 @@ ids never change.
   before `drawEntities` (it starts the frame's read-out) and `'front'` just
   after. **`INTENT:` an open cage is drawn behind the bodies** (the swap on
   the spot leaves the new hero standing in its tiles, and its posts and
-  lintel over them read as a fault); **a shut cage, its captive and its
-  bars stay in front** (the bars over the captive). Each entry of
-  `drawn.recruits.cages` says its `layer`. Proven by the e2e fact
+  lintel over them read as a fault). **Since brief `trike-rams-camp-seen`
+  item 2 (2026-12-02, `DRAFT:`), a shut cage is drawn behind the bodies
+  too**, its captive first and its bars over them: the bars stay over the
+  captive, never over a living body (drawn in front, they hid the hero
+  holding Use at the cage). The `'front'` pass now draws only the hold's
+  gauge, over the bodies. Each entry of `drawn.recruits.cages` says its
+  `layer` (always `behind` now). Proven by the e2e facts
   `hidden-recruit-open-cage` (control: one pass after the bodies, as
-  before; fails).
+  before; fails) and `rescue-hold-seen` (mid-hold the shut cage's record
+  says `behind` and the hero's box overlaps its tiles; control: the
+  commit before, "in the front layer, its bars OVER the hero").
 
 ## FREE (push 3)
 
@@ -125,10 +131,16 @@ ids never change.
   every page in the world, any room, queues a banner "<name> joins!"
   (`draw/banner.ts`; `<name>` is the character file's `name`, data: `DRAFT:`
   the role word alone, "Hauler joins!", decisions-log 2026-11-25 "Shown
-  names"), flashes the new face beside the party plate
-  (`drawRecruitFlash`: the `hud-face-<kind>` look at a whole multiple of its
-  16 px, centred on a dark square the plate's height; `drawn.recruits.flashFace`
-  names the look drawn, null for the colour-square fallback) and plays the fanfare (`content/sounds/recruited.json`,
+  names"), with the new face flashing at the banner's left end (brief
+  `trike-rams-camp-seen` item 3, `DRAFT:`; before, a dark square over the
+  plate's right end hid the last friend's face and hearts): the banner's
+  `picture` (`drawFlash`: the `hud-face-<kind>` look at one art pixel to one,
+  16 px, in a well with a 1 px edge blinking gold and ink every 8 frames),
+  up exactly as long as the banner; `drawn.recruits.flashFace`
+  names the look drawn, null for the colour-square fallback, and
+  `drawn.recruits.flashBox` its box (facts `rescue-face-in-banner`,
+  `hidden-recruit-face-in-banner`: inside the banner's box, over no part of
+  the plate's, on every frame it is drawn) and plays the fanfare (`content/sounds/recruited.json`,
   the approved pack's `secret_found_chime.wav`); `World.roster` reaches
   every page by key.
 - **Caught:** the fighter who sees a hero at the cage comes at them; his
@@ -186,7 +198,7 @@ ids never change.
 
 - **Every roster hero needs a `hud-face-<id>` look**, or the party plate
   and the "joins!" flash fall back to a square of the character's colour
-  (`src/client/draw/hud.ts`, `face()`; `drawRecruitFlash`). The e2e fact
+  (`src/client/draw/hud.ts`, `face()`; `drawFlash` in `draw/recruits.ts`). The e2e fact
   `hidden-recruit-face` fails on any `roster.characters` id without one,
   so a new recruit without a face is caught by the check
   (`drawn.hud.faces[].cut` says whether a plate face was its cut look).
