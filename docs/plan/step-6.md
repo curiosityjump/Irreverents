@@ -167,7 +167,8 @@ Lead `session_017WiGzH9B4usC2uz4woP8Sa`, 04:53–05:00 UTC, `main` at 1ab71d9:
   a throne and a few crates placed by data; the speech as data; the
   speech clock; the ribbon. Signals 1 (its scripted half) and 4.
 - **Slice B, briefed 2026-12-02 09:45 UTC** (`handoff-prompts/step-6-court.md`, lead `session_017WiGzJsaWkZb4z1N4C2zmp`): push 1 the court (the king a `good` person; an armoured-guard champion; an advisor with pills to steal and a gong to ring; the town's watch walks in on a completed call, by rules already on `main`); push 2 the listening count, the credits and a headless three-hour check (measured: ~15,500 ticks/s, so ~42 s per three-hour run). Decisions in `docs/decisions-log.md`, 2026-12-02.
-- **Slice B as first sketched (superseded by the line above):** the window (asked of the Step 3 lead,
+- **Slice B push 1 (the court) shipped c0b39c5**; its brief `step-6-court.md` deleted. **Push 2 (the three-hour ending) briefed 2026-12-02 ~14:00 UTC** as `handoff-prompts/step-6-credits.md` for a fresh builder, from the handoff note below.
+- **Slice B as first sketched (superseded by the lines above):** the window (asked of the Step 3 lead,
   04:55 UTC, when `breakable` lands), the court as Step 4's people
   (asked of the Step 4 lead; needs their alarm slice on `main`), the
   listening count and the credits, and a fast headless runner for
