@@ -231,3 +231,10 @@ Builder of `cantina-shortcuts`, 2026-12-02.
   that brief's.
 - **Pushed as one code push** (items 1-3 together) rather than three, to
   restart the live game once.
+- **Shots kept** (full `E2E_SHOTS=1 npm run e2e` at this push, exit 0, 217
+  ok; other steps' rewritten shots restored, not committed). Weakest:
+  sideways the courtyard's arch, sign and post stand clear, but the hero
+  stands in the camp's gate next door (the arrow over him is the camp's);
+  upright `standAt` did not get the hero to `x + 90` and he half covers
+  the tavern's arch again. The sign and its post still read as that
+  arch's. Not verified: a blind look at the new shots (the reviewer's).
