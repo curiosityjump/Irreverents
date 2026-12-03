@@ -12,10 +12,10 @@ index ccd4cdb..b05d44d 100644
        await (await import('./e2e/tune.ts')).tuneFacts({ browser, devices, base, out, fact, errors });
        // Step 12's facts (outpost-*): into the outpost by touch, and the horn post drawn working, then broken (docs/mechanisms/outposts.md).
 diff --git a/scripts/e2e/clash.ts b/scripts/e2e/clash.ts
-index 99c8de2..1e07356 100644
+index 99c8de2..2540c21 100644
 --- a/scripts/e2e/clash.ts
 +++ b/scripts/e2e/clash.ts
-@@ -298,3 +298,232 @@ export async function clashFacts(kit: Kit & { shots: string }): Promise<void> {
+@@ -298,3 +298,277 @@ export async function clashFacts(kit: Kit & { shots: string }): Promise<void> {
      await ph.ctx.close();
    }
  }
@@ -34,6 +34,8 @@ index 99c8de2..1e07356 100644
 +const BANDITS = ['road-bandit-1', 'road-bandit-2'];
 +/** The bush's middle column on the forest road (content/rooms/forest-road.json, `road-bush` at 24-25). */
 +const BUSH_MID = 24.9;
++/** DRAFT: how far east of the guard and a bandit at it the hero stands to watch (px, left edges): in the upright view (234 px), out of the fight. */
++const PEEK = 80;
 +
 +/**
 + * Walks east into `goal` in short steps (the stick held 250 ms, let go 300 ms), waiting between steps while the
@@ -76,6 +78,41 @@ index 99c8de2..1e07356 100644
 +  await sleep(80);
 +  await ph.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 +  await sleep(200);
++}
++
++/**
++ * Waits up to `ms` until the page draws the guard and a bandit at it (within BESIDE of each other), and if the
++ * pair is further west than PEEK px from the hero, walks the hero there to stand facing them: the fight in the
++ * picture, the hero out of it. The guard meets the bandits near the road's west door, off screen from the
++ * bush (measured). Answers where the hero went, or null when it stayed.
++ */
++async function peek(ph: Phone, ms: number): Promise<number | null> {
++  const pair = await ph.page
++    .waitForFunction(
++      ([g, bs, near]: [string, string[], number]) => {
++        const d = (window as any).irreverents.drawn;
++        const gx = d.entities.find((e: any) => e.id === g)?.x;
++        if (typeof gx !== 'number') return false;
++        for (const b of bs) {
++          const bx = d.entities.find((e: any) => e.id === b)?.x;
++          if (typeof bx === 'number' && Math.abs(bx - gx) <= near) return [Math.min(gx, bx), Math.max(gx, bx)];
++        }
++        return false;
++      },
++      [GUARD, BANDITS, BESIDE] as [string, string[], number],
++      { polling: 'raf', timeout: ms },
++    )
++    .then(
++      async (h: { jsonValue(): Promise<unknown> }) => (await h.jsonValue()) as [number, number],
++      () => null,
++    );
++  if (pair === null) return null;
++  // Out to watch: only ever west, toward a fight further west than PEEK px (moving more gave the hero away: measured).
++  const hi = pair[1];
++  if (hi + PEEK >= ((await me(ph)).x as number) - 8) return null;
++  const to = Math.round(hi + PEEK);
++  await standAt(ph, to, -1);
++  return to;
 +}
 +
 +const roomOf = (ph: Phone): Promise<string> => ph.page.evaluate(() => (window as any).irreverents.drawn.room);
@@ -190,19 +227,27 @@ index 99c8de2..1e07356 100644
 +          };
 +          requestAnimationFrame(tick);
 +        }),
-+      [ids, 30000] as [string[], number],
++      [ids, 60000] as [string[], number],
 +    );
++    // As a player would: hidden in the bush until the page draws the guard and a bandit at it, then out to
++    // watch them (peek), again before each shot and while waiting for a blow, as the fight moves.
++    const peeks: number[] = [];
 +    const shotsOn: string[] = [];
 +    if (onRoad) {
 +      fs.mkdirSync(kit.shots, { recursive: true });
 +      let lastBlow = 0;
++      // The first: until the guard and a bandit are at it (they meet within a few seconds of the guard coming up).
++      const first = await peek(ph, 25000);
++      if (first !== null) peeks.push(first);
 +      for (const [w, h] of [[844, 390], [390, 664]] as const) {
 +        await ph.page.setViewportSize({ width: w, height: h });
 +        await sleep(300);
 +        const t0 = Date.now();
 +        let blow: { on: string; tick: number } | null = null;
-+        // Either bandit, whichever lands first (each waited for in turn, a second at a time, up to 12 s).
-+        while (!blow && Date.now() - t0 < 12000) {
++        // Either bandit, whichever lands first (each waited for in turn, half a second at a time, up to 20 s, the hero moving to watch between).
++        while (!blow && Date.now() - t0 < 20000) {
++          const at = await peek(ph, 300);
++          if (at !== null) peeks.push(at);
 +          for (const b of BANDITS) {
 +            blow = await blowBetween(ph, GUARD, b, lastBlow, 500);
 +            if (blow) break;
@@ -240,9 +285,9 @@ index 99c8de2..1e07356 100644
 +    await ph.page.screenshot({ path: path.join(kit.out, 'clash-forest-road.png') });
 +    fact(
 +      'clash-forest-road',
-+      onRoad && followed && g.length >= 2 && b.length >= 1 && onBlow >= 1,
-+      `by touch, a phone's ${kind} took ${taken} good(s) in the castle street (guard coming ${guardComing}, on the hero ${met}), walked out to the courtyard (${toCourtyard}; the guard drawn behind it there ${guardInCourtyard}) and up its forest doorway onto the road (${onRoad}); the guard followed it there (${followed}); it stood in the bush; ` +
-+        `in 30 s the page drew, on screen with its hero ${AWAY} px or more off, the guard knocked ${g.length} time(s) (${g.map((k) => `${(k.at / 1000).toFixed(1)} s, ${k.away} px off`).join('; ') || 'never'}) and a bandit ${b.length} (${b.map((k) => `${(k.at / 1000).toFixed(1)} s, ${k.away} px off`).join('; ') || 'never'}); shots: ${shotsOn.join(', ') || 'none'}; expected the guard 2 or more, a bandit 1 or more, and at least one shot on a blow`,
++      onRoad && followed && onBlow === 2,
++      `by touch, a phone's ${kind} took ${taken} good(s) in the castle street (guard coming ${guardComing}, on the hero ${met}), walked out to the courtyard (${toCourtyard}; the guard drawn behind it there ${guardInCourtyard}) and up its forest doorway onto the road (${onRoad}); the guard followed it there (${followed}); it stood in the bush and went out to watch at x ${peeks.join(', ') || 'never'}; ` +
++        `in 60 s the page drew, on screen with its hero ${AWAY} px or more off, the guard knocked ${g.length} time(s) (${g.map((k) => `${(k.at / 1000).toFixed(1)} s, ${k.away} px off`).join('; ') || 'never'}) and a bandit ${b.length} (${b.map((k) => `${(k.at / 1000).toFixed(1)} s, ${k.away} px off`).join('; ') || 'never'}); shots: ${shotsOn.join(', ') || 'none'}; expected both shots on a blow between the guard and a bandit with the hero ${AWAY} px or more off`,
 +    );
 +  } finally {
 +    await ph.ctx.close();

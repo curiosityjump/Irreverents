@@ -148,7 +148,8 @@ See `docs/architecture.md`, "How to add an outpost".
 
 **The chase crosses, a few at a time (`chase-cap`, 606, `DRAFT:`).** Step
 4's `alert-follow` (605) gives every responder who had a hero in sight on
-the tick they left `c.respond.door`. `chase-cap` keeps that door for the
+the tick they left `c.respond.door` (on a phone too, by `alert-respond`'s
+hand-over: `docs/mechanisms/npc-response.md`, "Following through a door"). `chase-cap` keeps that door for the
 nearest `chaseCrossCap` (tuning `world`, 2) of them, by distance to the
 door, ties by id, and sends the rest to search where they stand (D-065:
 they learn nothing more). Per hero, per door: going back out and in again

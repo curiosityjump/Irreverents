@@ -1,6 +1,18 @@
 import { centre, isOut } from '../npc/state.ts';
 import type { System } from '../types.ts';
 
+declare module '../types.ts' {
+  interface Components {
+    /**
+     * On a player's character: the room it was in when alert-follow last
+     * ran (after the doors). alert-respond's hand-over reads it to see a
+     * room change this world's step did not make (a page's own door).
+     * DRAFT (brief guard-follows-on-a-page). Additive: absent reads as no change.
+     */
+    roomWas?: string;
+  }
+}
+
 /**
  * A chasing guard follows a hero they SAW leave through a door. Runs after
  * `room-doors` (600), which emits `changed-room`.
@@ -36,6 +48,7 @@ const system: System = {
         }
       }
     }
+    for (const h of ctx.world.entities) if (h.player !== null && h.c.roomWas !== h.room) h.c.roomWas = h.room;
   },
 };
 export default system;

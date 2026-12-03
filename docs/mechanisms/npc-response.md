@@ -65,14 +65,14 @@ in a `World` field or a module variable.
 | 10 | `npc-setup` | Gives `c.npc` to any entity whose placement entry names an `npc`; adds a room's `things` as entities once anybody is in that room, in the server's or a scenario's world only, never a page's own (`weaponWorld`; `INTENT:` at the site: the start room's things once made a page's world look like the server's). |
 | 50 | `npc-act` | Runs the behaviour the person's kind names for their mood and writes `c.input`. A routine's `do` step emits `did`. |
 | 55 | `npc-call` | An upset good person pleads, walks to a bell and rings it; overlays the input `npc-act` wrote. A completed call is the only thing that raises the alert. |
-| 56 | `alert-respond` | Guards answer a completed call: go to the reported place, search, chase a hero they see, go back at alert 0. Overlays input too. |
+| 56 | `alert-respond` | Guards answer a completed call: go to the reported place, search, chase a hero they see, go back at alert 0. Overlays input too. First, the hand-over: a page's hero seen leaving by its own door gets its `changed-room` (below). |
 | 57 | `alert-whistle` | A guard on duty who sees a hero do something more blows his whistle; finished, it is a completed call (the town's tiers, below). Overlays input. |
 | 58 | `alert-dispatch` | Each time an area's alert goes up, walks that level's row of its dispatch table in at both sides of the place reported (or by its doors), under its cap; at alert 0 walks them out and removes them. |
 | 60 | `npc-interact` | A player's fresh press of `interact` uses the nearest thing within `npcInteractReach`: emits `did` with the thing's deed; a `once` thing is marked taken. A thing with a `keeper` works only while the keeper stands within `npcKeeperReach` of it. Which thing, and whether, is the Use arbiter's (`useHere`, `src/sim/use.ts`; its `thing` entry, `src/sim/use/thing.ts`); this system does the deed. A body standing in an enter doorway gets nothing here: the arbiter's door entry asks first. |
 | 100 | `verbs` (Step 2) | Bodies act on their input. |
 | 500 | `physics` | |
 | 600 | `npc-witness` | Collects this tick's deeds, works out who perceived each, emits `deed`, and applies the mood rules. |
-| 605 | `alert-follow` | After `room-doors` (600): tells a responder which door a hero they had in sight just left by. |
+| 605 | `alert-follow` | After `room-doors` (600): tells a responder which door a hero they had in sight just left by; writes each player's room on them (`c.roomWas`). |
 | 610 | `npc-mood` | Runs the clocks (bark, distress fading, rage cooling) and updates `lastSeen`. |
 | 620 | `alert-cool` | Runs each area's hide-and-wait clock and lowers its alert one level at a time. |
 
@@ -386,6 +386,23 @@ the room it left who had that hero **in sight on that very tick**
 through it (a walk door by walking in, an enter doorway with
 `askForDoor()`), then search from where they come out. One who did not
 see the hero leave learns nothing and searches where they are (D-065).
+**On a phone (the hand-over, `DRAFT:`, brief guard-follows-on-a-page):**
+a page owns its character's `room` (`docs/mechanisms/network.md`, "Who
+owns which part"), so its own step takes it through a door and the
+server's world only reads the new room: no `changed-room`, and before the
+hand-over no guard followed a player anywhere live. `alert-follow` writes
+each player's room on them after the doors (`c.roomWas`); at the start of
+`alert-respond`, `handOver()` sees a hero whose room is not that, and if a
+responder in the room it left had it in sight on the last tick, emits the
+`changed-room` itself (the left room's door to where the hero is, the one
+whose far side is nearest it) and keeps those responders' sight for that
+tick, so `alert-follow` and `chase-cap` act as on a door the step made.
+Check: `scripts/checks/step4-follow-on-a-page.ts` (real server, one
+headless page). A report that carries the hero already through an enter
+doorway also carries that tick's stick-up, which the server's step gives
+to its copy standing in the far doorway: the copy bounces back for a tick
+(a stray `changed-room` the other way) until the next report; the
+hand-over can then fire a second time for the same door, harmlessly.
 Only the nearest `chaseCrossCap` (2) of those who saw follow: Step 12's
 `chase-cap` (606) clears the door for the rest (`docs/mechanisms/outposts.md`).
 A responder answers to the alert of the area they were **placed** in

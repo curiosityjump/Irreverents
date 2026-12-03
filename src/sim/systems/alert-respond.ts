@@ -2,8 +2,9 @@ import { alertLevel } from '../npc/alert.ts';
 import { canSee } from '../npc/sight.ts';
 import { centre, drive, isOut, npcKind, placementOf, setMood } from '../npc/state.ts';
 import { doorToward } from '../room-routes.ts';
-import type { Entity, Input, System } from '../types.ts';
+import type { Entity, Input, StepContext, System } from '../types.ts';
 import type { Door, Room } from '../../content/kinds/rooms.ts';
+import type { Content } from '../../content/types.ts';
 import { askForDoor } from './room-doors.ts';
 
 /** DRAFT: the role that answers a call. More roles: make this a field of content/npcs/. */
@@ -62,6 +63,51 @@ function throughDoor(e: Entity, room: Room, door: Door, me: number): boolean {
 }
 
 /**
+ * The hand-over (brief guard-follows-on-a-page, docs/plan/step-4.md): a
+ * hero whose room is not the one alert-follow last wrote on them
+ * (`c.roomWas`) went through a door off this world's step: on the server,
+ * a page owns its character's `room` (src/server/game.ts, `adopt`), so its
+ * own step took it through the door and the server only reads the new
+ * room, with no `changed-room`. For each such hero that a responder had in
+ * sight on the last tick (`c.respond.sight`, still last tick's here), this
+ * says which door it was (the door of the room it left that leads to where
+ * it is, the one whose far side is nearest it) and emits that
+ * `changed-room` itself, once; alert-follow (605) and chase-cap (606) then
+ * act on it as on a door this step moved them through. Returns who saw it
+ * go, so their sight is kept for this one tick (alert-follow reads it).
+ * INTENT (D-077, D-065): a guard follows a hero he SAW leave, on a phone
+ * as in the sim; one who did not see them go learns nothing.
+ * DRAFT: a hero who changes room with no door between (none today) is let go.
+ */
+function handOver(ctx: StepContext, content: Content): Set<string> {
+  const keep = new Set<string>();
+  const { world } = ctx;
+  for (const h of world.entities) {
+    const from = h.c.roomWas;
+    if (h.player === null || from === undefined || from === h.room) continue;
+    const saw = world.entities.filter((e) => e.room === from && e.c.respond?.sight === h.id && !isOut(e));
+    if (saw.length === 0) continue;
+    const there = content.rooms[h.room];
+    const hx = centre(content, h).x;
+    let door: Door | undefined;
+    let best = Infinity;
+    for (const d of content.rooms[from]?.doors ?? []) {
+      const far = d.to.room === h.room ? there?.doors.find((x) => x.id === d.to.door) : undefined;
+      if (!far || !there) continue;
+      const dist = Math.abs((far.tx + far.w / 2) * there.tile - hx);
+      if (dist < best) {
+        best = dist;
+        door = d;
+      }
+    }
+    if (!door) continue;
+    ctx.emit('changed-room', { entity: h.id, player: h.player, fromRoom: from, fromDoor: door.id, toRoom: h.room, toDoor: door.to.door });
+    for (const e of saw) keep.add(e.id);
+  }
+  return keep;
+}
+
+/**
  * Help comes to the place that was reported. On a completed call every
  * guard of the caller's side in the area walks to the reported place and
  * searches around it for as long as the alert is above 0; one who sees a
@@ -103,6 +149,7 @@ const system: System = {
       }
     }
 
+    const kept = handOver(ctx, content);
     for (const e of world.entities) {
       const r = e.c.respond;
       const n = e.c.npc;
@@ -136,7 +183,8 @@ const system: System = {
       // Held in mood 2 (or 3) for as long as the alert lasts: distress does not fade on duty.
       n.quiet = 0;
       const seen = world.entities.find((h) => h.player !== null && canSee(content, e, h));
-      r.sight = seen?.id ?? null;
+      // The hand-over: one who saw a hero leave on a page keeps them as last seen this tick, for alert-follow.
+      r.sight = seen?.id ?? (kept.has(e.id) ? r.sight : null);
       if (seen) {
         r.door = null;
         r.phase = 'chase';
