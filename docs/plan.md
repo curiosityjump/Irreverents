@@ -290,7 +290,7 @@ Full text: `docs/plan/step-3.md`
 
 ## Step 4 — People who react
 
-**Status: open, claimed by orchestrator session_017WiGzEdFgh1Mmt9Mxxy4zx (builders: none now; last brief `watch-meets-bandits-on-the-road.md`, reviewed 2026-12-03 at c0eb3bf), 2026-11-23.** (Reopened 2026-11-23 19:40 UTC by the core-loops re-plan: its next slice is the town's tiers, brief `handoff-prompts/loop-town-tiers.md`, `docs/plan/core-loops.md` section 5. A fresh lead starts from the step file's handoff notes.)
+**Status: open, claimed by orchestrator session_017WiGzEdFgh1Mmt9Mxxy4zx (builders: session_017WiGzFboekdFoS7yUgTQoQ on `guard-follows-on-a-page.md`), 2026-11-23.** (Reopened 2026-11-23 19:40 UTC by the core-loops re-plan: its next slice is the town's tiers, brief `handoff-prompts/loop-town-tiers.md`, `docs/plan/core-loops.md` section 5. A fresh lead starts from the step file's handoff notes.)
 
 Full text: `docs/plan/step-4.md`
 
