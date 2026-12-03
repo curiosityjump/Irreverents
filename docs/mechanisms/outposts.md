@@ -181,7 +181,19 @@ for a door, so the camp stays in its room. A guard who follows a hero through a
 level's doorway stops where a step is taller than a tile: no person jumps,
 so on the quarry road he is held under the two-tile step at column 12 and
 never meets its bad guys (`docs/plan/step-4.md`, "Builder notes:
-three-sided-seen"), as in the camp's doorway pocket. Seen on a phone: the
+three-sided-seen"), as in the camp's doorway pocket.
+**The forest road is the flat way in** (`DRAFT:`, brief
+watch-meets-bandits-on-the-road): two bandits (`content/placements/forest-road.json`,
+32 and 35, walking one beat together west over the bush and back) meet a guard
+who follows a hero out of the town onto the road, and they fight by the rules
+above (`step4-clash-forest-road`: after the hero has run on to the trail, the
+guard lands a blow on each bandit and each bandit two or more on him, no call).
+The guard loses a fair meeting: face to face both start their wind-ups on the
+same tick, a bandit's (0.25 s) lands first and its knockback cancels the
+guard's (0.4 s), so he lands only on a bandit who is busy or turned away
+(`docs/plan/step-4.md`, "Builder notes: watch-meets-bandits-on-the-road").
+Sneaking past them by the bush and fighting them: `step24-road-bandits-sneak`,
+`-fight`. Seen on a phone: the
 street only (`clash-street`, its shots taken on a landed blow); the
 courtyard's meeting starts only once the hero has left the room. Since Step 18 a guard's body lists `attack`; `step12-guards-and-camp-clash`
 (control: no pairs) asserts only the fighter's blows on the guard.

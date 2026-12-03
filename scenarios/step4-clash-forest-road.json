@@ -1,0 +1,227 @@
+{
+ "id": "step4-clash-forest-road",
+ "gate": null,
+ "proves": "D-069 on a flat road (the owner: \"Guards can chase into physically interconnected other game levels, where they may engage the bad guys already present\"; handoff-prompts/watch-meets-bandits-on-the-road.md), the sim alone, nothing seeded. In the castle street a hero takes goods; the call brings the street's guard, who hits them and follows them out to the courtyard (step26-guard-chases-to-shortcut's chase) and up its forest doorway onto the forest road (hero 3740, guard 3847: D-077, the chase cap). On the road the hero stands in the doorway; the guard strikes it twice (3872, 4006), and the two bandits (content/placements/forest-road.json) coming west on their beat meet them both: bandit-1's blow at 4155 lands on the hero (flattened, a heart lost) and the guard at once, and the guard answers it (4292). The hero gets up and runs east past them out to the trail (4718, struck once more on the way). From 4800 the hero is away and the guard and the bandits keep fighting by clash-fight's rules: the guard lands a blow on each bandit (bandit-1 at 5119, bandit-2 at 7030) and each bandit two or more on him; nobody hits the hero again, and no call is started by anyone (D-063: a blow between people is no deed), the hero ends on the trail (not the tavern's shortcut: D-088, it refuses the chased). Control (watched to fail, 2026-12-02): the road's placements left out (placedRooms without forest-road): no blow passes between the guard and anyone on the road.",
+ "room": "castle-street",
+ "placements": true,
+ "players": [
+  {
+   "id": "a",
+   "character": "hero",
+   "spawn": 0
+  }
+ ],
+ "inputs": [
+  {
+   "player": "a",
+   "from": 60,
+   "to": 140,
+   "x": 1
+  },
+  {
+   "player": "a",
+   "from": 1450,
+   "to": 1475,
+   "x": 1
+  },
+  {
+   "player": "a",
+   "from": 1500,
+   "to": 1505,
+   "hold": [
+    "interact"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2800,
+   "to": 3730,
+   "x": 0.42
+  },
+  {
+   "player": "a",
+   "from": 3740,
+   "to": 3745,
+   "y": -1
+  },
+  {
+   "player": "a",
+   "from": 4220,
+   "to": 5720,
+   "x": 1
+  }
+ ],
+ "ticks": 8000,
+ "expect": [
+  {
+   "fact": "event-where",
+   "event": "changed-room",
+   "where": {
+    "entity": "p:a",
+    "fromRoom": "courtyard",
+    "fromDoor": "to-forest",
+    "toRoom": "forest-road"
+   },
+   "between": [
+    3730,
+    3750
+   ],
+   "count": [
+    1,
+    1
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "changed-room",
+   "where": {
+    "entity": "street-guard",
+    "fromRoom": "courtyard",
+    "fromDoor": "to-forest",
+    "toRoom": "forest-road"
+   },
+   "between": [
+    3750,
+    3950
+   ],
+   "count": [
+    1,
+    1
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "changed-room",
+   "where": {
+    "entity": "p:a",
+    "fromRoom": "forest-road",
+    "fromDoor": "to-trail",
+    "toRoom": "forest-trail"
+   },
+   "between": [
+    4650,
+    4800
+   ],
+   "count": [
+    1,
+    1
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "hit",
+   "where": {
+    "by": "street-guard",
+    "target": "road-bandit-1"
+   },
+   "between": [
+    4800,
+    8000
+   ],
+   "count": [
+    1,
+    99
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "hit",
+   "where": {
+    "by": "street-guard",
+    "target": "road-bandit-2"
+   },
+   "between": [
+    4800,
+    8000
+   ],
+   "count": [
+    1,
+    99
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "hit",
+   "where": {
+    "by": "road-bandit-1",
+    "target": "street-guard"
+   },
+   "between": [
+    4800,
+    8000
+   ],
+   "count": [
+    2,
+    99
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "hit",
+   "where": {
+    "by": "road-bandit-2",
+    "target": "street-guard"
+   },
+   "between": [
+    4800,
+    8000
+   ],
+   "count": [
+    2,
+    99
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "hit",
+   "where": {
+    "target": "p:a"
+   },
+   "between": [
+    4800,
+    8000
+   ],
+   "count": [
+    0,
+    0
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "call-started",
+   "where": {},
+   "between": [
+    3700,
+    8000
+   ],
+   "count": [
+    0,
+    0
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "outpost-call-started",
+   "where": {},
+   "between": [
+    3700,
+    8000
+   ],
+   "count": [
+    0,
+    0
+   ]
+  },
+  {
+   "fact": "in-room",
+   "player": "a",
+   "at": 8000,
+   "room": "forest-trail"
+  }
+ ],
+ "placedRooms": [
+  "courtyard",
+  "forest-road"
+ ],
+ "//": "DRAFT (Step 4, watch-meets-bandits-on-the-road, item 2): the hero's inputs to the forest doorway are step26-guard-chases-to-shortcut's (walk east at 0.42 from 2800), stopping at the doorway's middle (3730) and pushing up at 3740; the run east from 4220 (it starts to move at 4335, when it gets up). Found by a search of 101 hero timings on the road (pace 0.3-1, a wait of 0-700 ticks, a stop in the bush): the guard lands at most one blow in every one that does not wait in the doorway, because in a meeting face to face the guard and a bandit start their wind-ups on the same tick and the bandit's (0.25 s) lands first and its knockback cancels the guard's (0.4 s); the guard lands only on a bandit who is busy or turned away (docs/plan/step-4.md, 'Builder notes: watch-meets-bandits-on-the-road'). Waits from 430 to 580 ticks in the doorway all give these same events. Ticks traced with node scripts/trace.ts step4-clash-forest-road."
+}
