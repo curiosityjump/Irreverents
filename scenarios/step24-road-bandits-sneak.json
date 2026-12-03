@@ -1,0 +1,647 @@
+{
+ "id": "step24-road-bandits-sneak",
+ "gate": null,
+ "proves": "Step 4 (handoff-prompts/watch-meets-bandits-on-the-road.md; D-069): the forest road's two bandits (content/placements/forest-road.json, walking one beat together from columns 32 and 35 west over the road's bush to 19 and 22 and back) can be passed unseen by the bush. The grappler walks in from spawn 0 to the bush (columns 24-25) while both stand looking east, stands hidden in it (roomHide on ticks 300, 400 and 470) while both walk west over it, then walks east behind their backs and out to the trail (tick 741): nobody hits the hero, and neither bandit ever has a hero to fight or chase (no outpostFight, no outpostChase, sampled every 30 ticks). Control (watched to fail, 2026-12-02): the same walk stopping a tile west of the bush (still, not hidden): bandit-1 sees the hero at about tick 300, both chase, and the hero is hit at 429, 497 and 583.",
+ "room": "forest-road",
+ "placements": true,
+ "players": [
+  {
+   "id": "a",
+   "character": "grappler",
+   "spawn": 0
+  }
+ ],
+ "inputs": [
+  {
+   "player": "a",
+   "from": 0,
+   "to": 206,
+   "x": 1
+  },
+  {
+   "player": "a",
+   "from": 480,
+   "to": 900,
+   "x": 1
+  }
+ ],
+ "ticks": 900,
+ "expect": [
+  {
+   "fact": "body-state",
+   "player": "a",
+   "at": 300,
+   "is": [
+    "roomHide"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "player": "a",
+   "at": 400,
+   "is": [
+    "roomHide"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "player": "a",
+   "at": 470,
+   "is": [
+    "roomHide"
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "changed-room",
+   "where": {
+    "entity": "p:a",
+    "fromRoom": "forest-road",
+    "fromDoor": "to-trail",
+    "toRoom": "forest-trail"
+   },
+   "between": [
+    0,
+    900
+   ],
+   "count": [
+    1,
+    1
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "hit",
+   "where": {
+    "target": "p:a"
+   },
+   "between": [
+    0,
+    900
+   ],
+   "count": [
+    0,
+    0
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 0,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 0,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 30,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 30,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 60,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 60,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 90,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 90,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 120,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 120,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 150,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 150,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 180,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 180,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 210,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 210,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 240,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 240,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 270,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 270,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 300,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 300,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 330,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 330,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 360,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 360,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 390,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 390,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 420,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 420,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 450,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 450,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 480,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 480,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 510,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 510,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 540,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 540,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 570,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 570,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 600,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 600,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 630,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 630,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 660,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 660,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 690,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 690,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 720,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 720,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 750,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 750,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 780,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 780,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 810,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 810,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 840,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 840,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 870,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 870,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-1",
+   "at": 900,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  },
+  {
+   "fact": "body-state",
+   "entity": "road-bandit-2",
+   "at": 900,
+   "not": [
+    "outpostFight",
+    "outpostChase"
+   ]
+  }
+ ],
+ "//": "DRAFT (Step 4, watch-meets-bandits-on-the-road): ticks traced with node scripts/trace.ts step24-road-bandits-sneak. The bandits' beat is a first guess: re-time this when it changes, the claim (passed unseen by the bush) is what must hold."
+}

@@ -1,6 +1,6 @@
 {
  "id": "step15-cleared",
- "proves": "Step 15 push 3 (DRAFT, docs/decisions-log.md 'The forest's star times'): the grappler alone, by a script that fights, goes from the stage's entrance (the road, just inside the doorway from the courtyard) along the road, up the boughs at the trail's start, over the root mound under the thrower, over the root stump (column 39, push 5), east along the trail past the light fighters, the heavy, the brute and the guarded spot's lookout, down the shaft and west along the deep level into the deepest pocket (the stage's end), with every bad guy of the trail placed. It punches whoever stands in front of it and beats two bad guys for good on the way (it knocks the thrower off the mound into the first light fighter and both are beaten at once); the lookout never finishes a call. One stage-cleared at tick 2812 (46.9 s) whose statistics are what it did (2812 ticks, 2 defeated, 0 alarms, 0 tries, seen, no hoard) and 3 stars (under good, 48 s, and no alarm), kept as the stage's best; no game over, and no second clear while it stands in the end. This is the star times' good run. Recorded by tools/scenario-bots/walkbot.ts (run east, jump at a wall or a gap, jump on the spot under the boughs, punch a bad guy just ahead); re-record when the trail changes, the claims are what must hold. Re-recorded in push 5 (the quiet way's stump and limb changed the trail), with tools/scenario-bots/mk_clears.py. Control (watched to fail): content/stages/bramble-forest.json's end box moved up out of reach (rows 1-2), and no stage-cleared, the best stays null",
+ "proves": "Step 15 push 3 (DRAFT, docs/decisions-log.md 'The forest's star times'): the grappler alone, by a script that fights, goes from the stage's entrance (the road, just inside the doorway from the courtyard) along the road, up the boughs at the trail's start, over the root mound under the thrower, over the root stump (column 39, push 5), east along the trail past the light fighters, the heavy, the brute and the guarded spot's lookout, down the shaft and west along the deep level into the deepest pocket (the stage's end), with every bad guy of the trail placed. It punches whoever stands in front of it and beats four bad guys for good on the way: the road's two bandits (content/placements/forest-road.json, since 2026-12-02; two before them) and, on the trail, the thrower and the first light fighter (it knocks the thrower off the mound into him and both are beaten at once); the lookout never finishes a call. One stage-cleared at tick 2812 (46.9 s) whose statistics are what it did (2812 ticks, 4 defeated, 0 alarms, 0 tries, seen, no hoard) and 3 stars (under good, 48 s, and no alarm), kept as the stage's best; no game over, and no second clear while it stands in the end. This is the star times' good run. Recorded by tools/scenario-bots/walkbot.ts (run east, jump at a wall or a gap, jump on the spot under the boughs, punch a bad guy just ahead); re-record when the trail changes, the claims are what must hold. Re-recorded in push 5 (the quiet way's stump and limb changed the trail), with tools/scenario-bots/mk_clears.py. Control (watched to fail): content/stages/bramble-forest.json's end box moved up out of reach (rows 1-2), and no stage-cleared, the best stays null",
  "room": "forest-road",
  "placements": true,
  "placedRooms": [
@@ -19,6 +19,14 @@
    "from": 0,
    "to": 442,
    "x": 1
+  },
+  {
+   "player": "a",
+   "from": 229,
+   "to": 233,
+   "hold": [
+    "attack"
+   ]
   },
   {
    "player": "a",
@@ -228,7 +236,7 @@
     "stage": "bramble-forest",
     "player": "a",
     "ticks": 2812,
-    "defeated": 2,
+    "defeated": 4,
     "alarms": 0,
     "tries": 0,
     "unseen": false,

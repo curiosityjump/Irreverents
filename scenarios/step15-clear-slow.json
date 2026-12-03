@@ -1,6 +1,6 @@
 {
  "id": "step15-clear-slow",
- "proves": "Step 15 push 3 (DRAFT, docs/decisions-log.md 'The forest's star times'): the star times' slow run. The grappler alone, by a script that only walks (no punch), goes from the stage's entrance (the road, just inside the doorway from the courtyard) along the road, up the boughs at the trail's start, over the root mound under the thrower, over the root stump (column 39, push 5), east along the trail past the light fighters, the heavy, the brute and the guarded spot's lookout, down the shaft and west along the deep level into the deepest pocket (the stage's end), with every bad guy of the trail placed. The trail's people knock it about and the lookout's call finishes (an alarm, one wave), but it reaches the end at tick 2954 (49.2 s), first try: 2 stars (over good, 48 s, but no start-over; not 3: an alarm finished and it is over best, 40 s), no game over. Recorded by tools/scenario-bots/walkbot.ts (run east, jump at a wall or a gap, jump on the spot under the boughs); re-record when the trail changes, the claims are what must hold. Re-recorded in push 5 (the quiet way's stump and limb changed the trail), with tools/scenario-bots/mk_clears.py. Control (watched to fail): content/stages/bramble-forest.json's stars set to good 60 s and best 58 s, and the same clear gets 3 stars",
+ "proves": "Step 15 push 3 (DRAFT, docs/decisions-log.md 'The forest's star times'): the star times' slow run. The grappler alone, by a script that only walks (no punch), goes from the stage's entrance (the road, just inside the doorway from the courtyard) along the road, up the boughs at the trail's start, over the root mound under the thrower, over the root stump (column 39, push 5), east along the trail past the light fighters, the heavy, the brute and the guarded spot's lookout, down the shaft and west along the deep level into the deepest pocket (the stage's end), with every bad guy of the trail placed. The trail's people knock it about and the lookout's call finishes (an alarm, one wave), but it reaches the end at tick 3125 (52.1 s; 2954 before the road's two bandits knocked it about, re-recorded 2026-12-02), first try: 2 stars (over good, 48 s, but no start-over; not 3: an alarm finished and it is over best, 40 s), no game over. Recorded by tools/scenario-bots/walkbot.ts (run east, jump at a wall or a gap, jump on the spot under the boughs); re-record when the trail changes, the claims are what must hold. Re-recorded in push 5 (the quiet way's stump and limb changed the trail), with tools/scenario-bots/mk_clears.py. Control (watched to fail): content/stages/bramble-forest.json's stars set to good 60 s and best 58 s, and the same clear gets 3 stars",
  "room": "forest-road",
  "placements": true,
  "placedRooms": [
@@ -17,153 +17,169 @@
   {
    "player": "a",
    "from": 0,
-   "to": 442,
+   "to": 455,
    "x": 1
   },
   {
    "player": "a",
-   "from": 443,
-   "to": 533,
+   "from": 456,
+   "to": 546,
    "x": 1
   },
   {
    "player": "a",
-   "from": 534,
-   "to": 552,
+   "from": 547,
+   "to": 565,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 567,
-   "to": 585,
+   "from": 580,
+   "to": 598,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 600,
-   "to": 618,
+   "from": 613,
+   "to": 631,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 633,
-   "to": 651,
+   "from": 646,
+   "to": 664,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 666,
-   "to": 684,
+   "from": 679,
+   "to": 697,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 699,
-   "to": 824,
+   "from": 712,
+   "to": 837,
    "x": 1
   },
   {
    "player": "a",
-   "from": 699,
-   "to": 717,
+   "from": 712,
+   "to": 730,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 825,
-   "to": 2101,
+   "from": 838,
+   "to": 2272,
    "x": 1
   },
   {
    "player": "a",
-   "from": 825,
-   "to": 843,
+   "from": 838,
+   "to": 856,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 935,
-   "to": 953,
+   "from": 948,
+   "to": 966,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1246,
-   "to": 1264,
+   "from": 1259,
+   "to": 1277,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1449,
-   "to": 1467,
+   "from": 1393,
+   "to": 1411,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1490,
-   "to": 1508,
+   "from": 1434,
+   "to": 1452,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1531,
-   "to": 1549,
+   "from": 1475,
+   "to": 1493,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 1572,
-   "to": 1590,
+   "from": 1842,
+   "to": 1860,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2074,
-   "to": 2092,
+   "from": 1883,
+   "to": 1901,
    "hold": [
     "jump"
    ]
   },
   {
    "player": "a",
-   "from": 2105,
-   "to": 2128,
+   "from": 1924,
+   "to": 1942,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2245,
+   "to": 2263,
+   "hold": [
+    "jump"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 2277,
+   "to": 2299,
    "x": -1
   },
   {
    "player": "a",
-   "from": 2133,
-   "to": 3011,
+   "from": 2304,
+   "to": 3182,
    "x": -1
   }
  ],
- "ticks": 3062,
+ "ticks": 3233,
  "expect": [
   {
    "fact": "event-where",
@@ -171,15 +187,15 @@
    "where": {
     "stage": "bramble-forest",
     "player": "a",
-    "ticks": 2954,
+    "ticks": 3125,
     "alarms": 1,
     "tries": 0,
     "defeated": 0,
     "stars": 2
    },
    "between": [
-    2944,
-    2964
+    3115,
+    3135
    ],
    "count": [
     1,
@@ -192,7 +208,7 @@
    "where": {},
    "between": [
     0,
-    3062
+    3233
    ],
    "count": [
     0,

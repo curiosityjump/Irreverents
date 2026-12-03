@@ -1,0 +1,35 @@
+{
+  "//": "DRAFT (Step 4, handoff-prompts/watch-meets-bandits-on-the-road.md; docs/decisions-log.md 2026-12-02 'The watch reaches a level's bandits by a flat road, not by learning to climb'; D-069): two bandits on the flat road, so a hero chased out of the town brings the watch into them and they fight by clash-fight's rules. Placed east of the bush (24-25) and west of the tavern's doorway (40), at 32 and 35, both walking one beat together: west over the bush to 19 and 22, a look west, back to their posts, a longer look east (their backs to the courtyard). INTENT (a sneak on a flat road): a person who only stands or turns cannot be passed unseen on flat ground (canSee sees ahead in a band, src/sim/npc/sight.ts), so both walk over the bush: a hero hidden in it is passed by both, then walks on behind their backs. From the courtyard's doorway (2-4) neither sees a hero (their west end is 15 tiles off; sight is 7); a hero on the doorway sees them on screen first. No caller, no horn (the brief). Every column a first guess; ids permanent. To undo: delete this file.",
+  "id": "forest-road",
+  "room": "forest-road",
+  "place": [
+    {
+      "id": "road-bandit-1",
+      "character": "outpost-fighter",
+      "tile": [32, 9],
+      "npc": "outpost-fighter",
+      "routine": [
+        { "face": "right" },
+        { "wait": 4 },
+        { "walk-to": 19 },
+        { "wait": 2 },
+        { "walk-to": 32 },
+        { "face": "right" }
+      ]
+    },
+    {
+      "id": "road-bandit-2",
+      "character": "outpost-fighter",
+      "tile": [35, 9],
+      "npc": "outpost-fighter",
+      "routine": [
+        { "face": "right" },
+        { "wait": 4 },
+        { "walk-to": 22 },
+        { "wait": 2 },
+        { "walk-to": 35 },
+        { "face": "right" }
+      ]
+    }
+  ]
+}

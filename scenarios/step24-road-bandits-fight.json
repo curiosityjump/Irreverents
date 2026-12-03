@@ -1,0 +1,597 @@
+{
+ "id": "step24-road-bandits-fight",
+ "gate": null,
+ "proves": "Step 4 (handoff-prompts/watch-meets-bandits-on-the-road.md; D-069): the forest road's two bandits (content/placements/forest-road.json) can be fought. The grappler walks in from spawn 0 to column 19, the west end of their beat, and punches every 12 ticks; the two walk west at it together, its first blow lands on road-bandit-1 at tick 468 and slams him into road-bandit-2: both beaten for good at 479 (the OHHHH of an impact, docs/vision.md), no game over. Control (watched to fail, 2026-12-02): the same walk with no punches: no hit by the hero and nobody beaten.",
+ "room": "forest-road",
+ "placements": true,
+ "players": [
+  {
+   "id": "a",
+   "character": "grappler",
+   "spawn": 0
+  }
+ ],
+ "inputs": [
+  {
+   "player": "a",
+   "from": 0,
+   "to": 150,
+   "x": 1
+  },
+  {
+   "player": "a",
+   "from": 150,
+   "to": 154,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 162,
+   "to": 166,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 174,
+   "to": 178,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 186,
+   "to": 190,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 198,
+   "to": 202,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 210,
+   "to": 214,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 222,
+   "to": 226,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 234,
+   "to": 238,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 246,
+   "to": 250,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 258,
+   "to": 262,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 270,
+   "to": 274,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 282,
+   "to": 286,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 294,
+   "to": 298,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 306,
+   "to": 310,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 318,
+   "to": 322,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 330,
+   "to": 334,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 342,
+   "to": 346,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 354,
+   "to": 358,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 366,
+   "to": 370,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 378,
+   "to": 382,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 390,
+   "to": 394,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 402,
+   "to": 406,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 414,
+   "to": 418,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 426,
+   "to": 430,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 438,
+   "to": 442,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 450,
+   "to": 454,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 462,
+   "to": 466,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 474,
+   "to": 478,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 486,
+   "to": 490,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 498,
+   "to": 502,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 510,
+   "to": 514,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 522,
+   "to": 526,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 534,
+   "to": 538,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 546,
+   "to": 550,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 558,
+   "to": 562,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 570,
+   "to": 574,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 582,
+   "to": 586,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 594,
+   "to": 598,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 606,
+   "to": 610,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 618,
+   "to": 622,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 630,
+   "to": 634,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 642,
+   "to": 646,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 654,
+   "to": 658,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 666,
+   "to": 670,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 678,
+   "to": 682,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 690,
+   "to": 694,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 702,
+   "to": 706,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 714,
+   "to": 718,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 726,
+   "to": 730,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 738,
+   "to": 742,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 750,
+   "to": 754,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 762,
+   "to": 766,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 774,
+   "to": 778,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 786,
+   "to": 790,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 798,
+   "to": 802,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 810,
+   "to": 814,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 822,
+   "to": 826,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 834,
+   "to": 838,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 846,
+   "to": 850,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 858,
+   "to": 862,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 870,
+   "to": 874,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 882,
+   "to": 886,
+   "hold": [
+    "attack"
+   ]
+  },
+  {
+   "player": "a",
+   "from": 894,
+   "to": 898,
+   "hold": [
+    "attack"
+   ]
+  }
+ ],
+ "ticks": 900,
+ "expect": [
+  {
+   "fact": "event-where",
+   "event": "hit",
+   "where": {
+    "by": "p:a",
+    "target": "road-bandit-1"
+   },
+   "between": [
+    440,
+    500
+   ],
+   "count": [
+    1,
+    99
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "defeated",
+   "where": {
+    "target": "road-bandit-1",
+    "by": "p:a"
+   },
+   "between": [
+    440,
+    520
+   ],
+   "count": [
+    1,
+    1
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "defeated",
+   "where": {
+    "target": "road-bandit-2",
+    "by": "p:a"
+   },
+   "between": [
+    440,
+    520
+   ],
+   "count": [
+    1,
+    1
+   ]
+  },
+  {
+   "fact": "event-where",
+   "event": "game-over",
+   "where": {},
+   "between": [
+    0,
+    900
+   ],
+   "count": [
+    0,
+    0
+   ]
+  },
+  {
+   "fact": "in-room",
+   "player": "a",
+   "at": 900,
+   "room": "forest-road"
+  }
+ ],
+ "//": "DRAFT (Step 4, watch-meets-bandits-on-the-road): ticks traced with node scripts/trace.ts step24-road-bandits-fight. Re-time when the beat changes; the claim (a hero can fight them and beat them) is what must hold."
+}

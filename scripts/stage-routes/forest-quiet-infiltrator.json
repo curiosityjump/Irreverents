@@ -3,9 +3,23 @@
  "hero": "infiltrator",
  "segments": [
   {
-   "note": "the road",
+   "note": "the road, to its bush (DRAFT, Step 4 watch-meets-bandits-on-the-road: the road's two bandits walk west over it)",
+   "do": "steer",
+   "to": 24.9,
+   "nohop": true,
+   "until": {
+    "room": "forest-road",
+    "xMin": 24.75,
+    "xMax": 25.05,
+    "ground": true
+   },
+   "max": 400
+  },
+  {
+   "note": "hidden in the bush until both bandits have passed west, then the rest of the road",
    "do": "walk",
    "gaps": true,
+   "wait": 900,
    "until": {
     "room": "forest-trail"
    }
